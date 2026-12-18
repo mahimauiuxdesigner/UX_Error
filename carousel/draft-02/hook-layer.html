@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hook C2 layers</title>
+<!--
+  Layers for the smaller Dr. Fuzz with a wide beam. ?part=
+    beam    transparent: wide light cone from the torch tip (about 479,780) to the top edge
+    ink     white page with the big headline, multiplied over the lit frame so it only shows in the light
+    base    normal overlay: series pill, handle, swipe
+    promise normal overlay: "4 steps · 1 hidden error"
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: transparent; }
+  body { font-family: 'Inter Tight', 'Segoe UI', sans-serif; position: relative; }
+  body.ink { background: #ffffff; }
+  svg { position: absolute; inset: 0; }
+  .headline {
+    position: absolute; top: 150px; left: 0; right: 0; text-align: center; color: #121217;
+    font-size: 78px; line-height: 1.0; font-weight: 900; letter-spacing: -.04em;
+  }
+  .headline span { display: block; color: #3b2bc4; margin-top: 10px; }
+  .series {
+    position: absolute; top: 52px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    font-size: 26px; font-weight: 700; background: #16161a; color: #f4efe4; padding: 12px 22px; border-radius: 999px;
+  }
+  .series b { color: #9d92ff; }
+  .promise {
+    position: absolute; top: 528px; left: 50%; transform: translateX(-50%) rotate(-2deg); white-space: nowrap;
+    background: #16161a; color: #f4efe4; font-size: 32px; font-weight: 700; padding: 15px 28px; border-radius: 999px;
+  }
+  .promise b { color: #ffd84d; }
+  .handle { position: absolute; left: 72px; bottom: 60px; color: #8a8796; font-size: 24px; font-weight: 600; }
+  .swipe { position: absolute; right: 72px; bottom: 56px; color: #f4efe4; font-size: 30px; font-weight: 700; }
+</style>
+</head>
+<body>
+  <svg data-part="beam" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs>
+      <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset=".45" stop-color="#f1f1f4" stop-opacity=".96"/>
+        <stop offset="1" stop-color="#b4b4bd" stop-opacity=".92"/>
+      </linearGradient>
+      <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+    </defs>
+    <path d="M479 782 L-260 0 L1440 0 Z" fill="url(#g)" filter="url(#soft)"/>
+    <circle cx="479" cy="780" r="46" fill="#ffffff" opacity=".85" filter="url(#halo)"/>
+  </svg>
+  <div class="headline" data-part="ink">I tried to cancel<br>a subscription.<span>Can you spot<br>the UX error?</span></div>
+  <div class="series" data-part="base"><b>●</b> Have you spotted it?</div>
+  <div class="handle" data-part="base">@ux_surgery</div>
+  <div class="swipe" data-part="base">Swipe</div>
+  <div class="promise" data-part="promise">4 steps, <b>1 hidden error</b></div>
+<script>
+  const part = new URLSearchParams(location.search).get("part") || "base";
+  if (part === "ink") document.body.classList.add("ink");
+  document.querySelectorAll("[data-part]").forEach(el => { if (el.dataset.part !== part) el.style.display = "none"; });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+I only wanted to cancel. Have you spotted the UX error? 👀 Guess before you read on.
+
+.
+.
+.
+
+🩺 The error: Step 3. Three buttons, and none of them says "Cancel". The bright ones sell you something, and the plain "Continue" is the only way out. It looks like the least important choice on the screen.
+
+Why it hurts: You tap the button that looks right and end up on a yearly plan or a reminder, still subscribed and still paying.
+
+My fix: Two equal buttons. "Keep my plan" and "Cancel membership". Put the offer above them as a card, not as the main button. And say exactly when access ends: "You can watch until 12 Jan. You won't be charged again."
+
+How would you fix this? Best answer gets featured in my next post 👇
+
+#uxdesign #uxsurgery #uiux #darkpatterns #productdesign
