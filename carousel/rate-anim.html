@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX Surgery: rate this flow</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body {
+    font-family: 'Inter Tight', 'Segoe UI', sans-serif;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 47px, rgba(120,100,60,.07) 47px 48px),
+      linear-gradient(180deg, #fff8e6 0%, #fdefc8 100%);
+    position: relative; color: #16161a;
+  }
+  .series {
+    position: absolute; top: 72px; left: 72px;
+    font-size: 26px; font-weight: 700; letter-spacing: .02em;
+    background: #16161a; color: #f4efe4; padding: 12px 22px; border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(40,70,110,.12);
+  }
+  .series b { color: #7c6cf0; }
+  h1 {
+    position: absolute; top: 150px; left: 72px; width: 960px;
+    font-size: 76px; line-height: .98; font-weight: 800; letter-spacing: -.035em;
+  }
+  h1 span { color: #6f62e6; }
+  .sub { position: absolute; top: 240px; left: 74px; font-size: 32px; font-weight: 500; color: #6b6556; }
+  svg.scene { position: absolute; inset: 0; }
+  .label {
+    position: absolute; left: 700px; display: flex; align-items: center; gap: 16px;
+    background: #fff; border-radius: 26px; padding: 20px 28px 20px 20px;
+    box-shadow: 0 14px 34px rgba(30,60,100,.16);
+    transform: rotate(var(--r));
+  }
+  .label i { width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); }
+  .label strong { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+  .label small { display: block; font-size: 24px; font-weight: 500; color: #5b6170; margin-top: 2px; }
+  .ask {
+    position: absolute; left: 72px; right: 72px; bottom: 64px;
+    background: #fff; border-radius: 30px; padding: 30px 36px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 16px 40px rgba(30,60,100,.16);
+  }
+  .ask p { font-size: 36px; font-weight: 700; letter-spacing: -.015em; }
+  .ask p em { font-style: normal; color: #6f62e6; }
+  .ask span { font-size: 24px; font-weight: 600; color: #5b6170; }
+</style>
+</head>
+<body>
+  <div class="series"><b>●</b> Have you spotted it?</div>
+  <h1>How does this flow <span>feel?</span></h1>
+  <p class="sub">Spotted the error? My fix is in the caption.</p>
+
+  <svg class="scene" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <!-- fur: a fuzzy displaced edge plus fine strands -->
+      <filter id="fur" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.6 0.35" numOctaves="2" seed="9" result="s"/>
+        <feColorMatrix in="s" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.18" result="hl"/>
+        <feComposite in="hl" in2="d" operator="in" result="hlc"/>
+        <feBlend in="hlc" in2="d" mode="soft-light"/>
+      </filter>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="drop" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#23405e" flood-opacity=".28"/></filter>
+
+      <radialGradient id="gRed" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff8a80"/><stop offset=".55" stop-color="#ec3b33"/><stop offset="1" stop-color="#9e1510"/></radialGradient>
+      <radialGradient id="gYel" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff2a6"/><stop offset=".55" stop-color="#f7c62f"/><stop offset="1" stop-color="#c38a06"/></radialGradient>
+      <radialGradient id="gGrn" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#b6f28a"/><stop offset=".55" stop-color="#55c43b"/><stop offset="1" stop-color="#257a1c"/></radialGradient>
+
+      <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#3a3f47"/><stop offset=".45" stop-color="#565c66"/><stop offset="1" stop-color="#2d3138"/></linearGradient>
+      <radialGradient id="hole" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1b1d22"/><stop offset="1" stop-color="#07080a"/></radialGradient>
+      <linearGradient id="pole" x1="0" x2="1"><stop offset="0" stop-color="#3a3f47"/><stop offset=".5" stop-color="#6b717b"/><stop offset="1" stop-color="#30343b"/></linearGradient>
+
+      <!-- one reusable eye -->
+      <g id="eye">
+        <ellipse rx="25" ry="27" fill="#fff"/>
+        <circle cx="3" cy="4" r="13" fill="#16161a"/>
+        <circle cx="8" cy="-2" r="4.5" fill="#fff"/>
+      </g>
+    </defs>
+
+    <!-- soft clouds -->
+    <g fill="#fff" opacity="0" filter="url(#soft)">
+      <ellipse cx="930" cy="330" rx="150" ry="52"/><ellipse cx="860" cy="300" rx="90" ry="60"/>
+      <ellipse cx="110" cy="1010" rx="170" ry="54"/><ellipse cx="190" cy="985" rx="90" ry="58"/>
+    </g>
+
+    <!-- pole and housing -->
+    <rect x="362" y="1080" width="56" height="200" fill="url(#pole)"/>
+    <rect x="340" y="1064" width="100" height="26" rx="8" fill="#2b2f35"/>
+    <g filter="url(#drop)">
+      <rect x="240" y="360" width="300" height="720" rx="70" fill="url(#body)"/>
+    </g>
+    <rect x="252" y="372" width="276" height="696" rx="60" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3"/>
+
+    <!-- lamps: hood, hole, glow -->
+    <g id="lamps">
+      <!-- Bad (top) -->
+      <path d="M262 420 a128 128 0 0 1 256 0 v18 h-256z" fill="#2a2e34"/>
+      <circle cx="390" cy="490" r="104" fill="url(#hole)"/>
+      <circle cx="390" cy="490" r="104" fill="#ff3b30" opacity=".22"/>
+      <!-- Average (middle) -->
+      <path d="M262 650 a128 128 0 0 1 256 0 v18 h-256z" fill="#2a2e34"/>
+      <circle cx="390" cy="720" r="104" fill="url(#hole)"/>
+      <circle cx="390" cy="720" r="104" fill="#ffc400" opacity=".18"/>
+      <!-- Good (bottom) -->
+      <path d="M262 880 a128 128 0 0 1 256 0 v18 h-256z" fill="#2a2e34"/>
+      <circle cx="390" cy="950" r="104" fill="url(#hole)"/>
+      <circle cx="390" cy="950" r="104" fill="#34c759" opacity=".2"/>
+    </g>
+
+    <!-- BAD: furious red pom-pom -->
+    <g id="faceR" transform="translate(390 500)">
+      <circle r="84" fill="url(#gRed)" filter="url(#fur)"/>
+      <path id="browR1" d="M-62 -44 L-8 -26" stroke="#4a0d0a" stroke-width="13" stroke-linecap="round"/>
+      <path id="browR2" d="M62 -44 L8 -26" stroke="#4a0d0a" stroke-width="13" stroke-linecap="round"/>
+      <path id="mouthR" d="M-20 44 q20 -16 40 0" fill="none" stroke="#4a0d0a" stroke-width="8" stroke-linecap="round"/>
+    </g>
+
+    <!-- AVERAGE: unsure yellow pom-pom -->
+    <g id="faceY" transform="translate(390 730)">
+      <circle r="84" fill="url(#gYel)" filter="url(#fur)"/>
+      <path d="M-56 -40 L-8 -40" stroke="#6b4a00" stroke-width="11" stroke-linecap="round"/>
+      <path d="M8 -46 L56 -38" stroke="#6b4a00" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-22 42 L22 42" stroke="#6b4a00" stroke-width="8" stroke-linecap="round"/>
+    </g>
+
+    <!-- GOOD: happy green pom-pom -->
+    <g id="faceG" transform="translate(390 960)">
+      <circle r="84" fill="url(#gGrn)" filter="url(#fur)"/>
+      <path d="M-54 -46 q22 -16 44 -4" fill="none" stroke="#164d12" stroke-width="10" stroke-linecap="round"/>
+      <path d="M54 -46 q-22 -16 -44 -4" fill="none" stroke="#164d12" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-26 30 q26 28 52 0" fill="#164d12"/>
+      <ellipse cx="-50" cy="22" rx="12" ry="7" fill="#ff8fa3" opacity=".55"/>
+      <ellipse cx="50" cy="22" rx="12" ry="7" fill="#ff8fa3" opacity=".55"/>
+    </g>
+
+    <!-- dashed leaders to labels -->
+    <g stroke="#b8a77f" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none">
+      <path d="M548 490 C610 490 640 470 700 466"/>
+      <path d="M548 720 C610 720 640 724 700 726"/>
+      <path d="M548 950 C610 950 640 966 700 972"/>
+    </g>
+  </svg>
+
+  <div class="label" style="top:420px; --c:#ec3b33; --r:-3deg"><i></i><div><strong>Bad</strong><small>I'd give up</small></div></div>
+  <div class="label" style="top:680px; --c:#f7c62f; --r:2deg"><i></i><div><strong>Average</strong><small>I'd struggle</small></div></div>
+  <div class="label" style="top:926px; --c:#55c43b; --r:-2deg"><i></i><div><strong>Good</strong><small>It just works</small></div></div>
+
+  <div class="ask">
+    <p>Rate it <em>🔴 🟡 🟢</em> + drop your fix 👇</p>
+    <span>@ux_surgery</span>
+  </div>
+<script>
+  // Posable eyes. ?r=dx,dy,lid  ?y=...  ?g=...  (pupil offset in px, lid 0 open .. 1 closed)
+  // ?mad=1 makes red furious (lower brows, squint, tighter mouth)  ?shake=px moves red sideways
+  (function () {
+    const q = new URLSearchParams(location.search), NS = "http://www.w3.org/2000/svg";
+    const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const mad = q.get("mad") === "1";
+    const faces = { r: ["faceR", "#ec3b33", -6], y: ["faceY", "#f7c62f", -4], g: ["faceG", "#55c43b", -6] };
+    let n = 0;
+    for (const k in faces) {
+      const [id, lidCol, ey] = faces[k], g = document.getElementById(id);
+      let [dx, dy, lid] = (q.get(k) || "0,0,0").split(",").map(Number);
+      if (k === "r" && mad) lid = Math.max(lid, .34);
+      const fur = g.children[0];
+      [-30, 30].forEach(ex => {
+        const cid = "clip" + (n++), e = el("g", { transform: `translate(${ex} ${ey})` });
+        const cp = el("clipPath", { id: cid }); cp.appendChild(el("ellipse", { rx: 25, ry: 27 })); e.appendChild(cp);
+        e.appendChild(el("ellipse", { rx: 25, ry: 27, fill: "#fff" }));
+        const p = el("g", { "clip-path": `url(#${cid})` });
+        const pr = (k === "r" && mad) ? 11 : 13;
+        p.appendChild(el("circle", { cx: 3 + dx, cy: 4 + dy, r: pr, fill: "#16161a" }));
+        p.appendChild(el("circle", { cx: 8 + dx, cy: -2 + dy, r: 4.5, fill: "#fff" }));
+        if (lid > 0) {
+          const h = 56 * lid;
+          p.appendChild(el("rect", { x: -30, y: -30, width: 60, height: h + 2, fill: lidCol }));
+          p.appendChild(el("line", { x1: -30, x2: 30, y1: -30 + h + 2, y2: -30 + h + 2, stroke: "rgba(0,0,0,.45)", "stroke-width": 4 }));
+        }
+        e.appendChild(p);
+        fur.after(e);
+      });
+    }
+    if (mad) {
+      document.getElementById("browR1").setAttribute("d", "M-64 -38 L-6 -14");
+      document.getElementById("browR2").setAttribute("d", "M64 -38 L6 -14");
+      document.getElementById("mouthR").setAttribute("d", "M-24 48 q24 -22 48 0");
+    }
+    const s = +(q.get("shake") || 0);
+    if (s) document.getElementById("faceR").setAttribute("transform", `translate(${390 + s} 500) rotate(${s / 2})`);
+  })();
+  const lit = +(new URLSearchParams(location.search).get("lit") ?? 4);
+  const svg = document.querySelector("svg.scene"), ys = [490, 720, 950];
+  ys.forEach((y, i) => { const on = lit === 4 || lit === i + 1; if (on) return;
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", 390); c.setAttribute("cy", y); c.setAttribute("r", 106); c.setAttribute("fill", "#121317"); c.setAttribute("opacity", ".62"); svg.appendChild(c); });
+</script>
+</body>
+</html>
