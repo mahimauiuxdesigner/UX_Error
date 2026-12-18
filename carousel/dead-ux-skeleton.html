@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX Surgery: dead UX</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body {
+    font-family: 'Inter Tight', 'Segoe UI', sans-serif;
+    background: radial-gradient(120% 80% at 50% 35%, #24242c 0%, #111116 55%, #060608 100%);
+    color: #f4efe4; position: relative;
+  }
+  .series {
+    position: absolute; top: 72px; left: 72px;
+    font-size: 26px; font-weight: 700; letter-spacing: .02em;
+    background: #1d1d24; border: 1px solid #34343f; padding: 12px 22px; border-radius: 999px;
+  }
+  .series b { color: #9d92ff; }
+  h1 {
+    position: absolute; top: 150px; left: 72px; width: 940px;
+    font-size: 76px; line-height: .98; font-weight: 800; letter-spacing: -.035em;
+  }
+  h1 span { color: #9d92ff; }
+  .sub { position: absolute; top: 246px; left: 74px; font-size: 32px; font-weight: 500; color: #a9a6b4; }
+  svg.scene { position: absolute; inset: 0; }
+  .skel { position: absolute; left: 103px; top: 500px; width: 625px; mix-blend-mode: screen; }
+  svg.scene { z-index: 2; } .tag, .ask { z-index: 3; }
+  .tag {
+    position: absolute; right: 72px; top: 820px; transform: rotate(4deg);
+    background: #f4efe4; color: #16161a; border-radius: 26px; padding: 20px 28px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.5);
+  }
+  .tag strong { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+  .tag small { display: block; font-size: 24px; font-weight: 500; color: #5b6170; margin-top: 2px; }
+  .ask {
+    position: absolute; left: 72px; right: 72px; bottom: 64px;
+    background: #1d1d24; border: 1px solid #34343f; border-radius: 30px; padding: 30px 36px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ask p { font-size: 36px; font-weight: 700; letter-spacing: -.015em; }
+  .ask span { font-size: 24px; font-weight: 600; color: #a9a6b4; }
+</style>
+</head>
+<body>
+  <div class="series"><b>●</b> Have you spotted it?</div>
+  <h1>This flow is <span>dead.</span></h1>
+  <p class="sub">Worse than bad. The user never made it out.</p>
+
+  <svg class="scene" width="1080" height="1350" viewBox="0 0 1080 1350" aria-hidden="true">
+    <defs>
+      <linearGradient id="bone" x1="0" x2="1"><stop offset="0" stop-color="#d9ceb6"/><stop offset=".5" stop-color="#f6f0e2"/><stop offset="1" stop-color="#cfc3a8"/></linearGradient>
+      <radialGradient id="skull" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#e9dfc8"/><stop offset="1" stop-color="#bfb294"/></radialGradient>
+      <linearGradient id="fill" x1="0" x2="1"><stop offset="0" stop-color="#7d70f0"/><stop offset="1" stop-color="#a99fff"/></linearGradient>
+      <filter id="glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+      <filter id="shade" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".6"/></filter>
+    </defs>
+
+    <!-- cobwebs in corners of the bar -->
+    <g stroke="#ffffff" stroke-opacity=".18" stroke-width="2" fill="none">
+      <path d="M140 380 L260 380 M140 380 L140 500 M140 380 L240 470 M140 380 L200 495 M140 380 L255 430"/>
+      <path d="M170 380 Q178 412 140 410 M205 380 Q214 438 140 446 M240 380 Q248 468 140 482"/>
+    </g>
+
+    <!-- stuck progress bar -->
+    <rect x="160" y="440" width="760" height="64" rx="32" fill="url(#fill)" opacity=".35" filter="url(#glow)"/>
+    <rect x="160" y="440" width="760" height="64" rx="32" fill="#1d1d24" stroke="#3a3a46" stroke-width="2"/>
+    <rect x="168" y="448" width="736" height="48" rx="24" fill="url(#fill)"/>
+    <rect x="904" y="448" width="8" height="48" rx="4" fill="#2c2c36"/>
+    <text x="160" y="560" font-family="Inter Tight, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#a9a6b4">Loading…</text>
+    <text x="920" y="560" text-anchor="end" font-family="Inter Tight, Segoe UI, sans-serif" font-size="30" font-weight="800" fill="#f4efe4">99%</text>
+    <text x="920" y="596" text-anchor="end" font-family="Inter Tight, Segoe UI, sans-serif" font-size="22" font-weight="500" fill="#6e6b7a">since 2019</text>
+
+    <!-- fingers gripping the bar (skeleton image sits underneath) -->
+    <g fill="#f4ecda" stroke="#b9ab8c" stroke-width="2">
+      <rect x="448" y="430" width="11" height="34" rx="5.5"/><rect x="460" y="426" width="11" height="38" rx="5.5"/>
+      <rect x="472" y="428" width="11" height="36" rx="5.5"/><rect x="484" y="433" width="10" height="31" rx="5"/>
+    </g>
+  </svg>
+  <img class="skel" src="assets/skeleton-cut.png" alt="">
+
+  <div class="tag"><strong>💀 Dead UX</strong><small>I gave up and left</small></div>
+
+  <div class="ask">
+    <p>Did this flow kill you? Comment 💀</p>
+    <span>@ux_surgery</span>
+  </div>
+</body>
+</html>

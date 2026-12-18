@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX Surgery: flow step</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  body {
+    font-family: 'Inter Tight', 'Segoe UI', sans-serif; color: #16161a; position: relative;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 47px, rgba(120,100,60,.07) 47px 48px),
+      linear-gradient(180deg, #fff8e6 0%, #fdefc8 100%);
+  }
+  .top { position: absolute; top: 64px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; }
+  .series { font-size: 26px; font-weight: 700; background: #16161a; color: #f4efe4; padding: 12px 22px; border-radius: 999px; }
+  .series b { color: #9d92ff; }
+  .dots { display: flex; gap: 10px; }
+  .dots i { width: 46px; height: 10px; border-radius: 5px; background: rgba(22,22,26,.15); }
+  .dots i.on { background: #16161a; }
+  h2 { position: absolute; top: 140px; max-width: 520px; left: 72px; font-size: 60px; font-weight: 800; letter-spacing: -.035em; }
+  h2 span { color: #5d4fe0; }
+
+  /* the pinned phone: drop a screenshot in .screen img */
+  .phone {
+    position: absolute; left: 190px; top: 236px; width: 600px; height: 1080px;
+    background: #16161a; border-radius: 64px; padding: 16px; transform: rotate(0deg);
+    box-shadow: 0 34px 60px rgba(90,60,10,.28);
+  }
+  .screen { width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: #fff; position: relative; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .screen .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 40px;
+    font-size: 30px; font-weight: 700; color: #a29c8c; background: repeating-linear-gradient(135deg, #fff 0 22px, #f7f3ea 22px 44px); }
+  .pin { position: absolute; left: 465px; top: 212px; width: 50px; height: 50px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffc4bd 0 18%, #ff6b5e 40%, #c8392d 100%); box-shadow: 0 8px 14px rgba(0,0,0,.25); }
+
+  .bubble {
+    position: absolute; left: 640px; top: 130px; width: 380px;
+    background: #fff; border-radius: 34px; padding: 30px 32px; transform: rotate(3deg);
+    box-shadow: 0 18px 40px rgba(90,60,10,.18);
+  }
+  .bubble::after { content: ""; position: absolute; left: 110px; bottom: -26px; border: 18px solid transparent; border-top: 22px solid #fff; border-bottom: 0; }
+  .bubble strong { display: block; font-size: 42px; font-weight: 800; letter-spacing: -.025em; line-height: 1.04; }
+  .bubble small { display: block; font-size: 26px; font-weight: 500; color: #6b6556; margin-top: 10px; }
+
+  .lizard { position: absolute; right: -30px; bottom: 70px; width: 500px; filter: drop-shadow(0 18px 18px rgba(90,60,10,.25)); }
+  .handle { position: absolute; right: 72px; bottom: 34px; color: #8c8470; font-size: 24px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="series"><b>●</b> Have you spotted it?</div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <h2 id="title">Step 1 <span>of 4</span></h2>
+
+  <div class="pin"></div>
+  <div class="phone"><div class="screen" id="screen"><div class="empty">Drop step screenshot here<br>flow/step-N.png</div></div></div>
+
+  <div class="bubble"><strong id="say"></strong><small id="note"></small></div>
+  <img class="lizard" id="liz" src="assets/lizard-cut.png" alt="">
+  <div class="handle">@ux_surgery</div>
+
+<script>
+  // ?step=1..4 picks the line; a screenshot at flow/step-N.png replaces the placeholder if present
+  const lines = {
+    1: ["Found the cancel button!", "This will be quick."],
+    2: ["Almost cancelled! 🎉", "Just one more screen…"],
+    3: ["Okay, NOW I'm cancelling.", "Surely this is the last one."],
+    4: ["…wait, still not done?", "Hmm. Where am I?"]
+  };
+  const n = Math.min(4, Math.max(1, +new URLSearchParams(location.search).get("step") || 1));
+  document.getElementById("title").innerHTML = `Step ${n} <span>of 4</span>`;
+  document.getElementById("say").textContent = lines[n][0];
+  document.getElementById("note").textContent = lines[n][1];
+  document.getElementById("dots").innerHTML = [1,2,3,4].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("");
+  if (n % 2 === 0) document.getElementById("liz").style.transform = "scaleX(-1)";
+  if (new URLSearchParams(location.search).has("nolizard")) document.getElementById("liz").style.display = "none";
+  const q = new URLSearchParams(location.search);
+  if (q.has("nohandle")) document.querySelector(".handle").style.display = "none";
+  if (q.has("nobubble")) document.querySelector(".bubble").style.display = "none";
+  if (q.has("onlybubble")) { document.body.style.background = "transparent"; [...document.body.children].forEach(el => { if (!el.classList.contains("bubble") && el.tagName !== "SCRIPT") el.style.visibility = "hidden"; }); }
+  const img = new Image();
+  img.onload = () => { const s = document.getElementById("screen"); s.innerHTML = ""; s.appendChild(img); };
+  img.onerror = () => { if (!img.dataset.fb) { img.dataset.fb = 1; img.src = `flow/draft/step-${n}.png`; } };
+  img.src = `flow/step-${n}.png`;
+</script>
+</body>
+</html>

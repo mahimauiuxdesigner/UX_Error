@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dead UX: Dr. Fuzz flatline</title>
+<!--
+  Layers, chosen with ?part=
+    bg     opaque: dark room, headline, empty heart monitor, bottom bar
+    trace  transparent: ECG line (3 weaker beats, then flat)
+    hr72 / hr38 / hr0  transparent: heart-rate number
+    stamp  transparent: TIME OF DEATH stamp
+    cause  transparent: cause-of-death tag
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: transparent; }
+  body { font-family: 'Inter Tight', 'Segoe UI', sans-serif; position: relative; color: #f4efe4; }
+  body.bg { background: radial-gradient(120% 70% at 50% 85%, #23212e 0%, #131219 55%, #0d0c11 100%); }
+  .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+
+  .series { position: absolute; top: 52px; left: 64px; font-size: 26px; font-weight: 700;
+    background: #1f1e27; border: 1px solid #34323f; padding: 12px 22px; border-radius: 999px; }
+  .series b { color: #9d92ff; }
+  h1 { position: absolute; top: 130px; left: 64px; font-size: 84px; font-weight: 900; letter-spacing: -.045em; line-height: 1; }
+  h1 em { font-style: normal; color: #ff5a6a; }
+  .sub { position: absolute; top: 232px; left: 66px; font-size: 30px; font-weight: 600; color: #a7a3b5; }
+
+  .monitor { position: absolute; top: 300px; left: 56px; width: 968px; height: 360px; border-radius: 30px;
+    background: #2a2833; padding: 16px; box-shadow: 0 30px 60px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.06); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 18px; background: #06140d; overflow: hidden;
+    background-image: linear-gradient(rgba(57,255,136,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,136,.07) 1px, transparent 1px);
+    background-size: 36px 36px; }
+  .label { position: absolute; top: 18px; left: 22px; font-size: 20px; font-weight: 700; color: #39ff88; opacity: .75; letter-spacing: .08em; }
+  .patient { position: absolute; bottom: 16px; left: 22px; font-size: 19px; color: #39ff88; opacity: .55; }
+  .hrbox { position: absolute; top: 316px; right: 72px; width: 170px; height: 328px; border-left: 2px solid rgba(57,255,136,.25); }
+  .hrlabel { position: absolute; top: 34px; right: 92px; font-size: 20px; font-weight: 700; color: #39ff88; opacity: .75; }
+
+  .hr { position: absolute; top: 380px; right: 86px; width: 150px; text-align: right; font-size: 96px; font-weight: 800; line-height: 1; color: #39ff88; }
+  .hr.zero { color: #ff4d5e; }
+  .hr small { display: block; font-size: 22px; font-weight: 700; margin-top: 10px; opacity: .8; }
+
+  .stamp { position: absolute; top: 430px; left: 610px; transform: rotate(-6deg); border: 5px solid #ff4d5e; color: #ff4d5e;
+    border-radius: 14px; padding: 12px 22px 14px; background: rgba(20,8,10,.92); box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+  .stamp .t { font-size: 26px; font-weight: 800; letter-spacing: .14em; }
+  .stamp .v { font-family: 'Inter Tight', sans-serif; font-size: 40px; font-weight: 900; letter-spacing: -.02em; color: #ffe1e4; margin-top: 2px; }
+
+  .cause { position: absolute; top: 660px; left: 600px; width: 400px; transform: rotate(3deg);
+    background: #fffaf0; color: #16161a; border-radius: 22px; padding: 22px 24px 24px; box-shadow: 0 20px 44px rgba(0,0,0,.55); }
+  .cause .k { font-size: 21px; font-weight: 800; letter-spacing: .12em; color: #d6364a; }
+  .cause .v { font-size: 34px; font-weight: 900; line-height: 1.08; letter-spacing: -.02em; margin-top: 8px; }
+  .cause .n { font-size: 22px; font-weight: 600; color: #5d5a68; margin-top: 10px; }
+  .pin { position: absolute; top: -12px; left: 50%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff8a96, #d6364a 60%, #8a1d2b); box-shadow: 0 4px 8px rgba(0,0,0,.4); }
+
+  .bar { position: absolute; left: 40px; right: 40px; bottom: 40px; height: 92px; border-radius: 26px; background: #1f1e27;
+    border: 1px solid #34323f; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; }
+  .bar .ask { font-size: 32px; font-weight: 800; }
+  .bar .h { font-size: 24px; font-weight: 600; color: #8a8796; }
+  svg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+  <div data-part="bg">
+    <div class="series"><b>●</b> Have you spotted it?</div>
+    <h1>This flow is <em>dead.</em></h1>
+    <div class="sub">The user never made it out.</div>
+    <div class="bar"><div class="ask">Did this flow kill you? Comment 💀</div><div class="h">@ux_surgery</div></div>
+  </div>
+
+  <svg data-part="trace" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <defs><filter id="glow" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <polyline filter="url(#glow)" fill="none" stroke="#39ff88" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"
+      points="92,480 150,480 165,468 180,480 200,480 210,498 225,350 240,528 252,480 280,480 300,462 320,480
+              380,480 395,472 410,480 430,480 440,490 455,405 470,506 482,480 510,480 530,470 550,480
+              600,480 615,484 630,448 645,488 657,480 840,480"/>
+  </svg>
+
+  <div class="hr mono" data-part="hr72">72<small>Step 1</small></div>
+  <div class="hr mono" data-part="hr38">38<small>Step 2</small></div>
+  <div class="hr mono zero" data-part="hr0">0<small>Step 3</small></div>
+
+  <!-- upright coffin around Dr. Fuzz (bear spans about x 242-399, y 691-1150) -->
+  <svg data-part="coffinback" width="1080" height="1350" viewBox="0 0 1080 1350"><g transform="translate(-149,-618) scale(1.5)">
+    <defs>
+      <linearGradient id="satin" x1="0" x2="1"><stop offset="0" stop-color="#2a1630"/><stop offset=".5" stop-color="#5a3566"/><stop offset="1" stop-color="#2a1630"/></linearGradient>
+      <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000" flood-opacity=".6"/></filter>
+    </defs>
+    <polygon filter="url(#sh)" points="226,672 414,672 474,800 392,1172 248,1172 166,800" fill="#4a2a1c"/>
+    <polygon points="240,690 400,690 452,802 378,1152 262,1152 188,802" fill="url(#satin)"/>
+    <g stroke="#7a4f86" stroke-width="3" opacity=".55" fill="none">
+      <path d="M262 700 Q250 900 282 1145"/><path d="M296 696 Q290 920 306 1150"/><path d="M344 696 Q352 920 336 1150"/><path d="M378 700 Q392 900 360 1145"/>
+    </g>
+    <ellipse cx="320" cy="712" rx="70" ry="18" fill="#f1e6f4" opacity=".85"/>
+</g>
+  </svg>
+  <svg data-part="coffinrim" width="1080" height="1350" viewBox="0 0 1080 1350"><g transform="translate(-149,-618) scale(1.5)">
+    <polygon points="233,681 407,681 463,801 385,1162 255,1162 177,801" fill="none" stroke="#6b3f2a" stroke-width="20" stroke-linejoin="round"/>
+    <polygon points="233,681 407,681 463,801 385,1162 255,1162 177,801" fill="none" stroke="#8a5638" stroke-width="5" stroke-linejoin="round"/>
+</g>
+  </svg>
+  <svg data-part="lid" width="1080" height="1350" viewBox="0 0 1080 1350"><g transform="translate(-149,-618) scale(1.5)">
+    <defs>
+      <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#6b3f2a"/><stop offset=".5" stop-color="#8a5638"/><stop offset="1" stop-color="#5e3622"/></linearGradient>
+      <filter id="lsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="-6" dy="18" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+    </defs>
+    <g filter="url(#lsh)">
+      <polygon points="226,672 414,672 474,800 392,1172 248,1172 166,800" fill="url(#wood)" stroke="#4a2a1c" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="244,692 396,692 448,802 376,1148 264,1148 192,802" fill="none" stroke="#a46a46" stroke-width="3" opacity=".7"/>
+      <g stroke="#5a3322" stroke-width="2" opacity=".45" fill="none">
+        <path d="M210 860 Q300 850 430 870"/><path d="M220 960 Q320 975 420 955"/><path d="M240 1060 Q320 1050 400 1066"/>
+      </g>
+      <rect x="250" y="880" width="140" height="96" rx="10" fill="#e8d6a8" stroke="#b08a4a" stroke-width="4"/>
+      <text x="320" y="928" text-anchor="middle" font-family="Georgia, serif" font-size="40" font-weight="700" fill="#3a2414">RIP</text>
+      <text x="320" y="958" text-anchor="middle" font-family="Inter Tight, Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#3a2414">USER PATIENCE</text>
+      <circle cx="456" cy="820" r="9" fill="#d9b25a"/><circle cx="184" cy="820" r="9" fill="#d9b25a"/>
+    </g>
+</g>
+  </svg>
+
+  <div class="stamp mono" data-part="stamp"><div class="t">TIME OF DEATH</div><div class="v">Step 3 · “Continue”</div></div>
+
+  <div class="cause" data-part="cause"><div class="pin"></div>
+    <div class="k mono">CAUSE OF DEATH</div>
+    <div class="v">No button that says “Cancel”.</div>
+    <div class="n">Not even Dr. Fuzz survived it. 🩺</div>
+  </div>
+<script>
+  const part = new URLSearchParams(location.search).get("part") || "bg";
+  if (part === "bg") document.body.classList.add("bg");
+  document.querySelectorAll("[data-part]").forEach(el => { if (el.dataset.part !== part) el.style.display = "none"; });
+</script>
+</body>
+</html>
