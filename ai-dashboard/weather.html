@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metric forecast</title>
+<meta name="claude:search" content="A dashboard concept that shows a team's weekly metric as a night landscape: the ground rises and falls with the numbers, and each week's sky shows sun when it met target, rain when it missed, and a storm when readings failed. Drag, scroll or use the arrow keys to travel through the weeks, filter by weather, or ask for a metric and team in one sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef2ff;--mute:#9aa6d6;--sun:#f7e463;--rain:#4fc1c6;--storm:#e8452c;--blue:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120vw 60vh at 50% 78%,#1b2a78 0,transparent 70%),linear-gradient(#070d24,#0b1433 55%,#0b1433);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px) 0;font-size:14px;color:var(--mute)}
+header b{font:700 15px 'Red Hat Display';color:var(--ink);letter-spacing:.01em}header a{color:var(--mute)}
+.hero{padding:10px clamp(16px,4vw,48px) 0;max-width:1240px}
+h1{font:800 clamp(30px,4.4vw,52px)/1.05 'Red Hat Display',system-ui;margin:10px 0 12px;max-width:22ch}
+.say{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--mute)}
+.say select{appearance:none;background:#ffffff0f;border:1px solid #ffffff24;border-radius:999px;padding:7px 30px 7px 14px;min-height:40px;font-size:16px;font-weight:600;color:var(--ink);background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.say option{background:#0b1433}
+.land{position:relative;margin-top:8px;overflow:hidden}
+#rvSky{display:block;width:100%;height:clamp(300px,calc(100vh - 340px),520px);touch-action:pan-y;cursor:grab}#rvSky:active{cursor:grabbing}
+.read{position:absolute;left:calc(50% + var(--mx,260px));top:42%;transform:translate(26px,-50%);pointer-events:none;white-space:nowrap}
+.read .w{font-size:13px;color:var(--mute)}.read .v{font:800 clamp(26px,3vw,36px)/1.1 'Red Hat Display'}.read .c{font-size:14px;font-weight:600}
+.c.pos{color:var(--sun)}.c.neg{color:var(--rain)}.c.err{color:#ff8a70}
+.hint{position:absolute;right:clamp(16px,4vw,48px);bottom:42px;font-size:13px;color:var(--mute);pointer-events:none}
+.dock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;align-items:center;padding:4px clamp(16px,4vw,48px) 22px}
+.lens{display:flex;flex-wrap:wrap;gap:6px}
+.lens button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff1f;color:var(--mute);font-weight:500;transition:background .25s,color .25s,border-color .25s}
+.lens button b{font-weight:500;opacity:.7}
+.lens button[aria-pressed=true]{background:var(--ink);color:#0b1433;border-color:var(--ink)}
+.g{width:11px;height:11px;border-radius:50%;flex:none}.g.pos{background:var(--sun);box-shadow:0 0 10px var(--sun)}.g.neg{background:var(--rain);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}.g.err{background:var(--storm);clip-path:polygon(55% 0,10% 58%,45% 58%,35% 100%,90% 40%,55% 40%)}.g.all{background:conic-gradient(var(--sun) 0 33%,var(--rain) 0 66%,var(--storm) 0)}
+form{display:flex;align-items:center;gap:8px;background:#ffffff12;border:1px solid #ffffff26;border-radius:999px;padding:5px 5px 5px 20px}
+form input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:16px;min-height:42px}form input::placeholder{color:#a9b3dd}
+form button{width:44px;height:44px;border-radius:50%;background:var(--sun);color:#0b1433;font-weight:800;font-size:18px}
+#reply{grid-column:1/-1;margin:-6px 0 0;min-height:1.5em;font-size:14px;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:0 clamp(16px,4vw,48px) 28px}
+.strip button{display:grid;justify-items:center;gap:6px;padding:10px 0;border-radius:14px;color:var(--mute);font-size:12px;transition:background .25s,color .25s,opacity .25s}
+.strip button:hover{background:#ffffff0d}.strip button[aria-current=true]{background:#ffffff17;color:var(--ink)}.strip button.dim{opacity:.35}
+.note{padding:0 clamp(16px,4vw,48px) 28px;font-size:13px;color:#7f8bbd}
+@media(max-width:760px){.read{left:calc(50% + 14px);top:30%;transform:none;white-space:normal;max-width:calc(50% - 22px)}.read .v{font-size:24px}.read .c{font-size:13px;line-height:1.3}.dock{grid-template-columns:1fr}.strip{grid-template-columns:repeat(6,minmax(0,1fr))}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>Forecast</b><a href="index.html">Classic dashboard</a></header>
+<section class="hero">
+ <h1 id="finding">Reading the weather…</h1>
+ <div class="say"><select id="sm" aria-label="Metric"></select><span>for</span><select id="sw" aria-label="Team or person"></select><span>over the last 12 weeks</span></div>
+</section>
+<section class="land" aria-label="Weekly landscape">
+ <canvas id="rvSky" tabindex="0" role="img" aria-label="Landscape of the last 12 weeks"></canvas>
+ <div class="read" aria-live="polite"><div class="w" id="rw"></div><div class="v" id="rv"></div><div class="c" id="rc"></div></div>
+ <div class="hint">Drag, scroll or use ← → to travel</div>
+</section>
+<section class="dock">
+ <div class="lens" id="lens" role="group" aria-label="Show weather"></div>
+ <form id="ask"><input id="q" placeholder="Ask: storms in Support response time" aria-label="Ask for a metric, team, person or weather" autocomplete="off"><button aria-label="Ask">→</button></form>
+ <p id="reply" aria-live="polite"></p>
+</section>
+<nav class="strip" id="strip" aria-label="Weeks"></nav>
+<p class="note">Sample data for a made-up company. Sun means the week met its target, rain means it missed, and a storm means some readings failed to record. The assistant follows written rules and is not a live AI model.</p>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+// ---- sample data (same generator as the classic dashboard, so the numbers match)
+const M={revenue:{n:'Revenue',t:120,f:v=>'₹'+Math.round(v)+'K',re:/revenue|sales figures|money|income/},
+ tickets:{n:'Tickets solved',t:40,f:v=>Math.round(v)+'',re:/ticket|solved|resolved/},
+ response:{n:'Response time',t:30,low:1,f:v=>Math.round(v)+' min',re:/respon|reply|speed|slow/},
+ csat:{n:'Satisfaction',t:4.2,f:v=>v.toFixed(1)+' / 5',re:/csat|satisf|happy|happiness/}};
+const TEAMS={Sales:['Aarav','Meera','Kabir','Zoya'],Support:['Priya','Rohan','Isha','Dev'],Product:['Anika','Farhan','Leela','Omar'],Marketing:['Tara','Nikhil','Sana','Vikram']};
+const T=Object.keys(TEAMS),P=T.flatMap(t=>TEAMS[t]),ORG='Whole org',W=12;
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,D={};
+for(const m in M)for(const p of P){const base=.93+rnd()*.17,sl=(rnd()-.45)*.014,team=T.find(t=>TEAMS[t].includes(p));
+ D[m+p]=Array.from({length:W},(_,w)=>{let r=base+sl*w+(rnd()-.5)*.13;if(team==='Support'&&m==='response'&&w>5&&w<9)r-=.2;if(p==='Priya')r+=.05+w*.008;
+  let bad=rnd()<.025;if(team==='Support'&&m==='response'&&(w===9||w===10)&&p!=='Priya')bad=true;
+  if(m==='csat')r=1+(r-1)*.5;return bad?null:M[m].low?M[m].t/r:M[m].t*r})}
+const members=e=>e===ORG?P:TEAMS[e]||[e];
+const pt=(m,e,w)=>{const a=members(e).map(p=>D[m+p][w]),ok=a.filter(v=>v!=null),v=ok.length?ok.reduce((x,y)=>x+y)/ok.length:null,f=a.length-ok.length;
+ const pct=v==null?null:(M[m].low?M[m].t/v:v/M[m].t);return{w,v,pct,f,n:a.length,s:f?'err':pct>=1?'pos':'neg'}};
+const WX={all:['All weather'],pos:['Sunny','met target'],neg:['Rain','missed target'],err:['Storm','readings failed']};
+
+// ---- state
+let S={metric:'revenue',who:ORG,lens:'all',at:W-1},wk=[],SKY=null;
+const X=i=>240*i+120;let MX=1060;   // the marker sits at x=1060 of the 1600-wide scene (the centre, 800, on narrow screens)
+function compute(){wk=Array.from({length:W},(_,i)=>pt(S.metric,S.who,i));const q=wk.filter(p=>p.pct!=null).map(p=>p.pct).concat(1),lo=Math.min(...q),hi=Math.max(...q),pad=(hi-lo)*.1||.05;
+ wk.forEach(p=>p.top=p.pct==null?440:430-(p.pct-(lo-pad))/((hi+pad)-(lo-pad))*180)}
+const count=k=>wk.filter(p=>p.s===k).length;
+function headline(){const who=S.who,m=M[S.metric].n.toLowerCase(),s=count('pos'),r=count('neg'),e=count('err');
+ if(S.lens!=='all'){const n=count(S.lens);return `${who}: ${n} ${S.lens==='pos'?'sunny':S.lens==='neg'?'rainy':'stormy'} week${n===1?'':'s'} for ${m}`}
+ return e>=3?`${who} ${m}: stormy, ${e} weeks with failed readings`:s>=r?`${who} ${m}: mostly sunny, ${s} of 12 weeks on target`:`${who} ${m}: mostly rain, ${r} of 12 weeks below target`}
+
+function render(){compute();$('finding').textContent=headline();$('sm').value=S.metric;$('sw').value=S.who;
+ $('lens').replaceChildren(...['all','pos','neg','err'].map(k=>{const b=mk('button');b.type='button';b.setAttribute('aria-pressed',S.lens===k);b.append(mk('i',null,'g '+k),k==='all'?'All':WX[k][0]+(k==='err'?'s':''),' ',mk('b',k==='all'?'12':count(k)));b.onclick=()=>{S.lens=k;const m=k==='all'?-1:wk.map((p,i)=>p.s===k?i:-1).filter(i=>i>=0).pop();if(m!=null&&m>=0)S.at=m;render()};return b}));
+ $('strip').replaceChildren(...wk.map((p,i)=>{const b=mk('button');b.type='button';b.setAttribute('aria-current',i===S.at);b.classList.toggle('dim',S.lens!=='all'&&p.s!==S.lens);b.setAttribute('aria-label',`Week ${i+1}, ${WX[p.s][0]}, ${p.v==null?'no reading':M[S.metric].f(p.v)}`);b.append(mk('i',null,'g '+p.s),'W'+(i+1));b.onclick=()=>travel(i);return b}));
+ sky();read()}
+function read(){const p=wk[S.at],m=M[S.metric];$('rw').textContent=`Week ${S.at+1} · ${S.who}`;$('rv').textContent=p.v==null?'No reading':m.f(p.v);
+ const c=$('rc');c.className='c '+p.s;c.textContent=p.s==='err'?`Storm · ${p.f} of ${p.n} readings failed`:`${WX[p.s][0]} · ${Math.abs(Math.round((p.pct-1)*100))}% ${p.s==='pos'?'above':'below'} target`;
+ [...$('strip').children].forEach((b,i)=>b.setAttribute('aria-current',i===S.at));
+ $('rvSky').setAttribute('aria-label',`${M[S.metric].n} for ${S.who}. Week ${S.at+1}: ${$('rv').textContent}, ${c.textContent}.`)}
+function sky(){if(!SKY)return;const v=SKY.vm;wk.forEach((p,i)=>{v.number('top'+i).value=p.top;const on=S.lens==='all'||p.s===S.lens,a=on?1:.16;
+  v.number('sun'+i).value=p.s==='pos'?a:0;v.number('rain'+i).value=p.s==='neg'?a:0;v.number('bolt'+i).value=p.s==='err'?a:0});aim()}
+function aim(){if(!SKY)return;const v=SKY.vm;v.number('cam').value=MX-X(S.at);v.number('fy').value=wk[S.at].top;for(let i=0;i<W;i++)v.number('f'+i).value=i===S.at?1:0;SKY.kick?.()}
+function travel(i){S.at=Math.max(0,Math.min(W-1,i));aim();read()}
+
+// ---- controls
+for(const k in M){const o=mk('option',M[k].n);o.value=k;$('sm').append(o)}
+[ORG,...T.flatMap(t=>[t,...TEAMS[t]])].forEach(e=>{const o=mk('option',TEAMS[e]||e===ORG?e:'  '+e);o.value=e;$('sw').append(o)});
+$('sm').onchange=e=>{S.metric=e.target.value;$('reply').textContent='';render()};$('sw').onchange=e=>{S.who=e.target.value;$('reply').textContent='';render()};
+function understand(t){const s=t.toLowerCase(),c={};for(const k in M)if(M[k].re.test(s)||s.includes(M[k].n.toLowerCase()))c.metric=k;
+ for(const e of[ORG,...T,...P])if(new RegExp('\\b'+e.toLowerCase()+'\\b').test(s))c.who=e;if(/\b(org|company|everyone|whole)\b/.test(s))c.who=ORG;
+ if(/sun|positive|good|on target|met|above|win/.test(s))c.lens='pos';else if(/rain|negative|miss|below|bad|under/.test(s))c.lens='neg';else if(/storm|error|fail|broken|lightning/.test(s))c.lens='err';else if(/\ball\b|everything|any weather/.test(s))c.lens='all';
+ const w=s.match(/\b(?:week|w)\s?(\d{1,2})\b/);if(w&&+w[1]>=1&&+w[1]<=12)c.at=+w[1]-1;return c}
+$('ask').onsubmit=e=>{e.preventDefault();const t=$('q').value.trim();if(!t)return;const c=understand(t);
+ if(!Object.keys(c).length){$('reply').textContent='Try a metric (revenue, tickets, response time, satisfaction), a team or person, and sunny, rain or storms.';return}
+ if(SKY)for(let i=0;i<W;i++)SKY.vm.number('top'+i).value=446;   // the land sinks, then rises with the answer
+ setTimeout(()=>{Object.assign(S,c);compute();if(c.lens&&c.lens!=='all'&&c.at==null){const m=wk.map((p,i)=>p.s===c.lens?i:-1).filter(i=>i>=0).pop();if(m!=null)S.at=m}
+  render();$('reply').textContent=`Showing ${M[S.metric].n.toLowerCase()} for ${S.who}${S.lens==='all'?'':', '+WX[S.lens][0].toLowerCase()+' weeks'}.`;$('q').value=''},SKY?520:0)};
+const cv=$('rvSky');
+cv.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();travel(S.at+d)}});
+addEventListener('keydown',e=>{if(e.target===document.body){const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();travel(S.at+d)}}});
+let wh=0,whT=0;cv.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();wh+=d;const n=performance.now();if(Math.abs(wh)>40&&n-whT>160){travel(S.at+Math.sign(wh));wh=0;whT=n}},{passive:false});
+// drag: the land follows the finger, then settles on the nearest week
+let drag=null;const scale=()=>Math.max(cv.clientWidth/1600,cv.clientHeight/480);
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,cam:MX-X(S.at),moved:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag||!SKY)return;const dx=(e.clientX-drag.x)/scale();drag.moved=Math.max(drag.moved,Math.abs(dx));const cam=drag.cam+dx;SKY.vm.number('cam').value=cam;
+ const i=Math.max(0,Math.min(W-1,Math.round((MX-cam-120)/240)));if(i!==S.at){S.at=i;SKY.vm.number('fy').value=wk[i].top;for(let j=0;j<W;j++)SKY.vm.number('f'+j).value=j===i?1:0;read()}});
+const end=e=>{if(!drag)return;if(drag.moved<4){const r=cv.getBoundingClientRect(),ax=800+(e.clientX-r.left-r.width/2)/scale();travel(Math.round((ax-(MX-X(S.at))-120)/240))}else travel(S.at);drag=null};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+
+render();
+
+// ---- the landscape itself: Rive scene "Terrain" from rive-weather/ (rive-weather.riv)
+(async()=>{try{
+ const src='rive-weather.riv';if(!(await fetch(src,{method:'HEAD'})).ok)throw 'no file';
+ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://unpkg.com/@rive-app/canvas@2';s.onload=ok;s.onerror=no;document.head.append(s)});
+ const r=await new Promise((ok,no)=>{const r=new rive.Rive({src,canvas:cv,artboard:'Terrain',stateMachines:'Terrain',autoplay:true,autoBind:true,layout:new rive.Layout({fit:rive.Fit.Cover,alignment:rive.Alignment.BottomCenter}),onLoad:()=>{r.resizeDrawingSurfaceToCanvas();r.viewModelInstance?ok(r):no('no view model')},onLoadError:no})});
+ SKY={r,vm:r.viewModelInstance};sky();
+ // reduced motion: the scene plays only long enough to settle after each change, then holds still
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){SKY.kick=()=>{r.play();clearTimeout(SKY.t);SKY.t=setTimeout(()=>r.pause(),1400)};SKY.kick()}
+ const place=()=>{r.resizeDrawingSurfaceToCanvas();MX=cv.clientWidth<900?800:1060;SKY.vm.number('mx').value=MX;aim();document.querySelector('.read').style.setProperty('--mx',(MX-800)*scale()+'px')};place();addEventListener('resize',place);
+}catch(e){console.warn('Landscape off:',e);cv.hidden=true}})();
+}
+</script>
+</body>
+</html>

@@ -59,6 +59,11 @@ body.canvas{color-scheme:dark;--ink:#f7f3ff;--mute:#b5abd1;--acc:#f7f3ff;--onacc
 .pp{transform-box:fill-box;transform-origin:center;animation:popin .5s cubic-bezier(.16,1,.3,1) calc(var(--i)*22ms) backwards}@keyframes popin{from{opacity:0}}
 .now{transform-box:fill-box;transform-origin:center;animation:beat 2.8s ease-in-out infinite}@keyframes beat{50%{scale:2;opacity:0}}.still .now{animation-play-state:paused}
 @media(max-width:820px){.canvas .wrap{padding-inline:20px}.canvas .chart,.quiet,.peek{width:calc(100% - 40px)}.quiet{display:flex;flex-direction:column;gap:0}.quiet>*{justify-content:center!important}.peek{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0}.canvas .tile{height:148px;border-radius:20px;padding:15px 16px}.tile .dl{position:static;display:block}.tile svg{width:100%;height:46px;top:auto;bottom:4px}.canvas .tile[aria-pressed=true]{translate:0}.canvas .tile:is(:hover,:focus-visible){translate:0}.canvas .chart{margin-block:22px 8px}.canvas .who{max-height:320px;border:0}}
+.rv{display:none}body.rive .rv{display:block}body.rive .sym{display:none}
+.canvas .send{position:relative;overflow:visible}.send .rv{position:absolute;width:72px;height:72px;left:-14px;top:-14px;pointer-events:none}
+#rvScrub{align-self:flex-start;margin-top:-14px;touch-action:none;cursor:ew-resize}body.rive:not(.scrub) #rvScrub{display:none}
+#rvLens{width:48px;height:48px;margin:0 auto 6px}#rvLens[hidden]{display:none}
+#fav{display:inline-flex;align-items:center;gap:2px}#fav .rv{width:28px;height:28px;margin:-6px 0 -6px -8px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.fl8,.lush *{animation:none!important}.canvas .tile{transition:none}#still{display:none}}
 .who button{display:flex;background:none;width:100%;align-items:center;gap:9px;text-align:start;min-height:36px;padding:4px 10px;border-color:transparent;font-weight:500;border-radius:9px}
 .who button.team{font-weight:700;margin-top:6px}.who button.per{padding-inline-start:24px}
@@ -98,14 +103,15 @@ footer{border-top:1px solid var(--line);padding-block:16px 32px}
 
 <main class="wrap">
 <div id="ai"><div class="room">
- <div class="say"><h2 id="finding"></h2>
+ <div class="say"><canvas class="rv" id="rvLens" width="96" height="96" aria-hidden="true"></canvas><h2 id="finding"></h2>
   <div class="ask1"><select id="hm" aria-label="Metric"></select><span id="per">for</span><details id="whoBox"><summary aria-label="People and teams"><span id="whoLab"></span></summary><div class="who" id="who"></div></details><span>over the</span><select id="hw" aria-label="Dates"><option value="12">last 12 weeks</option><option value="8">last 8 weeks</option><option value="4">last 4 weeks</option></select></div></div>
  <div class="chart" id="aiChart"></div>
+ <canvas class="rv" id="rvScrub" width="1520" height="200" aria-label="Week scrubber: drag to pick a week" role="img"></canvas>
  <div class="quiet"><div class="lens" id="lens"></div><div class="legend" id="aiLegend"></div><div id="types"></div></div>
- <form class="dock" id="askForm"><input id="q" autocomplete="off" aria-label="Ask for any metric, person or chart" placeholder="Ask for any metric or person"><button class="send" aria-label="Show it">→</button></form>
+ <form class="dock" id="askForm"><input id="q" autocomplete="off" aria-label="Ask for any metric, person or chart" placeholder="Ask for any metric or person"><button class="send" aria-label="Show it"><span class="sym" aria-hidden="true">→</span><canvas class="rv" id="rvSend" width="144" height="144" aria-hidden="true"></canvas></button></form>
  <p id="reply" aria-live="polite"></p>
  <div class="peek" id="peek"></div></div>
- <div class="top2" style="margin-top:22px"><label>Viewing as <select id="role"></select></label><button id="undo">Undo</button><button id="split">Split into people</button><button id="fav"></button><button id="still" type="button" aria-pressed="false">Pause motion</button></div>
+ <div class="top2" style="margin-top:22px"><label>Viewing as <select id="role"></select></label><button id="undo">Undo</button><button id="split">Split into people</button><button id="fav"><span class="sym" id="favG" aria-hidden="true"></span><canvas class="rv" id="rvFav" width="112" height="112" aria-hidden="true"></canvas> <span id="favT"></span></button><button id="still" type="button" aria-pressed="false">Pause motion</button></div>
 </div>
 
 <div id="old" hidden><div class="old"><nav id="nav"></nav>
@@ -150,7 +156,14 @@ const ROLE={admin:{n:'Admin',see:[ORG,...T,...P],start:[ORG],own:ORG,more:['reve
 let role='admin';const can=e=>ROLE[role].see.includes(e);
 const fresh=()=>({metric:'revenue',who:[...ROLE[role].start],weeks:12,chart:fav,lens:'all',view:'view',pins:[keyOf({metric:'revenue',who:ROLE[role].start})]});
 const keyOf=s=>s.metric+'|'+s.who.join(','),unkey=k=>{const[m,w]=k.split('|');return{metric:m,who:w.split(',')}};
-let S=fresh(),hist=[],mode='ai',slots={},R=null,oldTab='ov',run=null,res={};
+var RV=null; // var, not let: the Rive loader script below sets it
+// line up the Rive week scrubber under the line chart (its track runs 30-730 in a 760x100 artboard) and feed it the weekly bars
+function placeScrub(){const c=$('rvScrub'),ok=RV&&RV.scrub&&window.chartX&&S.chart==='line';document.body.classList.toggle('scrub',!!ok);if(!ok)return;
+ const [v,x0,x1]=window.chartX,k=(x1-x0)/700,r=v.getBoundingClientRect(),p=c.parentElement.getBoundingClientRect(),sc=r.width/v.viewBox.baseVal.width;
+ c.style.width=760*k*sc+'px';c.style.height=100*k*sc+'px';c.style.marginLeft=(r.left-p.left+(x0-30*k)*sc)+'px';
+ const all=S.who.map(e=>pts(S,e)),wk=Array.from({length:W},(_,i)=>{const q=all.map(a=>a[i]?.pct).filter(x=>x!=null);return q.length?q.reduce((a,b)=>a+b,0)/q.length:null}),ok2=wk.filter(x=>x!=null),lo=Math.min(...ok2),hi=Math.max(...ok2);
+ wk.forEach((x,i)=>RV.scrub.number('h'+i).value=x==null?0:.15+.85*(x-lo)/((hi-lo)||1));
+ RV.scrubR.resizeDrawingSurfaceToCanvas()}let S=fresh(),hist=[],mode='ai',slots={},R=null,oldTab='ov',run=null,res={};
 // a colour stays with its person or team for as long as they are selected
 const setWho=()=>{for(const k in slots)if(!S.who.includes(k))delete slots[k];for(const e of S.who)if(!(e in slots)){const u=Object.values(slots);slots[e]=[0,1,2,3,4,5].find(i=>!u.includes(i))}};
 const go=ch=>{hist.push(JSON.stringify(S));if(hist.length>50)hist.shift();const was=keyOf(S);Object.assign(S,ch);
@@ -238,7 +251,7 @@ const runs=a=>{const o=[];let r=[];a.forEach(q=>{if(q)r.push(q);else if(r.length
 function fade(v,c,top){const id='g'+ ++gid,g=el(el(v,'defs',{}),'linearGradient',{id,x1:0,x2:0,y1:0,y2:1});[[0,top],[1,0]].forEach(([o,q])=>{const s=el(g,'stop',{offset:o,'stop-opacity':q});s.style.stopColor=c});return`url(#${id})`}
 const arc=(cx,cy,r,a,b)=>{const f=q=>[cx+r*Math.cos(q),cy+r*Math.sin(q)],[x,y]=f(a),[u,w]=f(b);return`M${x} ${y}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${u} ${w}`};
 // large graphs on the answer screen
-function lush(box,leg,s,all,val,on,col,W0,addLeg){
+function lush(box,leg,s,all,val,on,col,W0,addLeg){window.chartFocus=null;window.chartX=null;
  const m=M[s.metric],nar=W0<440,n=s.weeks,N0=all.length,wk=i=>(nar?'':'W')+(W-n+i+1),cnt=s.lens!=='all',v=document.createElementNS(NS,'svg'),BOX=Math.round(nar?300:Math.max(230,Math.min(430,innerHeight-512))),R=Math.min(88,Math.max(50,(BOX-22)/N0)),RH=Math.min(62,(BOX-28)/N0),cols=nar?Math.min(2,N0):N0<4?N0:N0===4?4:3,rows=Math.ceil(N0/cols),GH=Math.max(150,BOX/rows),
  H=s.chart==='line'?BOX:s.chart==='bar'?N0*R+22:s.chart==='gauge'?rows*GH:N0*RH+28;
  v.setAttribute('height',H);v.setAttribute('viewBox',`0 0 ${W0} ${H}`);v.setAttribute('role','img');v.setAttribute('class','lush');v.setAttribute('aria-label',`${m.n}, ${s.who.join(', ')}, last ${n} weeks. The Table view has every value.`);box.append(v);v.onpointerleave=()=>hide(box);
@@ -255,6 +268,7 @@ function lush(box,leg,s,all,val,on,col,W0,addLeg){
   addLeg('u','repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 6px)','Target '+m.f(m.t)+', above is better');if(!cnt&&all.flat().some(p=>p.s==='err'))addLeg('em','#fbb315','Error');
   const focus=i=>{band.setAttribute('opacity',i<0?0:.35);if(i>=0){band.setAttribute('x1',X(i));band.setAttribute('x2',X(i))}pill.forEach((t,j)=>{t.setAttribute('opacity',j===i?1:i>=0&&every>1&&Math.abs(j-i)===1?0:(n-1-j)%every?0:.8);t.style.fill=j===i?'var(--ink)':''});dots.forEach(([j,d])=>d.setAttribute('opacity',j===i?1:0))};
   v.onpointermove=e=>{const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-v.getBoundingClientRect().left-x0)/cw)));focus(i);tipAt(box,X(i),6,'Week '+(W-n+i+1),all.map(q=>[col(q[i].e),val(q[i]),note(q[i])]))};v.addEventListener('pointerleave',()=>focus(-1));
+  if(!nar&&n===W){window.chartFocus=i=>{focus(i);tipAt(box,X(i),6,'Week '+(i+1),all.map(q=>[col(q[i].e),val(q[i]),note(q[i])]))};window.chartX=[v,X(0),X(n-1)]}
  }else if(s.chart==='bar'){
   // rows of light: a week-by-week strip of columns would repeat Line, so this compares totals
   const d=all.map(q=>({q,e:q[0].e,x:cnt?q.filter(on).length:avg(q)||0,r:pct(q)})).sort((p,q)=>q.x-p.x),mx=cnt?n:Math.max(m.t,...d.map(q=>q.x))*1.05,N=cnt?n:Math.floor(W0/11),g=W0/N,big=R>=74;
@@ -322,8 +336,9 @@ function render(){
   const fl=S.who.flatMap(e=>pts(S,e));for(const b of $('lens').children)b.querySelector('b').textContent=b.dataset.k==='all'?fl.length:fl.filter(p=>p.s===b.dataset.k).length;
   for(const b of $('who').children){const e=b.dataset.k,o=S.who.includes(e);b.hidden=!can(e);b.setAttribute('aria-pressed',o);b.firstChild.style.cssText=o?`background:var(--s${slots[e]});border-color:transparent`:''}
   {const t=finding(),i=t.search(/, | is /),c=i<0?0:i+(t[i]===','?1:0);$('finding').replaceChildren(t.slice(0,c),mk('b',t.slice(c)))}
-  $('fav').textContent=S.chart===fav?`★ ${CH[fav][0]} is your default`:`☆ Make ${CH[S.chart][0].toLowerCase()} my default`;$('split').hidden=!(S.who.length===1&&TEAMS[S.who[0]]?.every(can));$('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.45;
-  draw($('aiChart'),$('aiLegend'),S,slots)
+  $('favG').textContent=S.chart===fav?'★':'☆';$('favT').textContent=S.chart===fav?`${CH[fav][0]} is your default`:`Make ${CH[S.chart][0].toLowerCase()} my default`;
+  if(RV){RV.fav.boolean('on').value=S.chart===fav;$('rvLens').hidden=S.lens==='all';RV.lens.number('kind').value={pos:0,neg:1,err:2}[S.lens]??0}$('split').hidden=!(S.who.length===1&&TEAMS[S.who[0]]?.every(can));$('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.45;
+  draw($('aiChart'),$('aiLegend'),S,slots);placeScrub()
  }else{for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.k===oldTab);$('ov').hidden=oldTab!=='ov';$('rep').hidden=oldTab!=='rep';if(R&&oldTab==='rep')draw($('oldChart'),$('oldLegend'),R,{[R.who[0]]:0})}
  check()}
 
@@ -336,7 +351,7 @@ addEventListener('click',e=>{if(!e.target.closest('#whoBox'))$('whoBox').open=fa
 const clear=()=>{hist=[];$('reply').textContent='';$('q').value=''};
 $('role').onchange=e=>{role=e.target.value;clear();S=fresh();render()};
 $('still').onclick=e=>{const p=document.body.classList.toggle('still');e.target.textContent=p?'Play motion':'Pause motion';e.target.setAttribute('aria-pressed',p)};
-$('askForm').onsubmit=e=>{e.preventDefault();ask($('q').value)};
+$('askForm').onsubmit=e=>{e.preventDefault();const v=$('q').value;if(!RV)return ask(v);RV.send.boolean('thinking').value=true;setTimeout(()=>{ask(v);RV.send.boolean('thinking').value=false},650)};
 $('fav').onclick=()=>{fav=S.chart;store.set(fav);render()};$('split').onclick=()=>go({who:[...TEAMS[S.who[0]]]});$('undo').onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());$('reply').textContent='';render()}};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.mode!==mode){stop();mode=b.dataset.mode;render()}};
 [['ov','Overview'],['rep','Reports']].forEach(([k,n])=>{const b=mk('button',n);b.dataset.k=k;b.onclick=()=>{oldTab=k;render()};$('nav').append(b)});
@@ -363,6 +378,21 @@ let lastW=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;i
 const boot=d=>{if(d&&d.S){role=ROLE[d.role]?d.role:'admin';S={...fresh(),...d.S};mode=d.mode;res=d.res||{};$('q').value=d.q||'';say()}render()};
 window.claude?.hot?.snapshot?.(()=>({S,mode,role,res,q:$('q').value}));window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
+</script>
+<script>
+// Rive micro-animations (ask button, point-type icon, favourite star). Made with the Rive CLI from rive-ui/.
+// Loads only when rive-ui.riv sits next to this page; otherwise the plain glyphs stay.
+(async()=>{try{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const src='rive-ui.riv';if(!(await fetch(src,{method:'HEAD'})).ok)return;
+ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://unpkg.com/@rive-app/canvas@2';s.onload=ok;s.onerror=no;document.head.append(s)});
+ const make=(id,ab)=>new Promise((ok,no)=>{const r=new rive.Rive({src,canvas:document.getElementById(id),artboard:ab,stateMachines:ab,autoplay:true,autoBind:true,onLoad:()=>{r.resizeDrawingSurfaceToCanvas();r.viewModelInstance?ok(r):no()},onLoadError:no})});
+ const all=await Promise.all([make('rvSend','Send'),make('rvLens','Lens'),make('rvFav','Fav'),make('rvScrub','Scrub')]);
+ RV={send:all[0].viewModelInstance,lens:all[1].viewModelInstance,fav:all[2].viewModelInstance,scrub:all[3].viewModelInstance,scrubR:all[3]};
+ RV.scrub.number('week').on(()=>{const w=Math.round(RV.scrub.number('week').value);window.chartFocus?.(w)});
+ document.body.classList.add('rive');render();
+ document.getElementById('still').addEventListener('click',()=>{const p=document.body.classList.contains('still');all.forEach(r=>p?r.pause():r.play())});
+}catch(e){RV=null;document.body.classList.remove('rive')}})();
 </script>
 </body>
 </html>

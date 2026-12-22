@@ -1,0 +1,506 @@
+<Rive version="1" kind="fragment">
+    <!-- Dr. Fuzz, the UX Surgery mascot. Hover: he raises his torch and searches.
+         Click (or set spotted=true from the page): "spotted it!" -->
+    <ViewModel defaultInstanceId="0:41" name="Fuzz" id="0:40">
+        <ViewModelPropertyBoolean name="hover" id="0:45"/>
+        <ViewModelPropertyBoolean name="spotted" id="0:46"/>
+        <ViewModelInstance exports="true" name="Default" id="0:41">
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:45"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:46"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:40" viewModelInstanceId="0:41" styleId="0:5" width="500" height="620" name="Dr Fuzz" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <Fill name="Background">
+            <SolidColor colorValue="FF0C0C0F" name="Color"/>
+        </Fill>
+
+        <Node x="250" y="560" name="Fuzz" id="0:20">
+
+            <!-- "!" that pops when he spots the problem -->
+            <Node x="118" y="-352" opacity="0" scaleX="0.3" scaleY="0.3" name="Exclaim" id="0:105">
+                <Shape y="-10" name="Bar">
+                    <Rectangle width="16" height="48" cornerRadiusTL="8" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFBB315" name="C"/></Fill>
+                </Shape>
+                <Shape y="30" name="Dot">
+                    <Ellipse width="16" height="16" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFBB315" name="C"/></Fill>
+                </Shape>
+                <Shape name="Burst">
+                    <PointsPath isClosed="false" name="L1"><StraightVertex x="-26" y="-34"/><StraightVertex x="-38" y="-46"/></PointsPath>
+                    <PointsPath isClosed="false" name="L2"><StraightVertex x="26" y="-34"/><StraightVertex x="38" y="-46"/></PointsPath>
+                    <PointsPath isClosed="false" name="L3"><StraightVertex x="0" y="-48"/><StraightVertex x="0" y="-64"/></PointsPath>
+                    <Stroke thickness="4" cap="round" name="Stroke"><SolidColor colorValue="FFFBB315" name="C"/></Stroke>
+                </Shape>
+            </Node>
+
+            <!-- right arm (viewer's right) with the torch; pivots at the shoulder -->
+            <Node x="80" y="-138" rotation="0.45" name="ArmR" id="0:103">
+                <Shape y="149" opacity="0" name="LensGlow" id="0:109">
+                    <Ellipse width="60" height="30" name="Path"/>
+                    <Fill fillRule="clockwise" name="Glow">
+                        <SolidColor colorValue="FFFFF3C8" name="C"/>
+                        <Feather strength="12" name="F"/>
+                    </Fill>
+                </Shape>
+                <Shape y="148" name="Lens">
+                    <Ellipse width="24" height="8" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFF6DC" name="C"/></Fill>
+                </Shape>
+                <Shape y="138" name="TorchHead">
+                    <Rectangle width="32" height="20" cornerRadiusTL="4" name="Path"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="-16" endX="16" name="G">
+                            <GradientStop colorValue="FF9AA3AA" position="0"/>
+                            <GradientStop colorValue="FFF1F4F6" position="0.45"/>
+                            <GradientStop colorValue="FF7E878E" position="1"/>
+                        </LinearGradient>
+                    </Fill>
+                </Shape>
+                <Shape y="92" name="Paw">
+                    <Ellipse width="52" height="46" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFA3734B" name="C"/></Fill>
+                    <Fill fillRule="clockwise" name="Shade">
+                        <SolidColor colorValue="995A3A22" name="C"/>
+                        <Feather strength="10" inner="true" offsetY="-8" name="F"/>
+                    </Fill>
+                    <Stroke thickness="8" cap="round" name="Fur">
+                        <SolidColor colorValue="FFA3734B" name="C"/>
+                        <DashPath name="D"><Dash length="2" name="On"/><Dash length="7" name="Off"/></DashPath>
+                    </Stroke>
+                </Shape>
+                <Shape y="106" name="TorchBody">
+                    <Rectangle width="20" height="62" cornerRadiusTL="4" name="Path"/>
+                    <Fill name="Fill">
+                        <LinearGradient startX="-10" endX="10" name="G">
+                            <GradientStop colorValue="FF8C959C" position="0"/>
+                            <GradientStop colorValue="FFE9EDF0" position="0.45"/>
+                            <GradientStop colorValue="FF6F787F" position="1"/>
+                        </LinearGradient>
+                    </Fill>
+                </Shape>
+                <Shape name="Arm">
+                    <Rectangle y="42" width="48" height="98" cornerRadiusTL="25" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFA3734B" name="C"/></Fill>
+                    <Fill fillRule="clockwise" name="Shade">
+                        <SolidColor colorValue="885A3A22" name="C"/>
+                        <Feather strength="14" inner="true" offsetX="-8" name="F"/>
+                    </Fill>
+                    <Stroke thickness="8" cap="round" name="Fur">
+                        <SolidColor colorValue="FFA3734B" name="C"/>
+                        <DashPath name="D"><Dash length="2" name="On"/><Dash length="7" name="Off"/></DashPath>
+                    </Stroke>
+                </Shape>
+                <!-- light beam, behind the arm; points the way the arm points -->
+                <Shape y="152" opacity="0" name="Beam" id="0:104">
+                    <PointsPath isClosed="true" isClockwise="true" name="Path">
+                        <StraightVertex x="-12" y="0"/>
+                        <StraightVertex x="12" y="0"/>
+                        <StraightVertex x="105" y="380"/>
+                        <StraightVertex x="-105" y="380"/>
+                    </PointsPath>
+                    <Fill fillRule="clockwise" name="Light">
+                        <LinearGradient startY="0" endY="380" name="G">
+                            <GradientStop colorValue="E6FFF6DC" position="0"/>
+                            <GradientStop colorValue="66FFF6DC" position="0.45"/>
+                            <GradientStop colorValue="00FFF6DC" position="1"/>
+                        </LinearGradient>
+                        <Feather strength="16" name="F"/>
+                    </Fill>
+                </Shape>
+            </Node>
+
+            <!-- head -->
+            <Node y="-205" name="Head" id="0:101">
+                <Node y="-80" name="Cap">
+                    <Shape y="-6" name="Cross">
+                        <Rectangle width="26" height="8" cornerRadiusTL="2" name="H"/>
+                        <Rectangle width="8" height="26" cornerRadiusTL="2" name="V"/>
+                        <Fill name="Fill"><SolidColor colorValue="FFF4FBF9" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="22" name="Band">
+                        <Rectangle width="162" height="16" cornerRadiusTL="8" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF22867A" name="C"/></Fill>
+                    </Shape>
+                    <Shape y="2" name="Dome">
+                        <Rectangle width="150" height="58" cornerRadiusTL="29" name="Path"/>
+                        <Fill name="Fill"><SolidColor colorValue="FF33A797" name="C"/></Fill>
+                        <Fill fillRule="clockwise" name="Shade">
+                            <SolidColor colorValue="88145A52" name="C"/>
+                            <Feather strength="12" inner="true" offsetY="-8" offsetX="6" name="F"/>
+                        </Fill>
+                    </Shape>
+                </Node>
+
+                <Node y="-42" name="Brows" id="0:108">
+                    <Shape x="-44" name="BrowL">
+                        <PointsPath isClosed="false" name="P"><StraightVertex x="-12" y="3"/><CubicMirroredVertex x="0" y="-2" rotation="0" distance="6"/><StraightVertex x="12" y="2"/></PointsPath>
+                        <Stroke thickness="4" cap="round" name="S"><SolidColor colorValue="FF5B3A26" name="C"/></Stroke>
+                    </Shape>
+                    <Shape x="44" name="BrowR">
+                        <PointsPath isClosed="false" name="P"><StraightVertex x="-12" y="2"/><CubicMirroredVertex x="0" y="-2" rotation="0" distance="6"/><StraightVertex x="12" y="3"/></PointsPath>
+                        <Stroke thickness="4" cap="round" name="S"><SolidColor colorValue="FF5B3A26" name="C"/></Stroke>
+                    </Shape>
+                </Node>
+
+                <Node y="-6" name="Eyes" id="0:102">
+                    <Shape x="-50" y="-9" name="ShineL"><Ellipse width="10" height="10" name="P"/><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+                    <Shape x="38" y="-9" name="ShineR"><Ellipse width="10" height="10" name="P"/><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+                    <Shape x="-44" name="EyeL"><Ellipse width="30" height="36" name="P"/><Fill name="F"><SolidColor colorValue="FF1B120D" name="C"/></Fill></Shape>
+                    <Shape x="44" name="EyeR"><Ellipse width="30" height="36" name="P"/><Fill name="F"><SolidColor colorValue="FF1B120D" name="C"/></Fill></Shape>
+                </Node>
+
+                <Shape x="-6" y="11" name="NoseShine">
+                    <Ellipse width="11" height="6" name="P"/>
+                    <Fill name="F"><SolidColor colorValue="99FFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape y="16" name="Nose">
+                    <Ellipse width="36" height="25" name="P"/>
+                    <Fill name="F"><SolidColor colorValue="FF3B2519" name="C"/></Fill>
+                </Shape>
+                <Shape y="0" name="Smile" id="0:107">
+                    <PointsPath isClosed="false" name="Stem"><StraightVertex x="0" y="28"/><StraightVertex x="0" y="38"/></PointsPath>
+                    <PointsPath isClosed="false" name="Curve">
+                        <StraightVertex x="-17" y="36"/>
+                        <CubicMirroredVertex x="0" y="44" rotation="0" distance="9"/>
+                        <StraightVertex x="17" y="36"/>
+                    </PointsPath>
+                    <Stroke thickness="3.5" cap="round" join="round" name="S"><SolidColor colorValue="FF3B2519" name="C"/></Stroke>
+                </Shape>
+                <Shape y="0" opacity="0" name="MouthOpen" id="0:106">
+                    <PointsPath isClosed="true" isClockwise="true" name="P">
+                        <StraightVertex x="-18" y="36"/>
+                        <StraightVertex x="18" y="36"/>
+                        <CubicMirroredVertex x="0" y="60" rotation="3.1415927" distance="11"/>
+                    </PointsPath>
+                    <Fill name="F"><SolidColor colorValue="FF5A2620" name="C"/></Fill>
+                    <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FF3B2519" name="C"/></Stroke>
+                </Shape>
+                <Shape y="34" name="Muzzle">
+                    <Ellipse width="106" height="76" name="P"/>
+                    <Fill name="F"><SolidColor colorValue="FFD6AC85" name="C"/></Fill>
+                    <Fill fillRule="clockwise" name="Shade">
+                        <SolidColor colorValue="55A06C48" name="C"/>
+                        <Feather strength="10" inner="true" offsetY="-6" name="F"/>
+                    </Fill>
+                </Shape>
+                <Shape x="-76" y="30" name="BlushL">
+                    <Ellipse width="36" height="20" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="88EC8A7C" name="C"/><Feather strength="6" name="Fe"/></Fill>
+                </Shape>
+                <Shape x="76" y="30" name="BlushR">
+                    <Ellipse width="36" height="20" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="88EC8A7C" name="C"/><Feather strength="6" name="Fe"/></Fill>
+                </Shape>
+                <Shape name="Face">
+                    <Ellipse width="224" height="190" name="P"/>
+                    <Fill name="F">
+                        <RadialGradient startX="-20" startY="-40" endX="140" endY="-40" name="G">
+                            <GradientStop colorValue="FFB5835A" position="0"/>
+                            <GradientStop colorValue="FF97673F" position="1"/>
+                        </RadialGradient>
+                    </Fill>
+                    <Fill fillRule="clockwise" name="Shade">
+                        <SolidColor colorValue="995A3A22" name="C"/>
+                        <Feather strength="18" inner="true" offsetY="-14" name="Fe"/>
+                    </Fill>
+                    <Stroke thickness="10" cap="round" name="Fur">
+                        <SolidColor colorValue="FF9C6C44" name="C"/>
+                        <DashPath name="D"><Dash length="2" name="On"/><Dash length="8" name="Off"/></DashPath>
+                    </Stroke>
+                </Shape>
+                <Shape x="-84" y="-66" name="EarInL"><Ellipse width="38" height="38" name="P"/><Fill name="F"><SolidColor colorValue="FFD99B7E" name="C"/></Fill></Shape>
+                <Shape x="84" y="-66" name="EarInR"><Ellipse width="38" height="38" name="P"/><Fill name="F"><SolidColor colorValue="FFD99B7E" name="C"/></Fill></Shape>
+                <Shape x="-84" y="-66" name="EarL">
+                    <Ellipse width="72" height="72" name="P"/>
+                    <Fill name="F"><SolidColor colorValue="FF9C6C44" name="C"/></Fill>
+                    <Stroke thickness="9" cap="round" name="Fur"><SolidColor colorValue="FF9C6C44" name="C"/><DashPath name="D"><Dash length="2" name="On"/><Dash length="8" name="Off"/></DashPath></Stroke>
+                </Shape>
+                <Shape x="84" y="-66" name="EarR">
+                    <Ellipse width="72" height="72" name="P"/>
+                    <Fill name="F"><SolidColor colorValue="FF9C6C44" name="C"/></Fill>
+                    <Stroke thickness="9" cap="round" name="Fur"><SolidColor colorValue="FF9C6C44" name="C"/><DashPath name="D"><Dash length="2" name="On"/><Dash length="8" name="Off"/></DashPath></Stroke>
+                </Shape>
+            </Node>
+
+            <!-- stethoscope -->
+            <Shape x="26" y="-70" name="ChestPiece">
+                <Ellipse width="24" height="24" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFD3DADF" name="C"/></Fill>
+                <Stroke thickness="3" name="S"><SolidColor colorValue="FF85909A" name="C"/></Stroke>
+            </Shape>
+            <Shape name="Tube">
+                <PointsPath isClosed="false" name="Loop">
+                    <StraightVertex x="-56" y="-128"/>
+                    <CubicMirroredVertex x="0" y="-92" rotation="0" distance="34"/>
+                    <StraightVertex x="56" y="-128"/>
+                </PointsPath>
+                <PointsPath isClosed="false" name="Drop">
+                    <StraightVertex x="12" y="-93"/><StraightVertex x="24" y="-80"/>
+                </PointsPath>
+                <Stroke thickness="6" cap="round" join="round" name="S"><SolidColor colorValue="FF3E8C93" name="C"/></Stroke>
+            </Shape>
+
+            <!-- left arm (viewer's left), resting -->
+            <Node x="-80" y="-138" rotation="0.35" name="ArmL" id="0:110">
+                <Shape name="Arm">
+                    <Rectangle y="46" width="48" height="100" cornerRadiusTL="25" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFA3734B" name="C"/></Fill>
+                    <Fill fillRule="clockwise" name="Shade">
+                        <SolidColor colorValue="885A3A22" name="C"/>
+                        <Feather strength="14" inner="true" offsetX="8" name="F"/>
+                    </Fill>
+                    <Stroke thickness="8" cap="round" name="Fur">
+                        <SolidColor colorValue="FFA3734B" name="C"/>
+                        <DashPath name="D"><Dash length="2" name="On"/><Dash length="7" name="Off"/></DashPath>
+                    </Stroke>
+                </Shape>
+            </Node>
+
+            <Shape x="-46" y="-8" name="PadL"><Ellipse width="40" height="16" name="P"/><Fill name="F"><SolidColor colorValue="FFD6AC85" name="C"/></Fill></Shape>
+            <Shape x="46" y="-8" name="PadR"><Ellipse width="40" height="16" name="P"/><Fill name="F"><SolidColor colorValue="FFD6AC85" name="C"/></Fill></Shape>
+            <Shape x="-46" y="-14" name="FootL">
+                <Ellipse width="80" height="38" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF8E5F3B" name="C"/></Fill>
+            </Shape>
+            <Shape x="46" y="-14" name="FootR">
+                <Ellipse width="80" height="38" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF8E5F3B" name="C"/></Fill>
+            </Shape>
+
+
+            <!-- body; pivots at the hips so breathing lifts the chest -->
+            <Node y="-30" name="Torso" id="0:100">
+                <Shape y="-60" name="Belly">
+                    <Ellipse width="118" height="122" name="P"/>
+                    <Fill name="F"><SolidColor colorValue="FFC0915F" name="C"/></Fill>
+                </Shape>
+                <Shape y="-68" name="Body">
+                    <Ellipse width="194" height="196" name="P"/>
+                    <Fill name="F"><SolidColor colorValue="FFA0704A" name="C"/></Fill>
+                    <Fill fillRule="clockwise" name="Shade">
+                        <SolidColor colorValue="995A3A22" name="C"/>
+                        <Feather strength="20" inner="true" offsetY="-12" name="Fe"/>
+                    </Fill>
+                    <Stroke thickness="10" cap="round" name="Fur">
+                        <SolidColor colorValue="FFA0704A" name="C"/>
+                        <DashPath name="D"><Dash length="2" name="On"/><Dash length="8" name="Off"/></DashPath>
+                    </Stroke>
+                </Shape>
+            </Node>
+            <!-- invisible hit area for hover and click -->
+            <Shape y="-200" name="HitArea" id="0:30">
+                <Ellipse width="330" height="440" name="P"/>
+                <Fill name="F"><SolidColor colorValue="01000000" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <Shape x="250" y="562" name="Shadow">
+            <Ellipse width="240" height="30" name="P"/>
+            <Fill fillRule="clockwise" name="F"><SolidColor colorValue="AA000000" name="C"/><Feather strength="12" name="Fe"/></Fill>
+        </Shape>
+        <Shape x="250" y="200" name="Spot">
+            <Ellipse width="640" height="640" name="P"/>
+            <Fill name="F">
+                <RadialGradient startX="0" startY="0" endX="320" endY="0" name="G">
+                    <GradientStop colorValue="26FFFFFF" position="0"/>
+                    <GradientStop colorValue="00FFFFFF" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="Fuzz" id="0:7">
+            <StateMachineLayer name="Breathe" id="0:8">
+                <AnyState x="400" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:51"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:200" id="0:51"/>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Blink" id="0:9">
+                <AnyState x="400" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:52"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:201" id="0:52"/>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Mood" id="0:11">
+                <AnyState x="400" y="-160"/>
+                <ExitState x="600" y="-160"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:61"/></EntryState>
+
+                <!-- Rest -->
+                <AnimationState x="200" y="0" animationId="0:202" id="0:61">
+                    <StateTransition stateToId="0:62" duration="350" enableEarlyExit="true">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:45" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:63" duration="250" enableEarlyExit="true">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:46" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Search: torch up, sweeping -->
+                <AnimationState x="400" y="120" animationId="0:203" id="0:62">
+                    <StateTransition stateToId="0:63" duration="200" enableEarlyExit="true">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:46" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:61" duration="400" enableEarlyExit="true">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:45" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Spotted it! -->
+                <AnimationState x="600" y="0" animationId="0:204" reset="true" id="0:63">
+                    <StateTransition stateToId="0:61" duration="400" enableEarlyExit="true">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:40-0:46" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineListenerSingle targetId="0:30" listenerTypeValue="enter" name="Hover in" id="0:70">
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="true"><DataBindContext sourcePathIds="0:40-0:45" propertyKey="634" direction="true"/></BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:30" listenerTypeValue="exit" name="Hover out" id="0:71">
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="false"><DataBindContext sourcePathIds="0:40-0:45" propertyKey="634" direction="true"/></BindablePropertyBoolean>
+                </ListenerViewModelChange>
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="false"><DataBindContext sourcePathIds="0:40-0:46" propertyKey="634" direction="true"/></BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:30" listenerTypeValue="down" name="Click" id="0:72">
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="true"><DataBindContext sourcePathIds="0:40-0:46" propertyKey="634" direction="true"/></BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+
+        <!-- Breathe: chest rises, head bobs -->
+        <LinearAnimation loopValue="pingPong" fps="60" duration="110" name="Breathe" id="0:200">
+            <KeyedObject objectId="0:100">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="110" value="1.035"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:101">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="-205" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="110" value="-212"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="110" value="0.4"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Blink every ~3.5 s -->
+        <LinearAnimation loopValue="loop" fps="60" duration="210" name="Blink" id="0:201">
+            <KeyedObject objectId="0:102">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="1"/>
+                    <KeyFrameDouble frame="190" value="1" interpolationType="linear"/>
+                    <KeyFrameDouble frame="195" value="0.08" interpolationType="linear"/>
+                    <KeyFrameDouble frame="201" value="1"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- Rest pose -->
+        <LinearAnimation fps="60" duration="1" name="Rest" id="0:202">
+            <KeyedObject objectId="0:103"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0.45"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:104"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:109"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:102">
+                <KeyedProperty property="x"><KeyFrameDouble frame="0" value="0"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="-6"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:108"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="-42"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:105">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="0.3"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="0.3"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:106"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:107"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- Search: torch up, sweeping slowly -->
+        <LinearAnimation loopValue="pingPong" fps="60" duration="90" name="Search" id="0:203">
+            <KeyedObject objectId="0:103">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="-2.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="90" value="-2.95"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:104"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0.85"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:109"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:102">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="9" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="90" value="3"/>
+                </KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="-12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:108"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="-48"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:105">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="0" value="0.3"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="0" value="0.3"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:106"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:107"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- Spotted it: torch locks on, "!" pops, big open smile -->
+        <LinearAnimation fps="60" duration="50" name="Spotted" id="0:204">
+            <KeyedObject objectId="0:103"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="-2.72"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:104"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:109"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:102">
+                <KeyedProperty property="x"><KeyFrameDouble frame="0" value="7"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble frame="0" value="-12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:108"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="-52"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:105">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="8" value="1"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="0.3" interpolationType="elastic"><ElasticInterpolator easingValue="easeOut" amplitude="1" period="0.4"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="45" value="1"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="0.3" interpolationType="elastic"><ElasticInterpolator easingValue="easeOut" amplitude="1" period="0.4"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="45" value="1"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:106"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:107"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

@@ -1,0 +1,1000 @@
+<Rive version="1" kind="fragment">
+    <!-- Living chart. The page sets each week's x, top (y of its value), colour, opacity, glow and error flag;
+         Rive glides every change, staggered left to right. form 0 = bars, 1 = dots joined by a line. -->
+    <ViewModel defaultInstanceId="1:1" name="Stage" id="1:9">
+        <ViewModelPropertyNumber name="form" id="1:2"/>
+        <ViewModelPropertyNumber name="hx" id="1:4"/>
+        <ViewModelPropertyNumber name="hon" id="1:5"/>
+        <ViewModelPropertyNumber name="tgt" id="1:6"/>
+        <ViewModelPropertyNumber name="x0" id="1:100"/>
+        <ViewModelPropertyNumber name="top0" id="1:120"/>
+        <ViewModelPropertyColor name="c0" id="1:140"/>
+        <ViewModelPropertyNumber name="op0" id="1:160"/>
+        <ViewModelPropertyNumber name="glow0" id="1:180"/>
+        <ViewModelPropertyNumber name="err0" id="1:200"/>
+        <ViewModelPropertyNumber name="x1" id="1:101"/>
+        <ViewModelPropertyNumber name="top1" id="1:121"/>
+        <ViewModelPropertyColor name="c1" id="1:141"/>
+        <ViewModelPropertyNumber name="op1" id="1:161"/>
+        <ViewModelPropertyNumber name="glow1" id="1:181"/>
+        <ViewModelPropertyNumber name="err1" id="1:201"/>
+        <ViewModelPropertyNumber name="x2" id="1:102"/>
+        <ViewModelPropertyNumber name="top2" id="1:122"/>
+        <ViewModelPropertyColor name="c2" id="1:142"/>
+        <ViewModelPropertyNumber name="op2" id="1:162"/>
+        <ViewModelPropertyNumber name="glow2" id="1:182"/>
+        <ViewModelPropertyNumber name="err2" id="1:202"/>
+        <ViewModelPropertyNumber name="x3" id="1:103"/>
+        <ViewModelPropertyNumber name="top3" id="1:123"/>
+        <ViewModelPropertyColor name="c3" id="1:143"/>
+        <ViewModelPropertyNumber name="op3" id="1:163"/>
+        <ViewModelPropertyNumber name="glow3" id="1:183"/>
+        <ViewModelPropertyNumber name="err3" id="1:203"/>
+        <ViewModelPropertyNumber name="x4" id="1:104"/>
+        <ViewModelPropertyNumber name="top4" id="1:124"/>
+        <ViewModelPropertyColor name="c4" id="1:144"/>
+        <ViewModelPropertyNumber name="op4" id="1:164"/>
+        <ViewModelPropertyNumber name="glow4" id="1:184"/>
+        <ViewModelPropertyNumber name="err4" id="1:204"/>
+        <ViewModelPropertyNumber name="x5" id="1:105"/>
+        <ViewModelPropertyNumber name="top5" id="1:125"/>
+        <ViewModelPropertyColor name="c5" id="1:145"/>
+        <ViewModelPropertyNumber name="op5" id="1:165"/>
+        <ViewModelPropertyNumber name="glow5" id="1:185"/>
+        <ViewModelPropertyNumber name="err5" id="1:205"/>
+        <ViewModelPropertyNumber name="x6" id="1:106"/>
+        <ViewModelPropertyNumber name="top6" id="1:126"/>
+        <ViewModelPropertyColor name="c6" id="1:146"/>
+        <ViewModelPropertyNumber name="op6" id="1:166"/>
+        <ViewModelPropertyNumber name="glow6" id="1:186"/>
+        <ViewModelPropertyNumber name="err6" id="1:206"/>
+        <ViewModelPropertyNumber name="x7" id="1:107"/>
+        <ViewModelPropertyNumber name="top7" id="1:127"/>
+        <ViewModelPropertyColor name="c7" id="1:147"/>
+        <ViewModelPropertyNumber name="op7" id="1:167"/>
+        <ViewModelPropertyNumber name="glow7" id="1:187"/>
+        <ViewModelPropertyNumber name="err7" id="1:207"/>
+        <ViewModelPropertyNumber name="x8" id="1:108"/>
+        <ViewModelPropertyNumber name="top8" id="1:128"/>
+        <ViewModelPropertyColor name="c8" id="1:148"/>
+        <ViewModelPropertyNumber name="op8" id="1:168"/>
+        <ViewModelPropertyNumber name="glow8" id="1:188"/>
+        <ViewModelPropertyNumber name="err8" id="1:208"/>
+        <ViewModelPropertyNumber name="x9" id="1:109"/>
+        <ViewModelPropertyNumber name="top9" id="1:129"/>
+        <ViewModelPropertyColor name="c9" id="1:149"/>
+        <ViewModelPropertyNumber name="op9" id="1:169"/>
+        <ViewModelPropertyNumber name="glow9" id="1:189"/>
+        <ViewModelPropertyNumber name="err9" id="1:209"/>
+        <ViewModelPropertyNumber name="x10" id="1:110"/>
+        <ViewModelPropertyNumber name="top10" id="1:130"/>
+        <ViewModelPropertyColor name="c10" id="1:150"/>
+        <ViewModelPropertyNumber name="op10" id="1:170"/>
+        <ViewModelPropertyNumber name="glow10" id="1:190"/>
+        <ViewModelPropertyNumber name="err10" id="1:210"/>
+        <ViewModelPropertyNumber name="x11" id="1:111"/>
+        <ViewModelPropertyNumber name="top11" id="1:131"/>
+        <ViewModelPropertyColor name="c11" id="1:151"/>
+        <ViewModelPropertyNumber name="op11" id="1:171"/>
+        <ViewModelPropertyNumber name="glow11" id="1:191"/>
+        <ViewModelPropertyNumber name="err11" id="1:211"/>
+        <ViewModelInstance exports="true" name="Default" id="1:1">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:2"/>
+            <ViewModelInstanceNumber propertyValue="600" viewModelPropertyId="1:4"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:5"/>
+            <ViewModelInstanceNumber propertyValue="180" viewModelPropertyId="1:6"/>
+            <ViewModelInstanceNumber propertyValue="105" viewModelPropertyId="1:100"/>
+            <ViewModelInstanceNumber propertyValue="270" viewModelPropertyId="1:120"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:140"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:160"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:180"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:200"/>
+            <ViewModelInstanceNumber propertyValue="195" viewModelPropertyId="1:101"/>
+            <ViewModelInstanceNumber propertyValue="210" viewModelPropertyId="1:121"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:141"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:161"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:181"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:201"/>
+            <ViewModelInstanceNumber propertyValue="285" viewModelPropertyId="1:102"/>
+            <ViewModelInstanceNumber propertyValue="150" viewModelPropertyId="1:122"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:142"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:162"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:182"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:202"/>
+            <ViewModelInstanceNumber propertyValue="375" viewModelPropertyId="1:103"/>
+            <ViewModelInstanceNumber propertyValue="90" viewModelPropertyId="1:123"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:143"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:163"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:183"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:203"/>
+            <ViewModelInstanceNumber propertyValue="465" viewModelPropertyId="1:104"/>
+            <ViewModelInstanceNumber propertyValue="240" viewModelPropertyId="1:124"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:144"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:164"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:184"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:204"/>
+            <ViewModelInstanceNumber propertyValue="555" viewModelPropertyId="1:105"/>
+            <ViewModelInstanceNumber propertyValue="180" viewModelPropertyId="1:125"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:145"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:165"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:185"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:205"/>
+            <ViewModelInstanceNumber propertyValue="645" viewModelPropertyId="1:106"/>
+            <ViewModelInstanceNumber propertyValue="120" viewModelPropertyId="1:126"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:146"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:166"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:186"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:206"/>
+            <ViewModelInstanceNumber propertyValue="735" viewModelPropertyId="1:107"/>
+            <ViewModelInstanceNumber propertyValue="270" viewModelPropertyId="1:127"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:147"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:167"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:187"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:207"/>
+            <ViewModelInstanceNumber propertyValue="825" viewModelPropertyId="1:108"/>
+            <ViewModelInstanceNumber propertyValue="210" viewModelPropertyId="1:128"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:148"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:168"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:188"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:208"/>
+            <ViewModelInstanceNumber propertyValue="915" viewModelPropertyId="1:109"/>
+            <ViewModelInstanceNumber propertyValue="150" viewModelPropertyId="1:129"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:149"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:169"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:189"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:209"/>
+            <ViewModelInstanceNumber propertyValue="1005" viewModelPropertyId="1:110"/>
+            <ViewModelInstanceNumber propertyValue="90" viewModelPropertyId="1:130"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:150"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:170"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:190"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:210"/>
+            <ViewModelInstanceNumber propertyValue="1095" viewModelPropertyId="1:111"/>
+            <ViewModelInstanceNumber propertyValue="240" viewModelPropertyId="1:131"/>
+            <ViewModelInstanceColor propertyValue="FFA994FF" viewModelPropertyId="1:151"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="1:171"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:191"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="1:211"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <DataConverterRangeMapper minInput="0" maxInput="400" minOutput="-26" maxOutput="374" name="Above the top" id="1:680"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Line in" id="1:600"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.22" name="Playhead glide" id="1:601"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.2" name="Playhead fade" id="1:602"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Target glide" id="1:603"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <!-- week 0: glides take 0.500s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="X 0" id="1:300"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="Line X 0" id="1:320"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 0" id="1:340"><DataConverterGroupItem converterId="1:360"/><DataConverterGroupItem converterId="1:380"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 0" id="1:360"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="Height glide 0" id="1:380"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 0" id="1:400"><DataConverterGroupItem converterId="1:420"/><DataConverterGroupItem converterId="1:440"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 0" id="1:420"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="Bottom glide 0" id="1:440"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 0" id="1:460"><DataConverterGroupItem converterId="1:480"/><DataConverterGroupItem converterId="1:500"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 0" id="1:480"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="Width glide 0" id="1:500"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="Line Y 0" id="1:520"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 0" id="1:540"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 0" id="1:560"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 0" id="1:580"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="Glow Y 0" id="1:620"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 0" id="1:640"/>
+    <DataConverterGroup name="Ring Y 0" id="1:660"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:700"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.500" name="Ring glide 0" id="1:700"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 1: glides take 0.535s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="X 1" id="1:301"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="Line X 1" id="1:321"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 1" id="1:341"><DataConverterGroupItem converterId="1:361"/><DataConverterGroupItem converterId="1:381"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 1" id="1:361"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="Height glide 1" id="1:381"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 1" id="1:401"><DataConverterGroupItem converterId="1:421"/><DataConverterGroupItem converterId="1:441"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 1" id="1:421"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="Bottom glide 1" id="1:441"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 1" id="1:461"><DataConverterGroupItem converterId="1:481"/><DataConverterGroupItem converterId="1:501"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 1" id="1:481"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="Width glide 1" id="1:501"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="Line Y 1" id="1:521"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 1" id="1:541"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 1" id="1:561"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 1" id="1:581"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="Glow Y 1" id="1:621"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 1" id="1:641"/>
+    <DataConverterGroup name="Ring Y 1" id="1:661"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:701"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.535" name="Ring glide 1" id="1:701"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 2: glides take 0.570s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="X 2" id="1:302"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="Line X 2" id="1:322"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 2" id="1:342"><DataConverterGroupItem converterId="1:362"/><DataConverterGroupItem converterId="1:382"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 2" id="1:362"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="Height glide 2" id="1:382"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 2" id="1:402"><DataConverterGroupItem converterId="1:422"/><DataConverterGroupItem converterId="1:442"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 2" id="1:422"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="Bottom glide 2" id="1:442"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 2" id="1:462"><DataConverterGroupItem converterId="1:482"/><DataConverterGroupItem converterId="1:502"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 2" id="1:482"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="Width glide 2" id="1:502"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="Line Y 2" id="1:522"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 2" id="1:542"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 2" id="1:562"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 2" id="1:582"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="Glow Y 2" id="1:622"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 2" id="1:642"/>
+    <DataConverterGroup name="Ring Y 2" id="1:662"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:702"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.570" name="Ring glide 2" id="1:702"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 3: glides take 0.605s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="X 3" id="1:303"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="Line X 3" id="1:323"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 3" id="1:343"><DataConverterGroupItem converterId="1:363"/><DataConverterGroupItem converterId="1:383"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 3" id="1:363"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="Height glide 3" id="1:383"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 3" id="1:403"><DataConverterGroupItem converterId="1:423"/><DataConverterGroupItem converterId="1:443"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 3" id="1:423"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="Bottom glide 3" id="1:443"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 3" id="1:463"><DataConverterGroupItem converterId="1:483"/><DataConverterGroupItem converterId="1:503"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 3" id="1:483"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="Width glide 3" id="1:503"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="Line Y 3" id="1:523"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 3" id="1:543"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 3" id="1:563"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 3" id="1:583"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="Glow Y 3" id="1:623"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 3" id="1:643"/>
+    <DataConverterGroup name="Ring Y 3" id="1:663"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:703"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.605" name="Ring glide 3" id="1:703"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 4: glides take 0.640s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="X 4" id="1:304"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="Line X 4" id="1:324"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 4" id="1:344"><DataConverterGroupItem converterId="1:364"/><DataConverterGroupItem converterId="1:384"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 4" id="1:364"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="Height glide 4" id="1:384"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 4" id="1:404"><DataConverterGroupItem converterId="1:424"/><DataConverterGroupItem converterId="1:444"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 4" id="1:424"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="Bottom glide 4" id="1:444"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 4" id="1:464"><DataConverterGroupItem converterId="1:484"/><DataConverterGroupItem converterId="1:504"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 4" id="1:484"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="Width glide 4" id="1:504"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="Line Y 4" id="1:524"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 4" id="1:544"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 4" id="1:564"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 4" id="1:584"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="Glow Y 4" id="1:624"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 4" id="1:644"/>
+    <DataConverterGroup name="Ring Y 4" id="1:664"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:704"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.640" name="Ring glide 4" id="1:704"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 5: glides take 0.675s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="X 5" id="1:305"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="Line X 5" id="1:325"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 5" id="1:345"><DataConverterGroupItem converterId="1:365"/><DataConverterGroupItem converterId="1:385"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 5" id="1:365"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="Height glide 5" id="1:385"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 5" id="1:405"><DataConverterGroupItem converterId="1:425"/><DataConverterGroupItem converterId="1:445"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 5" id="1:425"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="Bottom glide 5" id="1:445"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 5" id="1:465"><DataConverterGroupItem converterId="1:485"/><DataConverterGroupItem converterId="1:505"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 5" id="1:485"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="Width glide 5" id="1:505"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="Line Y 5" id="1:525"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 5" id="1:545"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 5" id="1:565"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 5" id="1:585"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="Glow Y 5" id="1:625"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 5" id="1:645"/>
+    <DataConverterGroup name="Ring Y 5" id="1:665"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:705"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.675" name="Ring glide 5" id="1:705"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 6: glides take 0.710s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="X 6" id="1:306"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="Line X 6" id="1:326"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 6" id="1:346"><DataConverterGroupItem converterId="1:366"/><DataConverterGroupItem converterId="1:386"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 6" id="1:366"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="Height glide 6" id="1:386"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 6" id="1:406"><DataConverterGroupItem converterId="1:426"/><DataConverterGroupItem converterId="1:446"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 6" id="1:426"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="Bottom glide 6" id="1:446"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 6" id="1:466"><DataConverterGroupItem converterId="1:486"/><DataConverterGroupItem converterId="1:506"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 6" id="1:486"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="Width glide 6" id="1:506"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="Line Y 6" id="1:526"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 6" id="1:546"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 6" id="1:566"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 6" id="1:586"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="Glow Y 6" id="1:626"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 6" id="1:646"/>
+    <DataConverterGroup name="Ring Y 6" id="1:666"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:706"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.710" name="Ring glide 6" id="1:706"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 7: glides take 0.745s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="X 7" id="1:307"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="Line X 7" id="1:327"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 7" id="1:347"><DataConverterGroupItem converterId="1:367"/><DataConverterGroupItem converterId="1:387"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 7" id="1:367"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="Height glide 7" id="1:387"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 7" id="1:407"><DataConverterGroupItem converterId="1:427"/><DataConverterGroupItem converterId="1:447"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 7" id="1:427"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="Bottom glide 7" id="1:447"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 7" id="1:467"><DataConverterGroupItem converterId="1:487"/><DataConverterGroupItem converterId="1:507"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 7" id="1:487"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="Width glide 7" id="1:507"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="Line Y 7" id="1:527"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 7" id="1:547"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 7" id="1:567"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 7" id="1:587"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="Glow Y 7" id="1:627"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 7" id="1:647"/>
+    <DataConverterGroup name="Ring Y 7" id="1:667"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:707"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.745" name="Ring glide 7" id="1:707"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 8: glides take 0.780s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="X 8" id="1:308"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="Line X 8" id="1:328"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 8" id="1:348"><DataConverterGroupItem converterId="1:368"/><DataConverterGroupItem converterId="1:388"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 8" id="1:368"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="Height glide 8" id="1:388"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 8" id="1:408"><DataConverterGroupItem converterId="1:428"/><DataConverterGroupItem converterId="1:448"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 8" id="1:428"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="Bottom glide 8" id="1:448"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 8" id="1:468"><DataConverterGroupItem converterId="1:488"/><DataConverterGroupItem converterId="1:508"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 8" id="1:488"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="Width glide 8" id="1:508"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="Line Y 8" id="1:528"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 8" id="1:548"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 8" id="1:568"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 8" id="1:588"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="Glow Y 8" id="1:628"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 8" id="1:648"/>
+    <DataConverterGroup name="Ring Y 8" id="1:668"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:708"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.780" name="Ring glide 8" id="1:708"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 9: glides take 0.815s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="X 9" id="1:309"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="Line X 9" id="1:329"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 9" id="1:349"><DataConverterGroupItem converterId="1:369"/><DataConverterGroupItem converterId="1:389"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 9" id="1:369"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="Height glide 9" id="1:389"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 9" id="1:409"><DataConverterGroupItem converterId="1:429"/><DataConverterGroupItem converterId="1:449"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 9" id="1:429"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="Bottom glide 9" id="1:449"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 9" id="1:469"><DataConverterGroupItem converterId="1:489"/><DataConverterGroupItem converterId="1:509"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 9" id="1:489"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="Width glide 9" id="1:509"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="Line Y 9" id="1:529"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 9" id="1:549"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 9" id="1:569"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 9" id="1:589"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="Glow Y 9" id="1:629"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 9" id="1:649"/>
+    <DataConverterGroup name="Ring Y 9" id="1:669"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:709"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.815" name="Ring glide 9" id="1:709"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 10: glides take 0.850s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="X 10" id="1:310"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="Line X 10" id="1:330"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 10" id="1:350"><DataConverterGroupItem converterId="1:370"/><DataConverterGroupItem converterId="1:390"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 10" id="1:370"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="Height glide 10" id="1:390"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 10" id="1:410"><DataConverterGroupItem converterId="1:430"/><DataConverterGroupItem converterId="1:450"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 10" id="1:430"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="Bottom glide 10" id="1:450"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 10" id="1:470"><DataConverterGroupItem converterId="1:490"/><DataConverterGroupItem converterId="1:510"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 10" id="1:490"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="Width glide 10" id="1:510"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="Line Y 10" id="1:530"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 10" id="1:550"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 10" id="1:570"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 10" id="1:590"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="Glow Y 10" id="1:630"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 10" id="1:650"/>
+    <DataConverterGroup name="Ring Y 10" id="1:670"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:710"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.850" name="Ring glide 10" id="1:710"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <!-- week 11: glides take 0.885s, so a change ripples left to right -->
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="X 11" id="1:311"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="Line X 11" id="1:331"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Height 11" id="1:351"><DataConverterGroupItem converterId="1:371"/><DataConverterGroupItem converterId="1:391"/></DataConverterGroup>
+    <DataConverterFormula name="Height formula 11" id="1:371"><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="1"/><FormulaTokenInput/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="12"/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="Height glide 11" id="1:391"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Bottom 11" id="1:411"><DataConverterGroupItem converterId="1:431"/><DataConverterGroupItem converterId="1:451"/></DataConverterGroup>
+    <DataConverterFormula name="Bottom formula 11" id="1:431"><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="330"/><FormulaTokenOperation operationType="2"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="1"/><FormulaTokenOperation operationType="1"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="0"/><FormulaTokenParenthesisOpen/><FormulaTokenParenthesisOpen/><FormulaTokenInput/><FormulaTokenOperation operationType="0"/><FormulaTokenValue operationValue="6"/><FormulaTokenParenthesisClose/><FormulaTokenOperation operationType="2"/><FormulaTokenValue><DataBindContext sourcePathIds="1:9-1:2" propertyKey="777"/></FormulaTokenValue><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="Bottom glide 11" id="1:451"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Width 11" id="1:471"><DataConverterGroupItem converterId="1:491"/><DataConverterGroupItem converterId="1:511"/></DataConverterGroup>
+    <DataConverterFormula name="Width formula 11" id="1:491"><FormulaTokenValue operationValue="28"/><FormulaTokenOperation operationType="1"/><FormulaTokenParenthesisOpen/><FormulaTokenValue operationValue="16"/><FormulaTokenOperation operationType="2"/><FormulaTokenInput/><FormulaTokenParenthesisClose/></DataConverterFormula>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="Width glide 11" id="1:511"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="Line Y 11" id="1:531"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Colour 11" id="1:551"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.35" name="Fade 11" id="1:571"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Glow 11" id="1:591"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="Glow Y 11" id="1:631"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Error fade 11" id="1:651"/>
+    <DataConverterGroup name="Ring Y 11" id="1:671"><DataConverterGroupItem converterId="1:680"/><DataConverterGroupItem converterId="1:711"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.885" name="Ring glide 11" id="1:711"><CubicEaseInterpolator x1="0.34" y1="1.35" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 0" id="1:720"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 1" id="1:721"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 2" id="1:722"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 3" id="1:723"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 4" id="1:724"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 5" id="1:725"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 6" id="1:726"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 7" id="1:727"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 8" id="1:728"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 9" id="1:729"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 10" id="1:730"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.35" name="Glow colour 11" id="1:731"/>
+    <Artboard isComponent="true" x="0" y="0" defaultStateMachineId="1:800" viewModelId="1:9" viewModelInstanceId="1:1" styleId="1:11" width="1200" height="400" name="Stage" id="1:10">
+        <LayoutComponentStyle name="Stage Style" id="1:11"/>
+        <!-- playhead: follows the pointer, snapped to a week by the page -->
+        <Node x="600" y="0" name="Playhead" id="1:20">
+            <DataBindContext sourcePathIds="1:9-1:4" propertyKey="13" converterId="1:601"/>
+            <DataBindContext sourcePathIds="1:9-1:5" propertyKey="18" converterId="1:602"/>
+            <Shape y="352" name="Knob"><Ellipse width="12" height="12" name="P"/><Fill name="F"><SolidColor colorValue="FFF7F3FF" name="C"/></Fill></Shape>
+            <Shape y="352" name="Knob glow"><Ellipse width="30" height="30" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="CCB48CFF" name="C"/><Feather strength="10" name="Fe"/></Fill></Shape>
+            <Shape y="190" name="Beam">
+                <Rectangle width="1.5" height="320" name="P"/>
+                <Fill name="F"><LinearGradient startY="-160" endY="160" name="G"><GradientStop colorValue="00F7F3FF" position="0"/><GradientStop colorValue="AAF7F3FF" position="1"/></LinearGradient></Fill>
+            </Shape>
+            <Shape y="190" name="Beam glow">
+                <Rectangle width="70" height="320" name="P"/>
+                <Fill fillRule="clockwise" name="F"><LinearGradient startY="-160" endY="160" name="G"><GradientStop colorValue="00B48CFF" position="0"/><GradientStop colorValue="30B48CFF" position="1"/></LinearGradient><Feather strength="18" name="Fe"/></Fill>
+            </Shape>
+        </Node>
+        <Node x="105" name="Week 0" id="1:1000">
+            <DataBindContext sourcePathIds="1:9-1:100" propertyKey="13" converterId="1:300"/>
+            <Node name="Error 0">
+                <DataBindContext sourcePathIds="1:9-1:200" propertyKey="18" converterId="1:640"/>
+                <Node name="Ring spot 0">
+                    <DataBindContext sourcePathIds="1:9-1:120" propertyKey="14" converterId="1:660"/>
+                    <Node name="Pulse 0" id="1:1100">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 0">
+                <DataBindContext sourcePathIds="1:9-1:160" propertyKey="18" converterId="1:560"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:460"/>
+                    <DataBindContext sourcePathIds="1:9-1:120" propertyKey="21" converterId="1:340"/>
+                    <DataBindContext sourcePathIds="1:9-1:120" propertyKey="14" converterId="1:400"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:140" propertyKey="37" converterId="1:540"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 0">
+                <DataBindContext sourcePathIds="1:9-1:180" propertyKey="18" converterId="1:580"/>
+                <Shape name="Halo 0">
+                    <DataBindContext sourcePathIds="1:9-1:120" propertyKey="14" converterId="1:620"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:140" propertyKey="37" converterId="1:720"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="195" name="Week 1" id="1:1001">
+            <DataBindContext sourcePathIds="1:9-1:101" propertyKey="13" converterId="1:301"/>
+            <Node name="Error 1">
+                <DataBindContext sourcePathIds="1:9-1:201" propertyKey="18" converterId="1:641"/>
+                <Node name="Ring spot 1">
+                    <DataBindContext sourcePathIds="1:9-1:121" propertyKey="14" converterId="1:661"/>
+                    <Node name="Pulse 1" id="1:1101">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 1">
+                <DataBindContext sourcePathIds="1:9-1:161" propertyKey="18" converterId="1:561"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:461"/>
+                    <DataBindContext sourcePathIds="1:9-1:121" propertyKey="21" converterId="1:341"/>
+                    <DataBindContext sourcePathIds="1:9-1:121" propertyKey="14" converterId="1:401"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:141" propertyKey="37" converterId="1:541"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 1">
+                <DataBindContext sourcePathIds="1:9-1:181" propertyKey="18" converterId="1:581"/>
+                <Shape name="Halo 1">
+                    <DataBindContext sourcePathIds="1:9-1:121" propertyKey="14" converterId="1:621"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:141" propertyKey="37" converterId="1:721"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="285" name="Week 2" id="1:1002">
+            <DataBindContext sourcePathIds="1:9-1:102" propertyKey="13" converterId="1:302"/>
+            <Node name="Error 2">
+                <DataBindContext sourcePathIds="1:9-1:202" propertyKey="18" converterId="1:642"/>
+                <Node name="Ring spot 2">
+                    <DataBindContext sourcePathIds="1:9-1:122" propertyKey="14" converterId="1:662"/>
+                    <Node name="Pulse 2" id="1:1102">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 2">
+                <DataBindContext sourcePathIds="1:9-1:162" propertyKey="18" converterId="1:562"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:462"/>
+                    <DataBindContext sourcePathIds="1:9-1:122" propertyKey="21" converterId="1:342"/>
+                    <DataBindContext sourcePathIds="1:9-1:122" propertyKey="14" converterId="1:402"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:142" propertyKey="37" converterId="1:542"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 2">
+                <DataBindContext sourcePathIds="1:9-1:182" propertyKey="18" converterId="1:582"/>
+                <Shape name="Halo 2">
+                    <DataBindContext sourcePathIds="1:9-1:122" propertyKey="14" converterId="1:622"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:142" propertyKey="37" converterId="1:722"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="375" name="Week 3" id="1:1003">
+            <DataBindContext sourcePathIds="1:9-1:103" propertyKey="13" converterId="1:303"/>
+            <Node name="Error 3">
+                <DataBindContext sourcePathIds="1:9-1:203" propertyKey="18" converterId="1:643"/>
+                <Node name="Ring spot 3">
+                    <DataBindContext sourcePathIds="1:9-1:123" propertyKey="14" converterId="1:663"/>
+                    <Node name="Pulse 3" id="1:1103">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 3">
+                <DataBindContext sourcePathIds="1:9-1:163" propertyKey="18" converterId="1:563"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:463"/>
+                    <DataBindContext sourcePathIds="1:9-1:123" propertyKey="21" converterId="1:343"/>
+                    <DataBindContext sourcePathIds="1:9-1:123" propertyKey="14" converterId="1:403"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:143" propertyKey="37" converterId="1:543"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 3">
+                <DataBindContext sourcePathIds="1:9-1:183" propertyKey="18" converterId="1:583"/>
+                <Shape name="Halo 3">
+                    <DataBindContext sourcePathIds="1:9-1:123" propertyKey="14" converterId="1:623"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:143" propertyKey="37" converterId="1:723"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="465" name="Week 4" id="1:1004">
+            <DataBindContext sourcePathIds="1:9-1:104" propertyKey="13" converterId="1:304"/>
+            <Node name="Error 4">
+                <DataBindContext sourcePathIds="1:9-1:204" propertyKey="18" converterId="1:644"/>
+                <Node name="Ring spot 4">
+                    <DataBindContext sourcePathIds="1:9-1:124" propertyKey="14" converterId="1:664"/>
+                    <Node name="Pulse 4" id="1:1104">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 4">
+                <DataBindContext sourcePathIds="1:9-1:164" propertyKey="18" converterId="1:564"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:464"/>
+                    <DataBindContext sourcePathIds="1:9-1:124" propertyKey="21" converterId="1:344"/>
+                    <DataBindContext sourcePathIds="1:9-1:124" propertyKey="14" converterId="1:404"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:144" propertyKey="37" converterId="1:544"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 4">
+                <DataBindContext sourcePathIds="1:9-1:184" propertyKey="18" converterId="1:584"/>
+                <Shape name="Halo 4">
+                    <DataBindContext sourcePathIds="1:9-1:124" propertyKey="14" converterId="1:624"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:144" propertyKey="37" converterId="1:724"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="555" name="Week 5" id="1:1005">
+            <DataBindContext sourcePathIds="1:9-1:105" propertyKey="13" converterId="1:305"/>
+            <Node name="Error 5">
+                <DataBindContext sourcePathIds="1:9-1:205" propertyKey="18" converterId="1:645"/>
+                <Node name="Ring spot 5">
+                    <DataBindContext sourcePathIds="1:9-1:125" propertyKey="14" converterId="1:665"/>
+                    <Node name="Pulse 5" id="1:1105">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 5">
+                <DataBindContext sourcePathIds="1:9-1:165" propertyKey="18" converterId="1:565"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:465"/>
+                    <DataBindContext sourcePathIds="1:9-1:125" propertyKey="21" converterId="1:345"/>
+                    <DataBindContext sourcePathIds="1:9-1:125" propertyKey="14" converterId="1:405"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:145" propertyKey="37" converterId="1:545"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 5">
+                <DataBindContext sourcePathIds="1:9-1:185" propertyKey="18" converterId="1:585"/>
+                <Shape name="Halo 5">
+                    <DataBindContext sourcePathIds="1:9-1:125" propertyKey="14" converterId="1:625"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:145" propertyKey="37" converterId="1:725"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="645" name="Week 6" id="1:1006">
+            <DataBindContext sourcePathIds="1:9-1:106" propertyKey="13" converterId="1:306"/>
+            <Node name="Error 6">
+                <DataBindContext sourcePathIds="1:9-1:206" propertyKey="18" converterId="1:646"/>
+                <Node name="Ring spot 6">
+                    <DataBindContext sourcePathIds="1:9-1:126" propertyKey="14" converterId="1:666"/>
+                    <Node name="Pulse 6" id="1:1106">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 6">
+                <DataBindContext sourcePathIds="1:9-1:166" propertyKey="18" converterId="1:566"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:466"/>
+                    <DataBindContext sourcePathIds="1:9-1:126" propertyKey="21" converterId="1:346"/>
+                    <DataBindContext sourcePathIds="1:9-1:126" propertyKey="14" converterId="1:406"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:146" propertyKey="37" converterId="1:546"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 6">
+                <DataBindContext sourcePathIds="1:9-1:186" propertyKey="18" converterId="1:586"/>
+                <Shape name="Halo 6">
+                    <DataBindContext sourcePathIds="1:9-1:126" propertyKey="14" converterId="1:626"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:146" propertyKey="37" converterId="1:726"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="735" name="Week 7" id="1:1007">
+            <DataBindContext sourcePathIds="1:9-1:107" propertyKey="13" converterId="1:307"/>
+            <Node name="Error 7">
+                <DataBindContext sourcePathIds="1:9-1:207" propertyKey="18" converterId="1:647"/>
+                <Node name="Ring spot 7">
+                    <DataBindContext sourcePathIds="1:9-1:127" propertyKey="14" converterId="1:667"/>
+                    <Node name="Pulse 7" id="1:1107">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 7">
+                <DataBindContext sourcePathIds="1:9-1:167" propertyKey="18" converterId="1:567"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:467"/>
+                    <DataBindContext sourcePathIds="1:9-1:127" propertyKey="21" converterId="1:347"/>
+                    <DataBindContext sourcePathIds="1:9-1:127" propertyKey="14" converterId="1:407"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:147" propertyKey="37" converterId="1:547"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 7">
+                <DataBindContext sourcePathIds="1:9-1:187" propertyKey="18" converterId="1:587"/>
+                <Shape name="Halo 7">
+                    <DataBindContext sourcePathIds="1:9-1:127" propertyKey="14" converterId="1:627"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:147" propertyKey="37" converterId="1:727"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="825" name="Week 8" id="1:1008">
+            <DataBindContext sourcePathIds="1:9-1:108" propertyKey="13" converterId="1:308"/>
+            <Node name="Error 8">
+                <DataBindContext sourcePathIds="1:9-1:208" propertyKey="18" converterId="1:648"/>
+                <Node name="Ring spot 8">
+                    <DataBindContext sourcePathIds="1:9-1:128" propertyKey="14" converterId="1:668"/>
+                    <Node name="Pulse 8" id="1:1108">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 8">
+                <DataBindContext sourcePathIds="1:9-1:168" propertyKey="18" converterId="1:568"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:468"/>
+                    <DataBindContext sourcePathIds="1:9-1:128" propertyKey="21" converterId="1:348"/>
+                    <DataBindContext sourcePathIds="1:9-1:128" propertyKey="14" converterId="1:408"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:148" propertyKey="37" converterId="1:548"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 8">
+                <DataBindContext sourcePathIds="1:9-1:188" propertyKey="18" converterId="1:588"/>
+                <Shape name="Halo 8">
+                    <DataBindContext sourcePathIds="1:9-1:128" propertyKey="14" converterId="1:628"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:148" propertyKey="37" converterId="1:728"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="915" name="Week 9" id="1:1009">
+            <DataBindContext sourcePathIds="1:9-1:109" propertyKey="13" converterId="1:309"/>
+            <Node name="Error 9">
+                <DataBindContext sourcePathIds="1:9-1:209" propertyKey="18" converterId="1:649"/>
+                <Node name="Ring spot 9">
+                    <DataBindContext sourcePathIds="1:9-1:129" propertyKey="14" converterId="1:669"/>
+                    <Node name="Pulse 9" id="1:1109">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 9">
+                <DataBindContext sourcePathIds="1:9-1:169" propertyKey="18" converterId="1:569"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:469"/>
+                    <DataBindContext sourcePathIds="1:9-1:129" propertyKey="21" converterId="1:349"/>
+                    <DataBindContext sourcePathIds="1:9-1:129" propertyKey="14" converterId="1:409"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:149" propertyKey="37" converterId="1:549"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 9">
+                <DataBindContext sourcePathIds="1:9-1:189" propertyKey="18" converterId="1:589"/>
+                <Shape name="Halo 9">
+                    <DataBindContext sourcePathIds="1:9-1:129" propertyKey="14" converterId="1:629"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:149" propertyKey="37" converterId="1:729"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="1005" name="Week 10" id="1:1010">
+            <DataBindContext sourcePathIds="1:9-1:110" propertyKey="13" converterId="1:310"/>
+            <Node name="Error 10">
+                <DataBindContext sourcePathIds="1:9-1:210" propertyKey="18" converterId="1:650"/>
+                <Node name="Ring spot 10">
+                    <DataBindContext sourcePathIds="1:9-1:130" propertyKey="14" converterId="1:670"/>
+                    <Node name="Pulse 10" id="1:1110">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 10">
+                <DataBindContext sourcePathIds="1:9-1:170" propertyKey="18" converterId="1:570"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:470"/>
+                    <DataBindContext sourcePathIds="1:9-1:130" propertyKey="21" converterId="1:350"/>
+                    <DataBindContext sourcePathIds="1:9-1:130" propertyKey="14" converterId="1:410"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:150" propertyKey="37" converterId="1:550"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 10">
+                <DataBindContext sourcePathIds="1:9-1:190" propertyKey="18" converterId="1:590"/>
+                <Shape name="Halo 10">
+                    <DataBindContext sourcePathIds="1:9-1:130" propertyKey="14" converterId="1:630"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:150" propertyKey="37" converterId="1:730"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <Node x="1095" name="Week 11" id="1:1011">
+            <DataBindContext sourcePathIds="1:9-1:111" propertyKey="13" converterId="1:311"/>
+            <Node name="Error 11">
+                <DataBindContext sourcePathIds="1:9-1:211" propertyKey="18" converterId="1:651"/>
+                <Node name="Ring spot 11">
+                    <DataBindContext sourcePathIds="1:9-1:131" propertyKey="14" converterId="1:671"/>
+                    <Node name="Pulse 11" id="1:1111">
+                        <Shape name="Ring"><Ellipse width="16" height="16" name="P"/><Stroke thickness="2" name="S"><SolidColor colorValue="FFFBB315" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Shape name="Spot"><Ellipse width="5" height="5" name="P"/><Fill name="F"><SolidColor colorValue="FFFBB315" name="C"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape name="Bar 11">
+                <DataBindContext sourcePathIds="1:9-1:171" propertyKey="18" converterId="1:571"/>
+                <Rectangle width="28" height="100" y="330" originY="1" cornerRadiusTL="7" name="P">
+                    <DataBindContext sourcePathIds="1:9-1:2" propertyKey="20" converterId="1:471"/>
+                    <DataBindContext sourcePathIds="1:9-1:131" propertyKey="21" converterId="1:351"/>
+                    <DataBindContext sourcePathIds="1:9-1:131" propertyKey="14" converterId="1:411"/>
+                </Rectangle>
+                <Fill name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:151" propertyKey="37" converterId="1:551"/></SolidColor></Fill>
+            </Shape>
+            <Node name="Glow 11">
+                <DataBindContext sourcePathIds="1:9-1:191" propertyKey="18" converterId="1:591"/>
+                <Shape name="Halo 11">
+                    <DataBindContext sourcePathIds="1:9-1:131" propertyKey="14" converterId="1:631"/>
+                    <Ellipse width="64" height="64" name="P"/>
+                    <Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFA994FF" name="C"><DataBindContext sourcePathIds="1:9-1:151" propertyKey="37" converterId="1:731"/></SolidColor><Feather strength="22" name="Fe"/></Fill>
+                </Shape>
+            </Node>
+        </Node>
+        <!-- the line through the week tops, faded in when form is 1 -->
+        <Shape name="Line">
+            <DataBindContext sourcePathIds="1:9-1:2" propertyKey="18" converterId="1:600"/>
+            <PointsPath isClosed="false" name="Path">
+                <StraightVertex x="105" y="200" radius="0"><DataBindContext sourcePathIds="1:9-1:100" propertyKey="24" converterId="1:320"/><DataBindContext sourcePathIds="1:9-1:120" propertyKey="25" converterId="1:520"/></StraightVertex>
+                <StraightVertex x="195" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:101" propertyKey="24" converterId="1:321"/><DataBindContext sourcePathIds="1:9-1:121" propertyKey="25" converterId="1:521"/></StraightVertex>
+                <StraightVertex x="285" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:102" propertyKey="24" converterId="1:322"/><DataBindContext sourcePathIds="1:9-1:122" propertyKey="25" converterId="1:522"/></StraightVertex>
+                <StraightVertex x="375" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:103" propertyKey="24" converterId="1:323"/><DataBindContext sourcePathIds="1:9-1:123" propertyKey="25" converterId="1:523"/></StraightVertex>
+                <StraightVertex x="465" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:104" propertyKey="24" converterId="1:324"/><DataBindContext sourcePathIds="1:9-1:124" propertyKey="25" converterId="1:524"/></StraightVertex>
+                <StraightVertex x="555" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:105" propertyKey="24" converterId="1:325"/><DataBindContext sourcePathIds="1:9-1:125" propertyKey="25" converterId="1:525"/></StraightVertex>
+                <StraightVertex x="645" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:106" propertyKey="24" converterId="1:326"/><DataBindContext sourcePathIds="1:9-1:126" propertyKey="25" converterId="1:526"/></StraightVertex>
+                <StraightVertex x="735" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:107" propertyKey="24" converterId="1:327"/><DataBindContext sourcePathIds="1:9-1:127" propertyKey="25" converterId="1:527"/></StraightVertex>
+                <StraightVertex x="825" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:108" propertyKey="24" converterId="1:328"/><DataBindContext sourcePathIds="1:9-1:128" propertyKey="25" converterId="1:528"/></StraightVertex>
+                <StraightVertex x="915" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:109" propertyKey="24" converterId="1:329"/><DataBindContext sourcePathIds="1:9-1:129" propertyKey="25" converterId="1:529"/></StraightVertex>
+                <StraightVertex x="1005" y="200" radius="16"><DataBindContext sourcePathIds="1:9-1:110" propertyKey="24" converterId="1:330"/><DataBindContext sourcePathIds="1:9-1:130" propertyKey="25" converterId="1:530"/></StraightVertex>
+                <StraightVertex x="1095" y="200" radius="0"><DataBindContext sourcePathIds="1:9-1:111" propertyKey="24" converterId="1:331"/><DataBindContext sourcePathIds="1:9-1:131" propertyKey="25" converterId="1:531"/></StraightVertex>
+            </PointsPath>
+            <Stroke thickness="3" cap="round" join="round" name="Ink"><LinearGradient startX="0" endX="1200" name="G"><GradientStop colorValue="FF7E5BEF" position="0"/><GradientStop colorValue="FFE3D8FF" position="1"/></LinearGradient></Stroke>
+            <Stroke thickness="14" cap="round" join="round" name="Glow"><SolidColor colorValue="40A994FF" name="C"/><Feather strength="10" name="Fe"/></Stroke>
+        </Shape>
+        <!-- target: a thin rule the page places at the target value -->
+        <Shape x="600" y="180" name="Target">
+            <DataBindContext sourcePathIds="1:9-1:6" propertyKey="14" converterId="1:603"/>
+            <Rectangle width="1140" height="1" name="P"/>
+            <Fill name="F"><SolidColor colorValue="38FFFFFF" name="C"/></Fill>
+        </Shape>
+        <Shape x="600" y="331" name="Base"><Rectangle width="1140" height="1" name="P"/><Fill name="F"><SolidColor colorValue="1FFFFFFF" name="C"/></Fill></Shape>
+        <StateMachine name="Stage" id="1:800">
+            <StateMachineLayer name="Pulse" id="1:801">
+                <AnyState x="400" y="-120"/><ExitState x="600" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="1:802"/></EntryState>
+                <AnimationState x="200" y="0" animationId="1:810" id="1:802"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <!-- error rings breathe: every ring scales together; only error weeks show them -->
+        <LinearAnimation loopValue="loop" fps="60" duration="84" name="Error pulse" id="1:810">
+            <KeyedObject objectId="1:1100"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1100"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1101"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1101"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1102"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1102"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1103"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1103"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1104"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1104"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1105"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1105"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1106"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1106"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1107"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1107"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1108"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1108"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1109"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1109"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1110"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1110"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1111"><KeyedProperty property="scaleX">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="1:1111"><KeyedProperty property="scaleY">
+                <KeyFrameDouble frame="0" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0" x2="0.3" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="42" value="1.25" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                <KeyFrameDouble frame="84" value="0.7"/>
+            </KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <!-- Liquid lens pill: the page moves the leading edge first and the trailing edge ~80 ms later, so the blob stretches and settles -->
+    <ViewModel defaultInstanceId="2:2" name="Pill" id="2:1">
+        <ViewModelPropertyNumber name="l" id="2:3"/>
+        <ViewModelPropertyNumber name="r" id="2:4"/>
+        <ViewModelPropertyColor name="pc" id="2:5"/>
+        <ViewModelInstance exports="true" name="Default" id="2:2">
+            <ViewModelInstanceNumber propertyValue="4" viewModelPropertyId="2:3"/>
+            <ViewModelInstanceNumber propertyValue="80" viewModelPropertyId="2:4"/>
+            <ViewModelInstanceColor propertyValue="FFEDE6FF" viewModelPropertyId="2:5"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 0" id="2:10"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 1" id="2:11"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 2" id="2:12"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 3" id="2:13"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 4" id="2:14"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 5" id="2:15"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 6" id="2:16"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.42" name="Edge 7" id="2:17"><CubicEaseInterpolator x1="0.34" y1="1.3" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Pill colour" id="2:20"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.3" name="Pill glow colour" id="2:21"/>
+    <Artboard isComponent="true" x="1300" y="0" defaultStateMachineId="2:40" viewModelId="2:1" viewModelInstanceId="2:2" styleId="2:31" width="440" height="44" name="Pill" id="2:30">
+        <LayoutComponentStyle name="Pill Style" id="2:31"/>
+        <Shape name="Blob">
+            <PointsPath isClosed="true" name="P">
+                <StraightVertex x="4" y="5" radius="17"><DataBindContext sourcePathIds="2:1-2:3" propertyKey="24" converterId="2:10"/></StraightVertex>
+                <StraightVertex x="80" y="5" radius="17"><DataBindContext sourcePathIds="2:1-2:4" propertyKey="24" converterId="2:11"/></StraightVertex>
+                <StraightVertex x="80" y="39" radius="17"><DataBindContext sourcePathIds="2:1-2:4" propertyKey="24" converterId="2:12"/></StraightVertex>
+                <StraightVertex x="4" y="39" radius="17"><DataBindContext sourcePathIds="2:1-2:3" propertyKey="24" converterId="2:13"/></StraightVertex>
+            </PointsPath>
+            <Fill name="F"><SolidColor colorValue="FFEDE6FF" name="C"><DataBindContext sourcePathIds="2:1-2:5" propertyKey="37" converterId="2:20"/></SolidColor></Fill>
+        </Shape>
+        <Shape name="Blob glow">
+            <PointsPath isClosed="true" name="P">
+                <StraightVertex x="4" y="5" radius="17"><DataBindContext sourcePathIds="2:1-2:3" propertyKey="24" converterId="2:14"/></StraightVertex>
+                <StraightVertex x="80" y="5" radius="17"><DataBindContext sourcePathIds="2:1-2:4" propertyKey="24" converterId="2:15"/></StraightVertex>
+                <StraightVertex x="80" y="39" radius="17"><DataBindContext sourcePathIds="2:1-2:4" propertyKey="24" converterId="2:16"/></StraightVertex>
+                <StraightVertex x="4" y="39" radius="17"><DataBindContext sourcePathIds="2:1-2:3" propertyKey="24" converterId="2:17"/></StraightVertex>
+            </PointsPath>
+            <Fill fillRule="clockwise" name="F"><SolidColor colorValue="88EDE6FF" name="C"><DataBindContext sourcePathIds="2:1-2:5" propertyKey="37" converterId="2:21"/></SolidColor><Feather strength="12" name="Fe"/></Fill>
+        </Shape>
+        <StateMachine name="Pill" id="2:40">
+            <StateMachineLayer name="Idle" id="2:41">
+                <AnyState x="400" y="-120"/><ExitState x="600" y="-120"/>
+                <EntryState x="0" y="0"/>
+            </StateMachineLayer>
+        </StateMachine>
+    </Artboard>
+</Rive>

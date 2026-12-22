@@ -1,2 +1,6 @@
 # Reference images show other designers work: keep local
 carousel-taste/frames/
+# Rive CLI build output and logs (logs include the signed-in account)
+**/build/
+# Font copied from the Rive CLI samples for building; the built .riv already embeds it
+ai-dashboard/rive-weather/*.ttf

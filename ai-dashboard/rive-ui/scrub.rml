@@ -1,0 +1,273 @@
+<Rive version="1" kind="fragment">
+    <!-- Week scrubber: drag (or tap) along the strip; "week" snaps 0-11 and the page reads it.
+         Bars h0..h11 (0-1) are set by the page; bars up to the playhead light up. -->
+    <ViewModel defaultInstanceId="0:901" name="Scrub" id="0:900">
+        <ViewModelPropertyNumber name="week" id="0:902"/>
+        <ViewModelPropertyNumber name="h0" id="0:910"/>
+        <ViewModelPropertyNumber name="h1" id="0:911"/>
+        <ViewModelPropertyNumber name="h2" id="0:912"/>
+        <ViewModelPropertyNumber name="h3" id="0:913"/>
+        <ViewModelPropertyNumber name="h4" id="0:914"/>
+        <ViewModelPropertyNumber name="h5" id="0:915"/>
+        <ViewModelPropertyNumber name="h6" id="0:916"/>
+        <ViewModelPropertyNumber name="h7" id="0:917"/>
+        <ViewModelPropertyNumber name="h8" id="0:918"/>
+        <ViewModelPropertyNumber name="h9" id="0:919"/>
+        <ViewModelPropertyNumber name="h10" id="0:920"/>
+        <ViewModelPropertyNumber name="h11" id="0:921"/>
+        <ViewModelInstance exports="true" name="Default" id="0:901">
+            <ViewModelInstanceNumber propertyValue="11" viewModelPropertyId="0:902"/>
+            <ViewModelInstanceNumber propertyValue="0.55" viewModelPropertyId="0:910"/>
+            <ViewModelInstanceNumber propertyValue="0.72" viewModelPropertyId="0:911"/>
+            <ViewModelInstanceNumber propertyValue="0.95" viewModelPropertyId="0:912"/>
+            <ViewModelInstanceNumber propertyValue="0.48" viewModelPropertyId="0:913"/>
+            <ViewModelInstanceNumber propertyValue="0.62" viewModelPropertyId="0:914"/>
+            <ViewModelInstanceNumber propertyValue="0.8" viewModelPropertyId="0:915"/>
+            <ViewModelInstanceNumber propertyValue="0.9" viewModelPropertyId="0:916"/>
+            <ViewModelInstanceNumber propertyValue="0.52" viewModelPropertyId="0:917"/>
+            <ViewModelInstanceNumber propertyValue="0.25" viewModelPropertyId="0:918"/>
+            <ViewModelInstanceNumber propertyValue="0.66" viewModelPropertyId="0:919"/>
+            <ViewModelInstanceNumber propertyValue="0.7" viewModelPropertyId="0:920"/>
+            <ViewModelInstanceNumber propertyValue="0.42" viewModelPropertyId="0:921"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <DataConverterGroup name="X to week" id="0:960"><DataConverterGroupItem converterId="0:962"/><DataConverterGroupItem converterId="0:963"/></DataConverterGroup>
+    <DataConverterRangeMapper minInput="30" maxInput="730" minOutput="0" maxOutput="11" clampLower="true" clampUpper="true" name="Px to week" id="0:962"/>
+    <DataConverterRounder decimals="0" name="Whole week" id="0:963"/>
+    <DataConverterGroup name="Week to x" id="0:961"><DataConverterGroupItem converterId="0:964"/><DataConverterGroupItem converterId="0:965"/></DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="11" minOutput="30" maxOutput="730" clampLower="true" clampUpper="true" name="Week to px" id="0:964"/>
+    <DataConverterInterpolator interpolationType="linear" duration="0.14" name="Glide" id="0:965"/>
+    <DataConverterGroup name="Week to fill" id="0:966"><DataConverterGroupItem converterId="0:967"/><DataConverterGroupItem converterId="0:965"/></DataConverterGroup>
+    <DataConverterRangeMapper minInput="0" maxInput="11" minOutput="0" maxOutput="700" clampLower="true" clampUpper="true" name="Week to fill px" id="0:967"/>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="8" maxOutput="46" clampLower="true" clampUpper="true" name="Bar height" id="0:968"/>
+    <DataConverterRangeMapper minInput="-0.5" maxInput="0" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 0" id="0:970"/>
+    <DataConverterRangeMapper minInput="0.5" maxInput="1" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 1" id="0:971"/>
+    <DataConverterRangeMapper minInput="1.5" maxInput="2" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 2" id="0:972"/>
+    <DataConverterRangeMapper minInput="2.5" maxInput="3" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 3" id="0:973"/>
+    <DataConverterRangeMapper minInput="3.5" maxInput="4" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 4" id="0:974"/>
+    <DataConverterRangeMapper minInput="4.5" maxInput="5" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 5" id="0:975"/>
+    <DataConverterRangeMapper minInput="5.5" maxInput="6" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 6" id="0:976"/>
+    <DataConverterRangeMapper minInput="6.5" maxInput="7" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 7" id="0:977"/>
+    <DataConverterRangeMapper minInput="7.5" maxInput="8" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 8" id="0:978"/>
+    <DataConverterRangeMapper minInput="8.5" maxInput="9" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 9" id="0:979"/>
+    <DataConverterRangeMapper minInput="9.5" maxInput="10" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 10" id="0:980"/>
+    <DataConverterRangeMapper minInput="10.5" maxInput="11" minOutput="0.22" maxOutput="1" clampLower="true" clampUpper="true" name="Lit 11" id="0:981"/>
+
+    <Artboard isComponent="true" x="320" y="0" defaultStateMachineId="0:930" viewModelId="0:900" viewModelInstanceId="0:901" styleId="0:905" width="760" height="100" name="Scrub" id="0:904">
+        <LayoutComponentStyle name="Scrub Style" id="0:905"/>
+
+        <!-- what you grab: the whole strip -->
+        <Shape x="380" y="50" name="Hit" id="0:940">
+            <Rectangle width="760" height="100" name="P"/>
+            <Fill name="F"><SolidColor colorValue="01000000" name="C"/></Fill>
+        </Shape>
+
+        <!-- invisible probe that follows the pointer; its x writes "week" -->
+        <Node x="730" y="50" name="Probe" id="0:945">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="13" converterId="0:960" direction="true"/>
+        </Node>
+
+        <!-- playhead, snapped to the week -->
+        <Node x="730" y="0" name="Playhead" id="0:950">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="13" converterId="0:961"/>
+            <Shape y="12" name="KnobDot"><Ellipse width="6" height="6" name="P"/><Fill name="F"><SolidColor colorValue="FF140A30" name="C"/></Fill></Shape>
+            <Shape y="12" name="Knob"><Ellipse width="16" height="16" name="P"/><Fill name="F"><SolidColor colorValue="FFF7F3FF" name="C"/></Fill></Shape>
+            <Node y="12" name="KnobGlow" id="0:951">
+                <Shape name="G"><Ellipse width="26" height="26" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="FFB48CFF" name="C"/><Feather strength="9" name="Fe"/></Fill></Shape>
+            </Node>
+            <Shape y="50" name="Line">
+                <Rectangle width="2" height="72" name="P"/>
+                <Fill name="F">
+                    <LinearGradient startY="-36" endY="36" name="G">
+                        <GradientStop colorValue="FFF7F3FF" position="0"/>
+                        <GradientStop colorValue="FFB48CFF" position="1"/>
+                    </LinearGradient>
+                </Fill>
+            </Shape>
+            <Shape y="50" name="LineGlow">
+                <Rectangle width="8" height="72" name="P"/>
+                <Fill fillRule="clockwise" name="F"><SolidColor colorValue="88B48CFF" name="C"/><Feather strength="7" name="Fe"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- progress along the base line -->
+        <Shape x="30" y="88" name="Played">
+            <Rectangle width="700" height="2" originX="0" name="P">
+                <DataBindContext sourcePathIds="0:900-0:902" propertyKey="20" converterId="0:966"/>
+            </Rectangle>
+            <Fill name="F"><SolidColor colorValue="FFB48CFF" name="C"/></Fill>
+        </Shape>
+        <Shape x="30" y="88" name="Base">
+            <Rectangle width="700" height="2" originX="0" name="P"/>
+            <Fill name="F"><SolidColor colorValue="26FFFFFF" name="C"/></Fill>
+        </Shape>
+        <Shape x="30.00" y="76" name="Bar 0">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:970"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:910" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="93.64" y="76" name="Bar 1">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:971"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:911" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="157.27" y="76" name="Bar 2">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:972"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:912" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="220.91" y="76" name="Bar 3">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:973"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:913" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="284.55" y="76" name="Bar 4">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:974"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:914" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="348.18" y="76" name="Bar 5">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:975"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:915" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="411.82" y="76" name="Bar 6">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:976"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:916" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="475.45" y="76" name="Bar 7">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:977"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:917" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="539.09" y="76" name="Bar 8">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:978"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:918" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="602.73" y="76" name="Bar 9">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:979"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:919" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="666.36" y="76" name="Bar 10">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:980"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:920" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="730.00" y="76" name="Bar 11">
+            <DataBindContext sourcePathIds="0:900-0:902" propertyKey="18" converterId="0:981"/>
+            <Rectangle width="12" height="30" originY="1" cornerRadiusTL="4" name="P">
+                <DataBindContext sourcePathIds="0:900-0:921" propertyKey="21" converterId="0:968"/>
+            </Rectangle>
+            <Fill name="F">
+                <LinearGradient startY="-46" endY="0" name="G">
+                    <GradientStop colorValue="FFEFE2FF" position="0"/>
+                    <GradientStop colorValue="FF8D5BF0" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="Scrub" id="0:930">
+            <StateMachineLayer name="Glow" id="0:931">
+                <AnyState x="400" y="-120"/><ExitState x="600" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:932"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:935" id="0:932"/>
+            </StateMachineLayer>
+            <StateMachineListenerSingle targetId="0:940" listenerTypeValue="down" name="Tap" id="0:936">
+                <ListenerAlignTarget targetId="0:945"/>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:940" listenerTypeValue="drag" name="Drag" id="0:937">
+                <ListenerAlignTarget targetId="0:945"/>
+            </StateMachineListenerSingle>
+        </StateMachine>
+
+        <LinearAnimation loopValue="pingPong" fps="60" duration="90" name="Knob glow" id="0:935">
+            <KeyedObject objectId="0:951">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble frame="0" value="0.35" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="90" value="0.9"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

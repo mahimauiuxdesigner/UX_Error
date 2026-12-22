@@ -1,0 +1,888 @@
+<Rive version="1" kind="fragment">
+    <!-- Weather terrain. The ground's height is the metric (higher = better); each week's sky shows sun (met target),
+         rain (missed) or a storm (readings failed). The page sets cam to travel, and each week's top / sun / rain / bolt / f. -->
+    <FontAsset file="Inter.ttf" name="Inter" id="3:900"/>
+    <ViewModel defaultInstanceId="3:2" name="Sky" id="3:1">
+        <ViewModelPropertyNumber name="cam" id="3:3"/><ViewModelPropertyNumber name="mx" id="3:5"/><ViewModelPropertyNumber name="fy" id="3:4"/>
+        <ViewModelPropertyNumber name="top0" id="3:100"/>
+        <ViewModelPropertyNumber name="sun0" id="3:120"/>
+        <ViewModelPropertyNumber name="rain0" id="3:140"/>
+        <ViewModelPropertyNumber name="bolt0" id="3:160"/>
+        <ViewModelPropertyNumber name="f0" id="3:180"/>
+        <ViewModelPropertyNumber name="top1" id="3:101"/>
+        <ViewModelPropertyNumber name="sun1" id="3:121"/>
+        <ViewModelPropertyNumber name="rain1" id="3:141"/>
+        <ViewModelPropertyNumber name="bolt1" id="3:161"/>
+        <ViewModelPropertyNumber name="f1" id="3:181"/>
+        <ViewModelPropertyNumber name="top2" id="3:102"/>
+        <ViewModelPropertyNumber name="sun2" id="3:122"/>
+        <ViewModelPropertyNumber name="rain2" id="3:142"/>
+        <ViewModelPropertyNumber name="bolt2" id="3:162"/>
+        <ViewModelPropertyNumber name="f2" id="3:182"/>
+        <ViewModelPropertyNumber name="top3" id="3:103"/>
+        <ViewModelPropertyNumber name="sun3" id="3:123"/>
+        <ViewModelPropertyNumber name="rain3" id="3:143"/>
+        <ViewModelPropertyNumber name="bolt3" id="3:163"/>
+        <ViewModelPropertyNumber name="f3" id="3:183"/>
+        <ViewModelPropertyNumber name="top4" id="3:104"/>
+        <ViewModelPropertyNumber name="sun4" id="3:124"/>
+        <ViewModelPropertyNumber name="rain4" id="3:144"/>
+        <ViewModelPropertyNumber name="bolt4" id="3:164"/>
+        <ViewModelPropertyNumber name="f4" id="3:184"/>
+        <ViewModelPropertyNumber name="top5" id="3:105"/>
+        <ViewModelPropertyNumber name="sun5" id="3:125"/>
+        <ViewModelPropertyNumber name="rain5" id="3:145"/>
+        <ViewModelPropertyNumber name="bolt5" id="3:165"/>
+        <ViewModelPropertyNumber name="f5" id="3:185"/>
+        <ViewModelPropertyNumber name="top6" id="3:106"/>
+        <ViewModelPropertyNumber name="sun6" id="3:126"/>
+        <ViewModelPropertyNumber name="rain6" id="3:146"/>
+        <ViewModelPropertyNumber name="bolt6" id="3:166"/>
+        <ViewModelPropertyNumber name="f6" id="3:186"/>
+        <ViewModelPropertyNumber name="top7" id="3:107"/>
+        <ViewModelPropertyNumber name="sun7" id="3:127"/>
+        <ViewModelPropertyNumber name="rain7" id="3:147"/>
+        <ViewModelPropertyNumber name="bolt7" id="3:167"/>
+        <ViewModelPropertyNumber name="f7" id="3:187"/>
+        <ViewModelPropertyNumber name="top8" id="3:108"/>
+        <ViewModelPropertyNumber name="sun8" id="3:128"/>
+        <ViewModelPropertyNumber name="rain8" id="3:148"/>
+        <ViewModelPropertyNumber name="bolt8" id="3:168"/>
+        <ViewModelPropertyNumber name="f8" id="3:188"/>
+        <ViewModelPropertyNumber name="top9" id="3:109"/>
+        <ViewModelPropertyNumber name="sun9" id="3:129"/>
+        <ViewModelPropertyNumber name="rain9" id="3:149"/>
+        <ViewModelPropertyNumber name="bolt9" id="3:169"/>
+        <ViewModelPropertyNumber name="f9" id="3:189"/>
+        <ViewModelPropertyNumber name="top10" id="3:110"/>
+        <ViewModelPropertyNumber name="sun10" id="3:130"/>
+        <ViewModelPropertyNumber name="rain10" id="3:150"/>
+        <ViewModelPropertyNumber name="bolt10" id="3:170"/>
+        <ViewModelPropertyNumber name="f10" id="3:190"/>
+        <ViewModelPropertyNumber name="top11" id="3:111"/>
+        <ViewModelPropertyNumber name="sun11" id="3:131"/>
+        <ViewModelPropertyNumber name="rain11" id="3:151"/>
+        <ViewModelPropertyNumber name="bolt11" id="3:171"/>
+        <ViewModelPropertyNumber name="f11" id="3:191"/>
+        <ViewModelInstance exports="true" name="Default" id="3:2">
+            <ViewModelInstanceNumber propertyValue="-1700" viewModelPropertyId="3:3"/><ViewModelInstanceNumber propertyValue="1060" viewModelPropertyId="3:5"/><ViewModelInstanceNumber propertyValue="405" viewModelPropertyId="3:4"/>
+            <ViewModelInstanceNumber propertyValue="300" viewModelPropertyId="3:100"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:120"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:140"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:160"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:180"/>
+            <ViewModelInstanceNumber propertyValue="420" viewModelPropertyId="3:101"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:121"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:141"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:161"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:181"/>
+            <ViewModelInstanceNumber propertyValue="405" viewModelPropertyId="3:102"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:122"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:142"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:162"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:182"/>
+            <ViewModelInstanceNumber propertyValue="390" viewModelPropertyId="3:103"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:123"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:143"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:163"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:183"/>
+            <ViewModelInstanceNumber propertyValue="375" viewModelPropertyId="3:104"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:124"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:144"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:164"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:184"/>
+            <ViewModelInstanceNumber propertyValue="360" viewModelPropertyId="3:105"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:125"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:145"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:165"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:185"/>
+            <ViewModelInstanceNumber propertyValue="345" viewModelPropertyId="3:106"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:126"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:146"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:166"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:186"/>
+            <ViewModelInstanceNumber propertyValue="330" viewModelPropertyId="3:107"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:127"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:147"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:167"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:187"/>
+            <ViewModelInstanceNumber propertyValue="315" viewModelPropertyId="3:108"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:128"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:148"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:168"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:188"/>
+            <ViewModelInstanceNumber propertyValue="300" viewModelPropertyId="3:109"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:129"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:149"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:169"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:189"/>
+            <ViewModelInstanceNumber propertyValue="420" viewModelPropertyId="3:110"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:130"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:150"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:170"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:190"/>
+            <ViewModelInstanceNumber propertyValue="405" viewModelPropertyId="3:111"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:131"/><ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="3:151"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:171"/><ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="3:191"/>
+        </ViewModelInstance>
+    </ViewModel>
+    <DataConverterRangeMapper minInput="250" maxInput="430" minOutput="205" maxOutput="300" name="Far ridge height" id="3:399"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.55" name="Travel" id="3:600"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far travel" id="3:601"><DataConverterGroupItem converterId="3:602"/><DataConverterGroupItem converterId="3:603"/></DataConverterGroup>
+    <DataConverterRangeMapper minInput="-3000" maxInput="3000" minOutput="-1650" maxOutput="1650" name="Parallax" id="3:602"/>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.7" name="Far glide" id="3:603"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.55" name="Marker ride" id="3:604"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.9" name="Edge 500" id="3:500"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.9" name="Edge 501" id="3:501"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.9" name="Edge 502" id="3:502"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.9" name="Edge 503" id="3:503"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.9" name="Edge 504" id="3:504"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.9" name="Edge 505" id="3:505"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far edge L" id="3:506"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:504"/></DataConverterGroup>
+    <DataConverterGroup name="Far edge R" id="3:507"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:505"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.60" name="Ground 0" id="3:300"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.60" name="Ridge 0" id="3:320"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.60" name="Dot 0" id="3:340"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 0" id="3:360"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:380"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.00" name="Far glide 0" id="3:380"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 0" id="3:400"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 0" id="3:420"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 0" id="3:440"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 0" id="3:460"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 0" id="3:480"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 0" id="3:520"/>
+    <DataConverterGroup name="Focus X 0" id="3:540"><DataConverterGroupItem converterId="3:520"/><DataConverterGroupItem converterId="3:460"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 0" id="3:560"><DataConverterGroupItem converterId="3:520"/><DataConverterGroupItem converterId="3:480"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.65" name="Ground 1" id="3:301"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.65" name="Ridge 1" id="3:321"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.65" name="Dot 1" id="3:341"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 1" id="3:361"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:381"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.05" name="Far glide 1" id="3:381"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 1" id="3:401"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 1" id="3:421"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 1" id="3:441"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 1" id="3:461"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 1" id="3:481"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 1" id="3:521"/>
+    <DataConverterGroup name="Focus X 1" id="3:541"><DataConverterGroupItem converterId="3:521"/><DataConverterGroupItem converterId="3:461"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 1" id="3:561"><DataConverterGroupItem converterId="3:521"/><DataConverterGroupItem converterId="3:481"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.70" name="Ground 2" id="3:302"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.70" name="Ridge 2" id="3:322"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.70" name="Dot 2" id="3:342"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 2" id="3:362"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:382"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.10" name="Far glide 2" id="3:382"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 2" id="3:402"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 2" id="3:422"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 2" id="3:442"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 2" id="3:462"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 2" id="3:482"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 2" id="3:522"/>
+    <DataConverterGroup name="Focus X 2" id="3:542"><DataConverterGroupItem converterId="3:522"/><DataConverterGroupItem converterId="3:462"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 2" id="3:562"><DataConverterGroupItem converterId="3:522"/><DataConverterGroupItem converterId="3:482"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.75" name="Ground 3" id="3:303"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.75" name="Ridge 3" id="3:323"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.75" name="Dot 3" id="3:343"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 3" id="3:363"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:383"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.15" name="Far glide 3" id="3:383"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 3" id="3:403"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 3" id="3:423"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 3" id="3:443"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 3" id="3:463"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 3" id="3:483"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 3" id="3:523"/>
+    <DataConverterGroup name="Focus X 3" id="3:543"><DataConverterGroupItem converterId="3:523"/><DataConverterGroupItem converterId="3:463"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 3" id="3:563"><DataConverterGroupItem converterId="3:523"/><DataConverterGroupItem converterId="3:483"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.80" name="Ground 4" id="3:304"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.80" name="Ridge 4" id="3:324"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.80" name="Dot 4" id="3:344"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 4" id="3:364"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:384"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.20" name="Far glide 4" id="3:384"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 4" id="3:404"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 4" id="3:424"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 4" id="3:444"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 4" id="3:464"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 4" id="3:484"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 4" id="3:524"/>
+    <DataConverterGroup name="Focus X 4" id="3:544"><DataConverterGroupItem converterId="3:524"/><DataConverterGroupItem converterId="3:464"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 4" id="3:564"><DataConverterGroupItem converterId="3:524"/><DataConverterGroupItem converterId="3:484"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.85" name="Ground 5" id="3:305"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.85" name="Ridge 5" id="3:325"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.85" name="Dot 5" id="3:345"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 5" id="3:365"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:385"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.25" name="Far glide 5" id="3:385"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 5" id="3:405"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 5" id="3:425"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 5" id="3:445"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 5" id="3:465"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 5" id="3:485"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 5" id="3:525"/>
+    <DataConverterGroup name="Focus X 5" id="3:545"><DataConverterGroupItem converterId="3:525"/><DataConverterGroupItem converterId="3:465"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 5" id="3:565"><DataConverterGroupItem converterId="3:525"/><DataConverterGroupItem converterId="3:485"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.90" name="Ground 6" id="3:306"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.90" name="Ridge 6" id="3:326"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.90" name="Dot 6" id="3:346"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 6" id="3:366"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:386"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.30" name="Far glide 6" id="3:386"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 6" id="3:406"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 6" id="3:426"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 6" id="3:446"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 6" id="3:466"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 6" id="3:486"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 6" id="3:526"/>
+    <DataConverterGroup name="Focus X 6" id="3:546"><DataConverterGroupItem converterId="3:526"/><DataConverterGroupItem converterId="3:466"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 6" id="3:566"><DataConverterGroupItem converterId="3:526"/><DataConverterGroupItem converterId="3:486"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.95" name="Ground 7" id="3:307"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.95" name="Ridge 7" id="3:327"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.95" name="Dot 7" id="3:347"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 7" id="3:367"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:387"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.35" name="Far glide 7" id="3:387"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 7" id="3:407"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 7" id="3:427"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 7" id="3:447"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 7" id="3:467"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 7" id="3:487"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 7" id="3:527"/>
+    <DataConverterGroup name="Focus X 7" id="3:547"><DataConverterGroupItem converterId="3:527"/><DataConverterGroupItem converterId="3:467"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 7" id="3:567"><DataConverterGroupItem converterId="3:527"/><DataConverterGroupItem converterId="3:487"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.00" name="Ground 8" id="3:308"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.00" name="Ridge 8" id="3:328"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.00" name="Dot 8" id="3:348"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 8" id="3:368"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:388"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.40" name="Far glide 8" id="3:388"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 8" id="3:408"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 8" id="3:428"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 8" id="3:448"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 8" id="3:468"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 8" id="3:488"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 8" id="3:528"/>
+    <DataConverterGroup name="Focus X 8" id="3:548"><DataConverterGroupItem converterId="3:528"/><DataConverterGroupItem converterId="3:468"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 8" id="3:568"><DataConverterGroupItem converterId="3:528"/><DataConverterGroupItem converterId="3:488"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.05" name="Ground 9" id="3:309"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.05" name="Ridge 9" id="3:329"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.05" name="Dot 9" id="3:349"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 9" id="3:369"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:389"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.45" name="Far glide 9" id="3:389"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 9" id="3:409"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 9" id="3:429"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 9" id="3:449"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 9" id="3:469"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 9" id="3:489"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 9" id="3:529"/>
+    <DataConverterGroup name="Focus X 9" id="3:549"><DataConverterGroupItem converterId="3:529"/><DataConverterGroupItem converterId="3:469"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 9" id="3:569"><DataConverterGroupItem converterId="3:529"/><DataConverterGroupItem converterId="3:489"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.10" name="Ground 10" id="3:310"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.10" name="Ridge 10" id="3:330"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.10" name="Dot 10" id="3:350"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 10" id="3:370"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:390"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.50" name="Far glide 10" id="3:390"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 10" id="3:410"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 10" id="3:430"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 10" id="3:450"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 10" id="3:470"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 10" id="3:490"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 10" id="3:530"/>
+    <DataConverterGroup name="Focus X 10" id="3:550"><DataConverterGroupItem converterId="3:530"/><DataConverterGroupItem converterId="3:470"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 10" id="3:570"><DataConverterGroupItem converterId="3:530"/><DataConverterGroupItem converterId="3:490"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.15" name="Ground 11" id="3:311"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.15" name="Ridge 11" id="3:331"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.15" name="Dot 11" id="3:351"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterGroup name="Far 11" id="3:371"><DataConverterGroupItem converterId="3:399"/><DataConverterGroupItem converterId="3:391"/></DataConverterGroup>
+    <DataConverterInterpolator interpolationType="cubic" duration="1.55" name="Far glide 11" id="3:391"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Sun fade 11" id="3:411"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Rain fade 11" id="3:431"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.45" name="Bolt fade 11" id="3:451"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow X 11" id="3:471"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterInterpolator interpolationType="cubic" duration="0.5" name="Grow Y 11" id="3:491"><CubicEaseInterpolator x1="0.34" y1="1.25" x2="0.64" y2="1"/></DataConverterInterpolator>
+    <DataConverterRangeMapper minInput="0" maxInput="1" minOutput="1" maxOutput="1.4" name="Focus size 11" id="3:531"/>
+    <DataConverterGroup name="Focus X 11" id="3:551"><DataConverterGroupItem converterId="3:531"/><DataConverterGroupItem converterId="3:471"/></DataConverterGroup>
+    <DataConverterGroup name="Focus Y 11" id="3:571"><DataConverterGroupItem converterId="3:531"/><DataConverterGroupItem converterId="3:491"/></DataConverterGroup>
+    <Artboard isComponent="true" clip="true" x="0" y="0" defaultStateMachineId="3:800" viewModelId="3:1" viewModelInstanceId="3:2" styleId="3:11" width="1600" height="480" name="Terrain" id="3:10">
+        <LayoutComponentStyle name="Terrain Style" id="3:11"/>
+        <!-- you are here: fixed at the centre, its dot rides the ground of the week in focus -->
+        <Node x="1060" y="0" name="Marker"><DataBindContext sourcePathIds="3:1-3:5" propertyKey="13"/>
+            <Node name="Rider" y="300">
+                <DataBindContext sourcePathIds="3:1-3:4" propertyKey="14" converterId="3:604"/>
+                <Shape name="Dot"><Ellipse width="14" height="14" name="P"/><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+                <Shape name="Dot ring"><Ellipse width="26" height="26" name="P"/><Stroke thickness="1.5" name="S"><SolidColor colorValue="99FFFFFF" name="C"/></Stroke></Shape>
+                <Shape name="Dot glow"><Ellipse width="60" height="60" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66FFFFFF" name="C"/><Feather strength="18" name="Fe"/></Fill></Shape>
+            </Node>
+            <Shape y="250" name="Beam"><Rectangle width="1.5" height="300" name="P"/><Fill name="F"><LinearGradient startY="-150" endY="150" name="G"><GradientStop colorValue="00FFFFFF" position="0"/><GradientStop colorValue="66FFFFFF" position="0.5"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill></Shape>
+        </Node>
+        <Node x="-1700" name="World">
+            <DataBindContext sourcePathIds="3:1-3:3" propertyKey="13" converterId="3:600"/>
+            <Node x="120" y="112" name="Sky 0">
+                <DataBindContext sourcePathIds="3:1-3:180" propertyKey="16" converterId="3:540"/><DataBindContext sourcePathIds="3:1-3:180" propertyKey="17" converterId="3:560"/>
+                <Node name="Storm 0">
+                    <DataBindContext sourcePathIds="3:1-3:160" propertyKey="18" converterId="3:440"/>
+                    <Node y="20" name="Bolt 0" id="3:1000">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 0">
+                    <DataBindContext sourcePathIds="3:1-3:140" propertyKey="18" converterId="3:420"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 0" id="3:1020">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 0">
+                    <DataBindContext sourcePathIds="3:1-3:120" propertyKey="18" converterId="3:400"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 0" id="3:1040">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="120" y="300" name="Post 0">
+                <DataBindContext sourcePathIds="3:1-3:100" propertyKey="14" converterId="3:340"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="90" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 0">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:700"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:700" text="W1" name="R"/>
+            </Text>
+            <Node x="360" y="112" name="Sky 1">
+                <DataBindContext sourcePathIds="3:1-3:181" propertyKey="16" converterId="3:541"/><DataBindContext sourcePathIds="3:1-3:181" propertyKey="17" converterId="3:561"/>
+                <Node name="Storm 1">
+                    <DataBindContext sourcePathIds="3:1-3:161" propertyKey="18" converterId="3:441"/>
+                    <Node y="20" name="Bolt 1" id="3:1001">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 1">
+                    <DataBindContext sourcePathIds="3:1-3:141" propertyKey="18" converterId="3:421"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 1" id="3:1021">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 1">
+                    <DataBindContext sourcePathIds="3:1-3:121" propertyKey="18" converterId="3:401"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 1" id="3:1041">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="360" y="300" name="Post 1">
+                <DataBindContext sourcePathIds="3:1-3:101" propertyKey="14" converterId="3:341"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="330" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 1">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:701"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:701" text="W2" name="R"/>
+            </Text>
+            <Node x="600" y="112" name="Sky 2">
+                <DataBindContext sourcePathIds="3:1-3:182" propertyKey="16" converterId="3:542"/><DataBindContext sourcePathIds="3:1-3:182" propertyKey="17" converterId="3:562"/>
+                <Node name="Storm 2">
+                    <DataBindContext sourcePathIds="3:1-3:162" propertyKey="18" converterId="3:442"/>
+                    <Node y="20" name="Bolt 2" id="3:1002">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 2">
+                    <DataBindContext sourcePathIds="3:1-3:142" propertyKey="18" converterId="3:422"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 2" id="3:1022">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 2">
+                    <DataBindContext sourcePathIds="3:1-3:122" propertyKey="18" converterId="3:402"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 2" id="3:1042">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="600" y="300" name="Post 2">
+                <DataBindContext sourcePathIds="3:1-3:102" propertyKey="14" converterId="3:342"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="570" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 2">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:702"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:702" text="W3" name="R"/>
+            </Text>
+            <Node x="840" y="112" name="Sky 3">
+                <DataBindContext sourcePathIds="3:1-3:183" propertyKey="16" converterId="3:543"/><DataBindContext sourcePathIds="3:1-3:183" propertyKey="17" converterId="3:563"/>
+                <Node name="Storm 3">
+                    <DataBindContext sourcePathIds="3:1-3:163" propertyKey="18" converterId="3:443"/>
+                    <Node y="20" name="Bolt 3" id="3:1003">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 3">
+                    <DataBindContext sourcePathIds="3:1-3:143" propertyKey="18" converterId="3:423"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 3" id="3:1023">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 3">
+                    <DataBindContext sourcePathIds="3:1-3:123" propertyKey="18" converterId="3:403"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 3" id="3:1043">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="840" y="300" name="Post 3">
+                <DataBindContext sourcePathIds="3:1-3:103" propertyKey="14" converterId="3:343"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="810" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 3">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:703"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:703" text="W4" name="R"/>
+            </Text>
+            <Node x="1080" y="112" name="Sky 4">
+                <DataBindContext sourcePathIds="3:1-3:184" propertyKey="16" converterId="3:544"/><DataBindContext sourcePathIds="3:1-3:184" propertyKey="17" converterId="3:564"/>
+                <Node name="Storm 4">
+                    <DataBindContext sourcePathIds="3:1-3:164" propertyKey="18" converterId="3:444"/>
+                    <Node y="20" name="Bolt 4" id="3:1004">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 4">
+                    <DataBindContext sourcePathIds="3:1-3:144" propertyKey="18" converterId="3:424"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 4" id="3:1024">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 4">
+                    <DataBindContext sourcePathIds="3:1-3:124" propertyKey="18" converterId="3:404"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 4" id="3:1044">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="1080" y="300" name="Post 4">
+                <DataBindContext sourcePathIds="3:1-3:104" propertyKey="14" converterId="3:344"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="1050" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 4">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:704"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:704" text="W5" name="R"/>
+            </Text>
+            <Node x="1320" y="112" name="Sky 5">
+                <DataBindContext sourcePathIds="3:1-3:185" propertyKey="16" converterId="3:545"/><DataBindContext sourcePathIds="3:1-3:185" propertyKey="17" converterId="3:565"/>
+                <Node name="Storm 5">
+                    <DataBindContext sourcePathIds="3:1-3:165" propertyKey="18" converterId="3:445"/>
+                    <Node y="20" name="Bolt 5" id="3:1005">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 5">
+                    <DataBindContext sourcePathIds="3:1-3:145" propertyKey="18" converterId="3:425"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 5" id="3:1025">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 5">
+                    <DataBindContext sourcePathIds="3:1-3:125" propertyKey="18" converterId="3:405"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 5" id="3:1045">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="1320" y="300" name="Post 5">
+                <DataBindContext sourcePathIds="3:1-3:105" propertyKey="14" converterId="3:345"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="1290" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 5">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:705"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:705" text="W6" name="R"/>
+            </Text>
+            <Node x="1560" y="112" name="Sky 6">
+                <DataBindContext sourcePathIds="3:1-3:186" propertyKey="16" converterId="3:546"/><DataBindContext sourcePathIds="3:1-3:186" propertyKey="17" converterId="3:566"/>
+                <Node name="Storm 6">
+                    <DataBindContext sourcePathIds="3:1-3:166" propertyKey="18" converterId="3:446"/>
+                    <Node y="20" name="Bolt 6" id="3:1006">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 6">
+                    <DataBindContext sourcePathIds="3:1-3:146" propertyKey="18" converterId="3:426"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 6" id="3:1026">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 6">
+                    <DataBindContext sourcePathIds="3:1-3:126" propertyKey="18" converterId="3:406"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 6" id="3:1046">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="1560" y="300" name="Post 6">
+                <DataBindContext sourcePathIds="3:1-3:106" propertyKey="14" converterId="3:346"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="1530" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 6">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:706"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:706" text="W7" name="R"/>
+            </Text>
+            <Node x="1800" y="112" name="Sky 7">
+                <DataBindContext sourcePathIds="3:1-3:187" propertyKey="16" converterId="3:547"/><DataBindContext sourcePathIds="3:1-3:187" propertyKey="17" converterId="3:567"/>
+                <Node name="Storm 7">
+                    <DataBindContext sourcePathIds="3:1-3:167" propertyKey="18" converterId="3:447"/>
+                    <Node y="20" name="Bolt 7" id="3:1007">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 7">
+                    <DataBindContext sourcePathIds="3:1-3:147" propertyKey="18" converterId="3:427"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 7" id="3:1027">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 7">
+                    <DataBindContext sourcePathIds="3:1-3:127" propertyKey="18" converterId="3:407"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 7" id="3:1047">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="1800" y="300" name="Post 7">
+                <DataBindContext sourcePathIds="3:1-3:107" propertyKey="14" converterId="3:347"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="1770" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 7">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:707"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:707" text="W8" name="R"/>
+            </Text>
+            <Node x="2040" y="112" name="Sky 8">
+                <DataBindContext sourcePathIds="3:1-3:188" propertyKey="16" converterId="3:548"/><DataBindContext sourcePathIds="3:1-3:188" propertyKey="17" converterId="3:568"/>
+                <Node name="Storm 8">
+                    <DataBindContext sourcePathIds="3:1-3:168" propertyKey="18" converterId="3:448"/>
+                    <Node y="20" name="Bolt 8" id="3:1008">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 8">
+                    <DataBindContext sourcePathIds="3:1-3:148" propertyKey="18" converterId="3:428"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 8" id="3:1028">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 8">
+                    <DataBindContext sourcePathIds="3:1-3:128" propertyKey="18" converterId="3:408"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 8" id="3:1048">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="2040" y="300" name="Post 8">
+                <DataBindContext sourcePathIds="3:1-3:108" propertyKey="14" converterId="3:348"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="2010" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 8">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:708"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:708" text="W9" name="R"/>
+            </Text>
+            <Node x="2280" y="112" name="Sky 9">
+                <DataBindContext sourcePathIds="3:1-3:189" propertyKey="16" converterId="3:549"/><DataBindContext sourcePathIds="3:1-3:189" propertyKey="17" converterId="3:569"/>
+                <Node name="Storm 9">
+                    <DataBindContext sourcePathIds="3:1-3:169" propertyKey="18" converterId="3:449"/>
+                    <Node y="20" name="Bolt 9" id="3:1009">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 9">
+                    <DataBindContext sourcePathIds="3:1-3:149" propertyKey="18" converterId="3:429"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 9" id="3:1029">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 9">
+                    <DataBindContext sourcePathIds="3:1-3:129" propertyKey="18" converterId="3:409"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 9" id="3:1049">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="2280" y="300" name="Post 9">
+                <DataBindContext sourcePathIds="3:1-3:109" propertyKey="14" converterId="3:349"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="2250" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 9">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:709"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:709" text="W10" name="R"/>
+            </Text>
+            <Node x="2520" y="112" name="Sky 10">
+                <DataBindContext sourcePathIds="3:1-3:190" propertyKey="16" converterId="3:550"/><DataBindContext sourcePathIds="3:1-3:190" propertyKey="17" converterId="3:570"/>
+                <Node name="Storm 10">
+                    <DataBindContext sourcePathIds="3:1-3:170" propertyKey="18" converterId="3:450"/>
+                    <Node y="20" name="Bolt 10" id="3:1010">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 10">
+                    <DataBindContext sourcePathIds="3:1-3:150" propertyKey="18" converterId="3:430"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 10" id="3:1030">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 10">
+                    <DataBindContext sourcePathIds="3:1-3:130" propertyKey="18" converterId="3:410"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 10" id="3:1050">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="2520" y="300" name="Post 10">
+                <DataBindContext sourcePathIds="3:1-3:110" propertyKey="14" converterId="3:350"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="2490" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 10">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:710"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:710" text="W11" name="R"/>
+            </Text>
+            <Node x="2760" y="112" name="Sky 11">
+                <DataBindContext sourcePathIds="3:1-3:191" propertyKey="16" converterId="3:551"/><DataBindContext sourcePathIds="3:1-3:191" propertyKey="17" converterId="3:571"/>
+                <Node name="Storm 11">
+                    <DataBindContext sourcePathIds="3:1-3:171" propertyKey="18" converterId="3:451"/>
+                    <Node y="20" name="Bolt 11" id="3:1011">
+                        <Shape name="Bolt"><PointsPath isClosed="true" name="P"><StraightVertex x="4" y="-2"/><StraightVertex x="-10" y="24"/><StraightVertex x="0" y="24"/><StraightVertex x="-7" y="48"/><StraightVertex x="14" y="14"/><StraightVertex x="4" y="14"/><StraightVertex x="12" y="-2"/></PointsPath><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape y="16" name="Flash"><Ellipse width="120" height="120" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="88E8452C" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF4C5A92" name="C"/></Fill></Shape>
+                    <Shape y="6" name="Storm glow"><Ellipse width="110" height="70" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E8452C" name="C"/><Feather strength="26" name="Fe"/></Fill></Shape>
+                </Node>
+                <Node name="Rain 11">
+                    <DataBindContext sourcePathIds="3:1-3:151" propertyKey="18" converterId="3:431"/>
+                    <Shape name="Cloud"><Ellipse x="-20" y="4" width="38" height="28" name="A"/><Ellipse x="2" y="-6" width="44" height="38" name="B"/><Ellipse x="24" y="5" width="32" height="24" name="C"/><Rectangle x="2" y="12" width="76" height="18" cornerRadiusTL="9" name="D"/><Fill name="F"><SolidColor colorValue="FF9FB2EA" name="C"/></Fill></Shape>
+                    <Node y="30" name="Drops 11" id="3:1031">
+                        <Shape name="Drops"><Rectangle x="-20" y="0" width="2.5" height="12" cornerRadiusTL="1.25" name="A"/><Rectangle x="-6" y="9" width="2.5" height="12" cornerRadiusTL="1.25" name="B"/><Rectangle x="8" y="2" width="2.5" height="12" cornerRadiusTL="1.25" name="C"/><Rectangle x="22" y="11" width="2.5" height="12" cornerRadiusTL="1.25" name="D"/><Fill name="F"><SolidColor colorValue="FF4FC1C6" name="C"/></Fill></Shape>
+                    </Node>
+                </Node>
+                <Node name="Sun 11">
+                    <DataBindContext sourcePathIds="3:1-3:131" propertyKey="18" converterId="3:411"/>
+                    <Shape name="Core"><Ellipse width="40" height="40" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    <Node name="Rays 11" id="3:1051">
+                        <Shape x="0.00" y="-34.00" rotation="0.0000" name="Ray 0"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="-24.04" rotation="0.7854" name="Ray 1"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="34.00" y="-0.00" rotation="1.5708" name="Ray 2"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="24.04" y="24.04" rotation="2.3562" name="Ray 3"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="0.00" y="34.00" rotation="3.1416" name="Ray 4"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="24.04" rotation="3.9270" name="Ray 5"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-34.00" y="0.00" rotation="4.7124" name="Ray 6"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                        <Shape x="-24.04" y="-24.04" rotation="5.4978" name="Ray 7"><Rectangle width="4" height="12" cornerRadiusTL="2" name="P"/><Fill name="F"><SolidColor colorValue="FFF7E463" name="C"/></Fill></Shape>
+                    </Node>
+                    <Shape name="Sun glow"><Ellipse width="130" height="130" name="P"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="66F7E463" name="C"/><Feather strength="40" name="Fe"/></Fill></Shape>
+                </Node>
+            </Node>
+            <Shape x="2760" y="300" name="Post 11">
+                <DataBindContext sourcePathIds="3:1-3:111" propertyKey="14" converterId="3:351"/>
+                <Ellipse width="8" height="8" name="P"/><Fill name="F"><SolidColor colorValue="FFE9FBFF" name="C"/></Fill>
+            </Shape>
+            <Text x="2730" y="446" sizingValue="fixed" width="60" alignValue="center" name="Label 11">
+                <TextStylePaint fontSize="13" fontAssetId="3:900" name="S" id="3:711"><Fill name="F"><SolidColor colorValue="B3B7C6F2" name="C"/></Fill></TextStylePaint>
+                <TextValueRun styleId="3:711" text="W12" name="R"/>
+            </Text>
+            <Shape name="Ridge">
+                <PointsPath isClosed="false" name="P">
+                    <CubicMirroredVertex x="-1400" y="300" rotation="0" distance="300"><DataBindContext sourcePathIds="3:1-3:100" propertyKey="25" converterId="3:502"/></CubicMirroredVertex>
+                    <CubicMirroredVertex x="120" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:100" propertyKey="25" converterId="3:320"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="360" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:101" propertyKey="25" converterId="3:321"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="600" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:102" propertyKey="25" converterId="3:322"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="840" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:103" propertyKey="25" converterId="3:323"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1080" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:104" propertyKey="25" converterId="3:324"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1320" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:105" propertyKey="25" converterId="3:325"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1560" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:106" propertyKey="25" converterId="3:326"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1800" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:107" propertyKey="25" converterId="3:327"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2040" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:108" propertyKey="25" converterId="3:328"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2280" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:109" propertyKey="25" converterId="3:329"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2520" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:110" propertyKey="25" converterId="3:330"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2760" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:111" propertyKey="25" converterId="3:331"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="4160" y="300" rotation="0" distance="300"><DataBindContext sourcePathIds="3:1-3:111" propertyKey="25" converterId="3:503"/></CubicMirroredVertex>
+                </PointsPath>
+                <Stroke thickness="2" name="S"><SolidColor colorValue="CCE9FBFF" name="C"/></Stroke>
+                <Stroke thickness="12" name="Glow"><SolidColor colorValue="554FC1C6" name="C"/><Feather strength="10" name="Fe"/></Stroke>
+            </Shape>
+            <Shape name="Ground">
+                <PointsPath isClosed="true" name="P">
+                    <StraightVertex x="-1400" y="480"/>
+                    <CubicMirroredVertex x="-1400" y="300" rotation="0" distance="300"><DataBindContext sourcePathIds="3:1-3:100" propertyKey="25" converterId="3:500"/></CubicMirroredVertex>
+                    <CubicMirroredVertex x="120" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:100" propertyKey="25" converterId="3:300"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="360" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:101" propertyKey="25" converterId="3:301"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="600" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:102" propertyKey="25" converterId="3:302"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="840" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:103" propertyKey="25" converterId="3:303"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1080" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:104" propertyKey="25" converterId="3:304"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1320" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:105" propertyKey="25" converterId="3:305"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1560" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:106" propertyKey="25" converterId="3:306"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1800" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:107" propertyKey="25" converterId="3:307"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2040" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:108" propertyKey="25" converterId="3:308"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2280" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:109" propertyKey="25" converterId="3:309"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2520" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:110" propertyKey="25" converterId="3:310"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2760" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:111" propertyKey="25" converterId="3:311"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="4160" y="300" rotation="0" distance="300"><DataBindContext sourcePathIds="3:1-3:111" propertyKey="25" converterId="3:501"/></CubicMirroredVertex>
+                    <StraightVertex x="4160" y="480"/>
+                </PointsPath>
+                <Fill name="F"><LinearGradient startY="230" endY="480" name="G"><GradientStop colorValue="FF2E9FB0" position="0"/><GradientStop colorValue="FF2B3FB8" position="0.4"/><GradientStop colorValue="FF0B1433" position="1"/></LinearGradient></Fill>
+            </Shape>
+        </Node>
+        <!-- far ridge: lower, softer, and travels at 55% of the speed for depth -->
+        <Node x="-1078" name="Far">
+            <DataBindContext sourcePathIds="3:1-3:3" propertyKey="13" converterId="3:601"/>
+            <Shape name="Far ridge">
+                <PointsPath isClosed="true" name="P">
+                    <StraightVertex x="-1800" y="480"/>
+                    <CubicMirroredVertex x="-1800" y="300" rotation="0" distance="400"><DataBindContext sourcePathIds="3:1-3:100" propertyKey="25" converterId="3:506"/></CubicMirroredVertex>
+                    <CubicMirroredVertex x="240" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:100" propertyKey="25" converterId="3:360"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="480" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:101" propertyKey="25" converterId="3:361"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="720" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:102" propertyKey="25" converterId="3:362"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="960" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:103" propertyKey="25" converterId="3:363"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1200" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:104" propertyKey="25" converterId="3:364"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1440" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:105" propertyKey="25" converterId="3:365"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1680" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:106" propertyKey="25" converterId="3:366"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="1920" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:107" propertyKey="25" converterId="3:367"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2160" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:108" propertyKey="25" converterId="3:368"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2400" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:109" propertyKey="25" converterId="3:369"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2640" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:110" propertyKey="25" converterId="3:370"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="2880" y="300" rotation="0" distance="96"><DataBindContext sourcePathIds="3:1-3:111" propertyKey="25" converterId="3:371"/>)</CubicMirroredVertex>
+                    <CubicMirroredVertex x="4560" y="300" rotation="0" distance="400"><DataBindContext sourcePathIds="3:1-3:111" propertyKey="25" converterId="3:507"/></CubicMirroredVertex>
+                    <StraightVertex x="4560" y="480"/>
+                </PointsPath>
+                <Fill name="F"><LinearGradient startY="190" endY="420" name="G"><GradientStop colorValue="FF22307A" position="0"/><GradientStop colorValue="FF0E1840" position="1"/></LinearGradient></Fill>
+            </Shape>
+        </Node>
+        <StateMachine name="Terrain" id="3:800">
+            <StateMachineLayer name="Sun" id="3:801"><AnyState x="400" y="-120"/><ExitState x="600" y="-120"/><EntryState x="0" y="0"><StateTransition stateToId="3:811"/></EntryState><AnimationState x="200" y="0" animationId="3:821" id="3:811"/></StateMachineLayer>
+            <StateMachineLayer name="Rain" id="3:802"><AnyState x="400" y="-120"/><ExitState x="600" y="-120"/><EntryState x="0" y="0"><StateTransition stateToId="3:812"/></EntryState><AnimationState x="200" y="0" animationId="3:822" id="3:812"/></StateMachineLayer>
+            <StateMachineLayer name="Storm" id="3:803"><AnyState x="400" y="-120"/><ExitState x="600" y="-120"/><EntryState x="0" y="0"><StateTransition stateToId="3:813"/></EntryState><AnimationState x="200" y="0" animationId="3:823" id="3:813"/></StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation loopValue="loop" fps="60" duration="720" name="Sun turns" id="3:821">
+            <KeyedObject objectId="3:1040"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1041"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1042"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1043"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1044"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1045"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1046"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1047"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1048"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1049"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1050"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1051"><KeyedProperty property="rotation"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="720" value="6.2832"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="48" name="Rain falls" id="3:822">
+            <KeyedObject objectId="3:1020"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1021"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1022"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1023"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1024"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1025"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1026"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1027"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1028"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1029"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1030"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1031"><KeyedProperty property="y"><KeyFrameDouble frame="0" value="26" interpolationType="linear"/><KeyFrameDouble frame="48" value="52"/></KeyedProperty><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="10" value="1" interpolationType="linear"/><KeyFrameDouble frame="48" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" fps="60" duration="150" name="Storm flickers" id="3:823">
+            <KeyedObject objectId="3:1000"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="20" value="0"/><KeyFrameDouble frame="23" value="1"/><KeyFrameDouble frame="27" value="0.15"/><KeyFrameDouble frame="31" value="1"/><KeyFrameDouble frame="44" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1001"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="37" value="0"/><KeyFrameDouble frame="40" value="1"/><KeyFrameDouble frame="44" value="0.15"/><KeyFrameDouble frame="48" value="1"/><KeyFrameDouble frame="61" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1002"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="54" value="0"/><KeyFrameDouble frame="57" value="1"/><KeyFrameDouble frame="61" value="0.15"/><KeyFrameDouble frame="65" value="1"/><KeyFrameDouble frame="78" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1003"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="71" value="0"/><KeyFrameDouble frame="74" value="1"/><KeyFrameDouble frame="78" value="0.15"/><KeyFrameDouble frame="82" value="1"/><KeyFrameDouble frame="95" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1004"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="28" value="0"/><KeyFrameDouble frame="31" value="1"/><KeyFrameDouble frame="35" value="0.15"/><KeyFrameDouble frame="39" value="1"/><KeyFrameDouble frame="52" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1005"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="45" value="0"/><KeyFrameDouble frame="48" value="1"/><KeyFrameDouble frame="52" value="0.15"/><KeyFrameDouble frame="56" value="1"/><KeyFrameDouble frame="69" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1006"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="62" value="0"/><KeyFrameDouble frame="65" value="1"/><KeyFrameDouble frame="69" value="0.15"/><KeyFrameDouble frame="73" value="1"/><KeyFrameDouble frame="86" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1007"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="79" value="0"/><KeyFrameDouble frame="82" value="1"/><KeyFrameDouble frame="86" value="0.15"/><KeyFrameDouble frame="90" value="1"/><KeyFrameDouble frame="103" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1008"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="36" value="0"/><KeyFrameDouble frame="39" value="1"/><KeyFrameDouble frame="43" value="0.15"/><KeyFrameDouble frame="47" value="1"/><KeyFrameDouble frame="60" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1009"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="53" value="0"/><KeyFrameDouble frame="56" value="1"/><KeyFrameDouble frame="60" value="0.15"/><KeyFrameDouble frame="64" value="1"/><KeyFrameDouble frame="77" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1010"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="70" value="0"/><KeyFrameDouble frame="73" value="1"/><KeyFrameDouble frame="77" value="0.15"/><KeyFrameDouble frame="81" value="1"/><KeyFrameDouble frame="94" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="3:1011"><KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="27" value="0"/><KeyFrameDouble frame="30" value="1"/><KeyFrameDouble frame="34" value="0.15"/><KeyFrameDouble frame="38" value="1"/><KeyFrameDouble frame="51" value="0"/><KeyFrameDouble frame="150" value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>
+
+<!-- To rebuild: copy Inter.ttf from the Rive CLI samples (rive samples --path, keyboard_menu/) into this folder, then run: rive . --publish -->
