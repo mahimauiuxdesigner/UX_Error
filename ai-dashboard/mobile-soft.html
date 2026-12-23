@@ -23,20 +23,20 @@ button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:p
 .orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surf);box-shadow:var(--up2);position:relative;color:var(--mute)}
 .orb svg{width:22px;height:22px}.orb[aria-pressed=true]{box-shadow:var(--in2)}
 .orb .dot{position:absolute;top:11px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--glow)}
-.who{font-size:13px;color:var(--mute);text-align:center;line-height:1.3}.who b{display:block;font:400 15px 'Red Hat Display';color:var(--ink)}
+.who{font:400 17px 'Red Hat Display';color:var(--ink);text-align:center}.who b{display:block;font:400 15px 'Red Hat Display';color:var(--ink)}
 h1{font:400 30px/1.1 'Red Hat Display',system-ui;letter-spacing:-.02em;margin:16px 0 2px;text-align:center}
-.sub{margin:0;text-align:center;color:var(--mute);font-size:15px}
+.sub{margin:0}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* findings: horizontal sections that snap; the next card peeks in so there is no need for dots */
 .stack{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:22px;scrollbar-width:none;height:calc(clamp(290px,calc(100svh - 550px),380px) + 56px);margin:0 -22px;padding:20px 22px 36px}
 .stack::-webkit-scrollbar{display:none}.stack.grab{scroll-snap-type:none;cursor:grabbing}
 .card{position:relative;flex:0 0 86%;scroll-snap-align:start;cursor:pointer;border-radius:40px;background:var(--surf);box-shadow:var(--up);padding:24px 24px 20px;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.3,1.25,.5,1),opacity .35s;will-change:transform;user-select:none}
-.card .top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);padding-right:52px;white-space:nowrap}.card .top>span:last-child{overflow:hidden;text-overflow:ellipsis;flex:1}
+.card .top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);padding-right:52px;white-space:nowrap}.card .top>.chip{flex:none}
 .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;box-shadow:var(--in2);font-size:13px;color:var(--ink)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--ink)}.chip.neg i{background:none;border:1.5px solid var(--ink)}.chip.err i{background:none;border:1.5px dashed var(--mute)}
-.card h2{font:400 25px/1.16 'Red Hat Display',system-ui;letter-spacing:-.015em;margin:18px 0 10px;text-wrap:balance}
+.card .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:4px;align-items:last baseline;margin:20px 0 16px}.card .hd .lbl{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}.card .hd .num{text-align:right;font:300 38px/1 'Red Hat Display';letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}.card .whoL{margin:0;font-size:13px;color:var(--mute)}.card h2{font:300 21px/1.2 'Red Hat Display',system-ui;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}.facts b{font-weight:500;color:var(--ink)}
 .well{margin-top:auto;border-radius:26px;box-shadow:var(--in);padding:12px 14px 6px}.well svg{display:block;width:100%;height:84px;overflow:visible}
-.go{position:absolute;right:18px;top:16px;width:48px;height:48px;border-radius:50%;background:var(--surf);box-shadow:var(--up2);display:grid;place-items:center;color:var(--ink)}
+.go{position:absolute;right:24px;top:15px;width:48px;height:48px;border-radius:50%;background:var(--surf);box-shadow:var(--up2);display:grid;place-items:center;color:var(--ink)}
 .go svg{width:20px;height:20px}
 /* lens chips */
 .lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
@@ -78,11 +78,11 @@ dialog[open]{animation:rise .45s cubic-bezier(.3,1.2,.5,1)}@keyframes rise{from{
 <div class="app">
  <div class="bar">
   <button class="orb" id="theme" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
-  <div class="who"><b>Admin</b>Whole organisation</div>
+  <div class="who">Today</div>
   <button class="orb" id="bell" type="button" aria-label="Alerts, 1 new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
  </div>
- <h1>Today's findings</h1>
- <p class="sub" id="sub"></p>
+ <h1 class="vh">Today's findings</h1>
+ <p class="sub vh" id="sub" aria-live="polite"></p>
  <div class="stack" id="stack" role="region" aria-roledescription="carousel" aria-label="Findings. Scroll sideways or use the arrow keys for the next one." tabindex="0"></div>
 
  <div class="lens" id="lens" role="group" aria-label="Show findings"></div>
@@ -102,7 +102,7 @@ dialog[open]{animation:rise .45s cubic-bezier(.3,1.2,.5,1)}@keyframes rise{from{
  <button class="ask" id="askBtn" type="button" aria-label="Ask for any metric or team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </nav>
 <dialog id="askD" aria-label="Ask"><div class="sh"><div class="grab"></div>
- <h3>What do you want to see?</h3><p>Name a metric, a team or person, and positive, negative or errors.</p>
+ <h3>Ask</h3>
  <form id="askF" class="field"><input id="q" placeholder="Errors in Support response time" autocomplete="off" aria-label="Your question"><button class="ask" aria-label="Show it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
  <div id="reply" aria-live="polite"></div>
  <div class="sugg" id="sugg"></div>
@@ -130,20 +130,22 @@ const series=(m,e)=>Array.from({length:W},(_,i)=>pt(m,e,i)),pc=x=>Math.abs(Math.
 const poss=e=>e==='Whole org'?'the whole org’s':e+'’s';
 
 // ---- findings: the most notable things across teams and metrics, phrased as questions
-function card(k,m,e,w,extra){const s=series(m,e),p=s[w],n=M[m].n.toLowerCase();let q,facts;
- if(k==='err'){const ew=s.filter(x=>x.s==='err').length;q=`Why is ${e} missing ${n} readings?`;facts=[[`${p.f} of ${p.n}`,` readings failed in W${w+1}`],[ew,` weeks affected`]]}
- else if(k==='neg'){q=`Why did ${poss(e)} ${n} slip in W${w+1}?`;facts=[[`▼ ${pc(p.pct)}%`,' below target'],[M[m].f(p.v),` in W${w+1}`]]}
- else if(k==='pos'){q=`What’s keeping ${poss(e)} ${n} above target?`;facts=[[`▲ ${pc(p.pct)}%`,` in W${w+1}`],[extra,' weeks in a row']]}
- else{q=`How is ${poss(e)} ${n} doing?`;facts=[[p.v==null?'No reading':M[m].f(p.v),` in W${w+1}`],[s.filter(x=>x.s==='pos').length,' of 12 weeks on target']]}
+function card(k,m,e,w,extra){const s=series(m,e),p=s[w],N=M[m].n,n=N.toLowerCase();let q,facts;
+ if(k==='err'){const ew=s.filter(x=>x.s==='err').length;q=`Gaps in ${n}`;facts=[[`${p.f}/${p.n}`,`failed in W${w+1}`],[ew,` weeks affected`]]}
+ else if(k==='neg'){q=`${N} slipped`;facts=[[`−${pc(p.pct)}%`,`below target, W${w+1}`],[M[m].f(p.v),` in W${w+1}`]]}
+ else if(k==='pos'){q=`${N} above target`;facts=[[`+${pc(p.pct)}%`,`in W${w+1}`],[extra,' weeks in a row']]}
+ else{q=`${N} this week`;facts=[[p.v==null?'None':M[m].f(p.v),`in W${w+1}`],[s.filter(x=>x.s==='pos').length,' of 12 weeks on target']]}
  return{k,m,e,w,q,facts,s}}
 function findings(){const c=[];
  for(const e of[ORG,...T])for(const m in M){const s=series(m,e),errs=s.filter(x=>x.s==='err').length;
   if(errs>=2){const w=s.map((x,i)=>x.s==='err'?i:-1).filter(i=>i>=0).pop();c.push({...card('err',m,e,w),score:errs*10+(e===ORG?0:3)})}
   let worst=-1;for(let i=W-4;i<W;i++)if(s[i].s==='neg'&&(worst<0||s[i].pct<s[worst].pct))worst=i;
-  if(worst>=0&&s[worst].pct<.97)c.push({...card('neg',m,e,worst),score:(1-s[worst].pct)*200});
+  if(worst>=0&&s[worst].pct<1)c.push({...card('neg',m,e,worst),score:(1-s[worst].pct)*200});
   let run=0;for(let i=W-1;i>=0&&s[i].s==='pos';i--)run++;
   if(run>=3)c.push({...card('pos',m,e,W-1,run),score:run*3+pc(s[W-1].pct)})}
- c.sort((a,b)=>b.score-a.score);const per={},out=[];for(const x of c){per[x.e]=(per[x.e]||0)+1;if(per[x.e]<=2&&out.length<8)out.push(x)}return out}
+ c.sort((a,b)=>b.score-a.score);const per={},out=[],add=x=>{if(out.includes(x)||(per[x.e]||0)>=2||out.length>=8)return;per[x.e]=(per[x.e]||0)+1;out.push(x)};
+ for(const k of['neg','err','pos'])c.filter(x=>x.k===k).slice(0,6).forEach(x=>{if(out.filter(y=>y.k===k).length<2)add(x)});
+ c.forEach(add);return out.sort((a,b)=>b.score-a.score)}
 
 // ---- state
 let ALL=findings(),lens='all',at=0,wkAt=null;
@@ -162,17 +164,17 @@ function spark(svg,c,big){svg.replaceChildren();const w=300,h=big?120:84;svg.set
 function render(){const L=list();if(at>=L.length)at=0;
  $('sub').textContent=L.length?`${L.length} ${lens==='all'?'things':LABEL[lens].toLowerCase()+' findings'} worth a look`:'Nothing here this week';
  const st=$('stack');st.replaceChildren(...L.map((c,d)=>{const e=mk('article',null,'card');e.setAttribute('aria-label',`Finding ${d+1} of ${L.length}`);
-  const top=mk('div',null,'top'),ch=mk('span',null,'chip '+c.k);ch.append(mk('i'),LABEL[c.k]==='All'?'Check-in':LABEL[c.k]);top.append(ch,mk('span',`${M[c.m].n} · ${c.e}`));
-  const fa=mk('div',null,'facts');c.facts.forEach(([b,t])=>{const s=mk('span');s.append(mk('b',String(b)),t);fa.append(s)});
+  const top=mk('div',null,'top'),ch=mk('span',null,'chip '+c.k);ch.append(mk('i'),LABEL[c.k]==='All'?'Check-in':LABEL[c.k]);top.append(ch);
+  const [b0,t0]=c.facts[0],hd=mk('div',null,'hd');hd.append(mk('p',c.e,'whoL'),mk('span',t0,'lbl'),mk('h2',c.q),mk('b',String(b0),'num'));
   const wl=mk('div',null,'well'),sv=document.createElementNS(NS,'svg');sv.setAttribute('aria-hidden','true');wl.append(sv);spark(sv,c);
   const go=mk('button',null,'go');go.type='button';go.setAttribute('aria-label','Open this finding');go.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';go.onclick=ev=>{ev.stopPropagation();openCard(c)};
-  e.append(top,mk('h2',c.q),fa,wl,go);e.onclick=()=>{if(!moved)openCard(c)};return e}));st.scrollLeft=0;
+  e.append(top,hd,wl,go);e.onclick=()=>{if(!moved)openCard(c)};return e}));st.scrollLeft=0;
  $('lens').replaceChildren(...['all','pos','neg','err'].map(k=>{const b=mk('button');b.type='button';b.setAttribute('aria-pressed',k===lens);b.append(LABEL[k],' ',mk('b',String(k==='all'?ALL.length:ALL.filter(c=>c.k===k).length)));b.onclick=()=>{lens=k;at=0;wkAt=null;render()};return b}));
  wave()}
 function wave(){const c=cur(),b=$('bars');if(!c){b.replaceChildren();$('rw').textContent='';$('rv').textContent='';return}const w=wkAt??c.w;
  b.replaceChildren(...c.s.map((p,i)=>{const s=mk('span',null,p.s+(i===w?' on':''));s.style.setProperty('--h',p.pct==null?'14px':Math.max(12,Math.min(60,12+(p.pct-.8)*120))+'px');return s}));
  $('wk').replaceChildren(...c.s.map((_,i)=>mk('span',i%2?'':'W'+(i+1))));const p=c.s[w];
- $('rw').textContent=`Week ${w+1} · ${p.s==='err'?`${p.f} of ${p.n} readings failed`:p.s==='pos'?`${pc(p.pct)}% above target`:`${pc(p.pct)}% below target`}`;$('rv').textContent=p.v==null?'No reading':M[c.m].f(p.v);
+ $('rw').textContent=`Week ${w+1}`;$('rv').textContent=p.v==null?'No reading':M[c.m].f(p.v);
  b.setAttribute('aria-valuenow',w+1);b.setAttribute('aria-valuetext',`Week ${w+1}, ${$('rv').textContent}`)}
 // the card in view drives the waveform; touch scrolls natively, a mouse can drag, keys step
 const st=$('stack'),cardAt=i=>st.children[i];let moved=false,raf=0;
@@ -197,7 +199,7 @@ function openCard(c){if(!c)return;const b=$('openB'),p=c.s[c.w],m=M[c.m],ppl=c.e
  const sv=document.createElementNS(NS,'svg'),wl=mk('div',null,'well');sv.style.height='120px';wl.append(sv);
  const rs=mk('div',null,'rows');const vals=rows.filter(r=>r.p.pct!=null).map(r=>r.p.pct),mx=Math.max(1.15,...vals);
  rows.forEach(r=>{const row=mk('div',null,'row'),g=mk('div',null,'groove'+(r.p.v==null?' err':''));if(r.p.v!=null){const i=mk('i');i.style.width=`calc(${r.p.pct/mx*100}% - 6px)`;g.append(i)}const u=mk('u');u.style.left=1/mx*100+'%';g.append(u);row.append(mk('span',r.n),g,mk('strong',r.p.v==null?'—':m.f(r.p.v)));rs.append(row)});
- const h=mk('h3',c.q);h.tabIndex=-1;b.replaceChildren(h,mk('p',ans),wl,rs);const d=$('openD');d.showModal();d.scrollTop=0;h.focus();spark(sv,c,true)}
+ const h=mk('h3',`${c.e}: ${c.q.charAt(0).toLowerCase()+c.q.slice(1)}`);h.tabIndex=-1;b.replaceChildren(h,mk('p',ans),wl,rs);const d=$('openD');d.showModal();d.scrollTop=0;h.focus();spark(sv,c,true)}
 $('closeO').onclick=()=>$('openD').close();
 
 // ask: name a metric, team or person and a point type; the answer is dealt on top of the stack
@@ -207,7 +209,7 @@ const understand=t=>{const s=t.toLowerCase(),c={};for(const k in M)if(M[k].re.te
 function ask(t){const c=understand(t);if(!c.m&&!c.e){$('reply').textContent='Try a metric (revenue, tickets, response time, satisfaction) and a team or person.';return}
  const m=c.m||'revenue',e=c.e||ORG,s=series(m,e),k=c.k||'all';let w=W-1;if(k!=='all'){const f=s.map((p,i)=>p.s===k?i:-1).filter(i=>i>=0).pop();if(f==null){$('reply').textContent=`No ${LABEL[k].toLowerCase()} weeks for ${e} ${M[m].n.toLowerCase()}.`;return}w=f}
  const run=(()=>{let r=0;for(let i=w;i>=0&&s[i].s==='pos';i--)r++;return r})();
- const nc=card(k==='all'?'all':k,m,e,w,run);ALL=[nc,...ALL.filter(x=>x.q!==nc.q)];lens='all';at=0;wkAt=null;$('askD').close();$('q').value='';$('reply').textContent='';render()}
+ const nc=card(k==='all'?'all':k,m,e,w,run);ALL=[nc,...ALL.filter(x=>x.q!==nc.q||x.e!==nc.e)];lens='all';at=0;wkAt=null;$('askD').close();$('q').value='';$('reply').textContent='';render()}
 $('askBtn').onclick=()=>{$('askD').showModal();setTimeout(()=>$('q').focus(),60)};
 $('askF').onsubmit=ev=>{ev.preventDefault();ask($('q').value)};
 $('sugg').replaceChildren(...['Errors in Support response time','How is Priya doing on tickets?','Negative revenue for Sales','Satisfaction for Product'].map(t=>{const b=mk('button',t);b.type='button';b.onclick=()=>ask(t);return b}));
