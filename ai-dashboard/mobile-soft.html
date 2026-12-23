@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Findings, phone</title>
+<meta name="claude:search" content="A phone layout for an admin dashboard in soft UI: one surface colour with raised and pressed shapes, thin numbers and one tomato accent. Today's findings come as a row of question cards you scroll through sideways; chips filter positive, negative and error findings, a 12-week waveform reads each week under your thumb, and a round ask button opens a sheet to ask for any metric or team.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500&family=Red+Hat+Text:wght@400;500&display=swap">
+<style>
+/* soft UI (same system as soft-ui.html): one colour for every surface, depth from light and shadow,
+   thin numbers, and one tomato accent that glows only where something is live */
+:root{color-scheme:light dark;--bg:light-dark(#E3E5E9,#1B1D20);--surf:var(--bg);--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.05));--lo:light-dark(rgba(36,40,50,.2),rgba(0,0,0,.62));
+ --ink:light-dark(#16181B,#F1F2F4);--mute:light-dark(#5E626B,#8A8E97);--dim:light-dark(#a4a8b1,#4c5058);--accent:light-dark(#E4572E,#FF6B3D);--glow:light-dark(rgba(228,87,46,.35),rgba(255,107,61,.45));
+ --up:-12px -12px 26px var(--hi),14px 14px 30px var(--lo);--up2:-5px -5px 12px var(--hi),6px 6px 14px var(--lo);--in:inset -7px -7px 16px var(--hi),inset 8px 8px 18px var(--lo);--in2:inset -3px -3px 8px var(--hi),inset 4px 4px 10px var(--lo)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.app{max-width:440px;min-height:100svh;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 22px calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surf);box-shadow:var(--up2);position:relative;color:var(--mute)}
+.orb svg{width:22px;height:22px}.orb[aria-pressed=true]{box-shadow:var(--in2)}
+.orb .dot{position:absolute;top:11px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--glow)}
+.who{font-size:13px;color:var(--mute);text-align:center;line-height:1.3}.who b{display:block;font:400 15px 'Red Hat Display';color:var(--ink)}
+h1{font:400 30px/1.1 'Red Hat Display',system-ui;letter-spacing:-.02em;margin:16px 0 2px;text-align:center}
+.sub{margin:0;text-align:center;color:var(--mute);font-size:15px}
+/* findings: horizontal sections that snap; the next card peeks in so there is no need for dots */
+.stack{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:22px;scrollbar-width:none;height:calc(clamp(290px,calc(100svh - 550px),380px) + 56px);margin:0 -22px;padding:20px 22px 36px}
+.stack::-webkit-scrollbar{display:none}.stack.grab{scroll-snap-type:none;cursor:grabbing}
+.card{position:relative;flex:0 0 86%;scroll-snap-align:start;cursor:pointer;border-radius:40px;background:var(--surf);box-shadow:var(--up);padding:24px 24px 20px;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.3,1.25,.5,1),opacity .35s;will-change:transform;user-select:none}
+.card .top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);padding-right:52px;white-space:nowrap}.card .top>span:last-child{overflow:hidden;text-overflow:ellipsis;flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;box-shadow:var(--in2);font-size:13px;color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ink)}.chip.neg i{background:none;border:1.5px solid var(--ink)}.chip.err i{background:none;border:1.5px dashed var(--mute)}
+.card h2{font:400 25px/1.16 'Red Hat Display',system-ui;letter-spacing:-.015em;margin:18px 0 10px;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute)}.facts b{font-weight:500;color:var(--ink)}
+.well{margin-top:auto;border-radius:26px;box-shadow:var(--in);padding:12px 14px 6px}.well svg{display:block;width:100%;height:84px;overflow:visible}
+.go{position:absolute;right:18px;top:16px;width:48px;height:48px;border-radius:50%;background:var(--surf);box-shadow:var(--up2);display:grid;place-items:center;color:var(--ink)}
+.go svg{width:20px;height:20px}
+/* lens chips */
+.lens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.lens button{min-height:48px;border-radius:99px;background:var(--surf);box-shadow:var(--up2);font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:5px;transition:box-shadow .25s,color .25s}
+.lens button b{font-weight:400;font-size:12px;opacity:.75}
+.lens button[aria-pressed=true]{box-shadow:var(--in2);color:var(--ink)}
+/* the 12-week waveform under the top card */
+.wave{margin-top:16px;padding:12px 16px 10px;border-radius:30px;box-shadow:var(--in)}
+.wave .rd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute);margin-bottom:8px}.wave .rd b{font:300 24px 'Red Hat Display';color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:60px;touch-action:none;cursor:ew-resize}
+.bars span{height:var(--h);border-radius:99px;background:var(--surf);box-shadow:var(--up2);transition:height .5s cubic-bezier(.3,1.3,.5,1),box-shadow .25s}
+.bars span.neg{box-shadow:var(--in2)}.bars span.err{box-shadow:none;border:1.5px dashed var(--dim)}
+.bars span.on{background:var(--accent);box-shadow:0 0 14px var(--glow);border-color:transparent}
+.wk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:10px;color:var(--mute);text-align:center;margin-top:6px}
+/* bottom: sunken tab pill + raised accent ask button */
+.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(100% - 44px,396px);display:flex;gap:14px;align-items:center;z-index:5}
+.tabs{flex:1;display:flex;justify-content:space-around;height:64px;align-items:center;border-radius:99px;background:var(--surf);box-shadow:var(--in)}
+.tabs button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current=page]{background:var(--surf);box-shadow:var(--up2);color:var(--ink)}
+.ask{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 0 30px var(--glow),inset 0 3px 0 rgba(255,255,255,.3);flex:none}.ask svg{width:24px;height:24px}
+/* sheets */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,440px);max-height:92svh;border-radius:40px 40px 0 0;background:var(--surf);color:var(--ink);box-shadow:var(--up);overflow:auto}
+dialog::backdrop{background:light-dark(rgba(227,229,233,.6),rgba(10,11,13,.6))}
+dialog[open]{animation:rise .45s cubic-bezier(.3,1.2,.5,1)}@keyframes rise{from{transform:translateY(60%)}}
+.sh{padding:12px 22px calc(26px + env(safe-area-inset-bottom))}.grab{width:44px;height:5px;border-radius:9px;margin:0 auto 18px;box-shadow:var(--in2)}
+.sh h3{outline:0;font:400 25px/1.18 'Red Hat Display';margin:4px 0 8px;letter-spacing:-.015em}.sh p{margin:0 0 14px;color:var(--mute)}
+.field{display:flex;align-items:center;gap:8px;border-radius:99px;box-shadow:var(--in);padding:6px 6px 6px 20px}.field input{flex:1;min-height:48px;outline:0;font-size:16px}.field input::placeholder{color:var(--mute)}
+.field .ask{width:48px;height:48px}.field .ask svg{width:20px}
+.sugg{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.sugg button{min-height:44px;padding:0 16px;border-radius:99px;box-shadow:var(--up2);font-size:14px;color:var(--mute)}
+.rows{display:grid;gap:14px;margin-top:18px}.row{display:grid;grid-template-columns:72px 1fr 74px;align-items:center;gap:12px;font-size:15px}.row strong{font:300 20px 'Red Hat Display';text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.groove{position:relative;height:14px;border-radius:99px;box-shadow:var(--in2)}.groove i{position:absolute;top:3px;bottom:3px;left:3px;border-radius:99px;background:var(--ink);opacity:.8}.groove u{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--mute)}.groove.err{box-shadow:none;border:1.5px dashed var(--dim)}
+.close{display:block;margin:22px auto 0;min-height:48px;padding:0 26px;border-radius:99px;box-shadow:var(--up2);color:var(--mute)}
+#reply{min-height:1.4em;font-size:14px;color:var(--mute);margin-top:12px}
+.note{font-size:12px;color:var(--mute);text-align:center;margin:20px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="bar">
+  <button class="orb" id="theme" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+  <div class="who"><b>Admin</b>Whole organisation</div>
+  <button class="orb" id="bell" type="button" aria-label="Alerts, 1 new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+ </div>
+ <h1>Today's findings</h1>
+ <p class="sub" id="sub"></p>
+ <div class="stack" id="stack" role="region" aria-roledescription="carousel" aria-label="Findings. Scroll sideways or use the arrow keys for the next one." tabindex="0"></div>
+
+ <div class="lens" id="lens" role="group" aria-label="Show findings"></div>
+ <section class="wave" aria-label="Twelve weeks for the finding on top">
+  <div class="rd"><span id="rw"></span><b id="rv"></b></div>
+  <div class="bars" id="bars" role="slider" tabindex="0" aria-label="Week" aria-valuemin="1" aria-valuemax="12"></div>
+  <div class="wk" id="wk"></div>
+ </section>
+ <p class="note">Sample data for a made-up company. The assistant follows written rules and is not a live AI model.</p>
+</div>
+<nav class="dock">
+ <div class="tabs" role="group" aria-label="Sections">
+  <button type="button" aria-current="page" aria-label="Findings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="16" rx="4"/><path d="M9 9h6M9 13h4"/></svg></button>
+  <button type="button" aria-label="People" id="tPeople"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 18.5a4 4 0 0 1 7 0"/></svg></button>
+  <button type="button" aria-label="Pinned" id="tPin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4L4.2 9.7l5.4-.8z"/></svg></button>
+ </div>
+ <button class="ask" id="askBtn" type="button" aria-label="Ask for any metric or team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+</nav>
+<dialog id="askD" aria-label="Ask"><div class="sh"><div class="grab"></div>
+ <h3>What do you want to see?</h3><p>Name a metric, a team or person, and positive, negative or errors.</p>
+ <form id="askF" class="field"><input id="q" placeholder="Errors in Support response time" autocomplete="off" aria-label="Your question"><button class="ask" aria-label="Show it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+ <div id="reply" aria-live="polite"></div>
+ <div class="sugg" id="sugg"></div>
+</div></dialog>
+<dialog id="openD" aria-label="Finding"><div class="sh"><div class="grab"></div><div id="openB"></div><button class="close" type="button" id="closeO">Back to findings</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e},NS='http://www.w3.org/2000/svg';
+// ---- sample data (same generator as the other dashboard pages, so numbers match)
+const M={revenue:{n:'Revenue',t:120,f:v=>'₹'+Math.round(v)+'K',re:/revenue|sales figures|money|income/},
+ tickets:{n:'Tickets solved',t:40,f:v=>Math.round(v)+'',re:/ticket|solved|resolved/},
+ response:{n:'Response time',t:30,low:1,f:v=>Math.round(v)+' min',re:/respon|reply|speed|slow/},
+ csat:{n:'Satisfaction',t:4.2,f:v=>v.toFixed(1)+' / 5',re:/csat|satisf|happy|happiness/}};
+const TEAMS={Sales:['Aarav','Meera','Kabir','Zoya'],Support:['Priya','Rohan','Isha','Dev'],Product:['Anika','Farhan','Leela','Omar'],Marketing:['Tara','Nikhil','Sana','Vikram']};
+const T=Object.keys(TEAMS),P=T.flatMap(t=>TEAMS[t]),ORG='Whole org',W=12;
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,D={};
+for(const m in M)for(const p of P){const base=.93+rnd()*.17,sl=(rnd()-.45)*.014,team=T.find(t=>TEAMS[t].includes(p));
+ D[m+p]=Array.from({length:W},(_,w)=>{let r=base+sl*w+(rnd()-.5)*.13;if(team==='Support'&&m==='response'&&w>5&&w<9)r-=.2;if(p==='Priya')r+=.05+w*.008;
+  let bad=rnd()<.025;if(team==='Support'&&m==='response'&&(w===9||w===10)&&p!=='Priya')bad=true;
+  if(m==='csat')r=1+(r-1)*.5;return bad?null:M[m].low?M[m].t/r:M[m].t*r})}
+const members=e=>e===ORG?P:TEAMS[e]||[e];
+const pt=(m,e,w)=>{const a=members(e).map(p=>D[m+p][w]),ok=a.filter(v=>v!=null),v=ok.length?ok.reduce((x,y)=>x+y)/ok.length:null,f=a.length-ok.length;
+ const pct=v==null?null:(M[m].low?M[m].t/v:v/M[m].t);return{w,v,pct,f,n:a.length,s:f?'err':pct>=1?'pos':'neg'}};
+const series=(m,e)=>Array.from({length:W},(_,i)=>pt(m,e,i)),pc=x=>Math.abs(Math.round((x-1)*100));
+const poss=e=>e==='Whole org'?'the whole org’s':e+'’s';
+
+// ---- findings: the most notable things across teams and metrics, phrased as questions
+function card(k,m,e,w,extra){const s=series(m,e),p=s[w],n=M[m].n.toLowerCase();let q,facts;
+ if(k==='err'){const ew=s.filter(x=>x.s==='err').length;q=`Why is ${e} missing ${n} readings?`;facts=[[`${p.f} of ${p.n}`,` readings failed in W${w+1}`],[ew,` weeks affected`]]}
+ else if(k==='neg'){q=`Why did ${poss(e)} ${n} slip in W${w+1}?`;facts=[[`▼ ${pc(p.pct)}%`,' below target'],[M[m].f(p.v),` in W${w+1}`]]}
+ else if(k==='pos'){q=`What’s keeping ${poss(e)} ${n} above target?`;facts=[[`▲ ${pc(p.pct)}%`,` in W${w+1}`],[extra,' weeks in a row']]}
+ else{q=`How is ${poss(e)} ${n} doing?`;facts=[[p.v==null?'No reading':M[m].f(p.v),` in W${w+1}`],[s.filter(x=>x.s==='pos').length,' of 12 weeks on target']]}
+ return{k,m,e,w,q,facts,s}}
+function findings(){const c=[];
+ for(const e of[ORG,...T])for(const m in M){const s=series(m,e),errs=s.filter(x=>x.s==='err').length;
+  if(errs>=2){const w=s.map((x,i)=>x.s==='err'?i:-1).filter(i=>i>=0).pop();c.push({...card('err',m,e,w),score:errs*10+(e===ORG?0:3)})}
+  let worst=-1;for(let i=W-4;i<W;i++)if(s[i].s==='neg'&&(worst<0||s[i].pct<s[worst].pct))worst=i;
+  if(worst>=0&&s[worst].pct<.97)c.push({...card('neg',m,e,worst),score:(1-s[worst].pct)*200});
+  let run=0;for(let i=W-1;i>=0&&s[i].s==='pos';i--)run++;
+  if(run>=3)c.push({...card('pos',m,e,W-1,run),score:run*3+pc(s[W-1].pct)})}
+ c.sort((a,b)=>b.score-a.score);const per={},out=[];for(const x of c){per[x.e]=(per[x.e]||0)+1;if(per[x.e]<=2&&out.length<8)out.push(x)}return out}
+
+// ---- state
+let ALL=findings(),lens='all',at=0,wkAt=null;
+const list=()=>lens==='all'?ALL:ALL.filter(c=>c.k===lens),cur=()=>list()[at];
+const LABEL={all:'All',pos:'Positive',neg:'Negative',err:'Errors'};
+
+function spark(svg,c,big){svg.replaceChildren();const w=300,h=big?120:84;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('preserveAspectRatio','none');
+ const ok=c.s.filter(p=>p.pct!=null).map(p=>p.pct).concat(1),lo=Math.min(...ok)-.02,hi=Math.max(...ok)+.02,X=i=>6+(w-12)*i/(W-1),Y=v=>h-8-(v-lo)/(hi-lo)*(h-16);
+ const g=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.append(e);return e};
+ g('line',{x1:0,x2:w,y1:Y(1),y2:Y(1),stroke:'var(--dim)','stroke-dasharray':'2 6','stroke-linecap':'round','vector-effect':'non-scaling-stroke'});
+ let d='';c.s.forEach((p,i)=>{if(p.pct==null)return;const x=X(i),y=Y(p.pct);if(!d)d=`M${x},${y}`;else{const pr=c.s.slice(0,i).map((q,j)=>[q,j]).filter(([q])=>q.pct!=null).pop(),px=X(pr[1]),py=Y(pr[0].pct),mx=(px+x)/2;d+=` C${mx},${py} ${mx},${y} ${x},${y}`}});
+ g('path',{d,fill:'none',stroke:'var(--ink)','stroke-width':big?2:1.6,'vector-effect':'non-scaling-stroke','stroke-linecap':'round'});
+ c.s.forEach((p,i)=>{if(p.s==='err')g('circle',{cx:X(i),cy:h-6,r:2.4,fill:'none',stroke:'var(--mute)','stroke-dasharray':'1.5 1.5','vector-effect':'non-scaling-stroke'})});
+ const f=c.s[c.w];if(f.pct!=null){g('circle',{cx:X(c.w),cy:Y(f.pct),r:9,fill:'var(--glow)'});g('circle',{cx:X(c.w),cy:Y(f.pct),r:4.5,fill:'var(--accent)'})}}
+
+function render(){const L=list();if(at>=L.length)at=0;
+ $('sub').textContent=L.length?`${L.length} ${lens==='all'?'things':LABEL[lens].toLowerCase()+' findings'} worth a look`:'Nothing here this week';
+ const st=$('stack');st.replaceChildren(...L.map((c,d)=>{const e=mk('article',null,'card');e.setAttribute('aria-label',`Finding ${d+1} of ${L.length}`);
+  const top=mk('div',null,'top'),ch=mk('span',null,'chip '+c.k);ch.append(mk('i'),LABEL[c.k]==='All'?'Check-in':LABEL[c.k]);top.append(ch,mk('span',`${M[c.m].n} · ${c.e}`));
+  const fa=mk('div',null,'facts');c.facts.forEach(([b,t])=>{const s=mk('span');s.append(mk('b',String(b)),t);fa.append(s)});
+  const wl=mk('div',null,'well'),sv=document.createElementNS(NS,'svg');sv.setAttribute('aria-hidden','true');wl.append(sv);spark(sv,c);
+  const go=mk('button',null,'go');go.type='button';go.setAttribute('aria-label','Open this finding');go.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';go.onclick=ev=>{ev.stopPropagation();openCard(c)};
+  e.append(top,mk('h2',c.q),fa,wl,go);e.onclick=()=>{if(!moved)openCard(c)};return e}));st.scrollLeft=0;
+ $('lens').replaceChildren(...['all','pos','neg','err'].map(k=>{const b=mk('button');b.type='button';b.setAttribute('aria-pressed',k===lens);b.append(LABEL[k],' ',mk('b',String(k==='all'?ALL.length:ALL.filter(c=>c.k===k).length)));b.onclick=()=>{lens=k;at=0;wkAt=null;render()};return b}));
+ wave()}
+function wave(){const c=cur(),b=$('bars');if(!c){b.replaceChildren();$('rw').textContent='';$('rv').textContent='';return}const w=wkAt??c.w;
+ b.replaceChildren(...c.s.map((p,i)=>{const s=mk('span',null,p.s+(i===w?' on':''));s.style.setProperty('--h',p.pct==null?'14px':Math.max(12,Math.min(60,12+(p.pct-.8)*120))+'px');return s}));
+ $('wk').replaceChildren(...c.s.map((_,i)=>mk('span',i%2?'':'W'+(i+1))));const p=c.s[w];
+ $('rw').textContent=`Week ${w+1} · ${p.s==='err'?`${p.f} of ${p.n} readings failed`:p.s==='pos'?`${pc(p.pct)}% above target`:`${pc(p.pct)}% below target`}`;$('rv').textContent=p.v==null?'No reading':M[c.m].f(p.v);
+ b.setAttribute('aria-valuenow',w+1);b.setAttribute('aria-valuetext',`Week ${w+1}, ${$('rv').textContent}`)}
+// the card in view drives the waveform; touch scrolls natively, a mouse can drag, keys step
+const st=$('stack'),cardAt=i=>st.children[i];let moved=false,raf=0;
+function step(d){const L=list();if(!L.length)return;const i=Math.max(0,Math.min(L.length-1,at+d));cardAt(i)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})}
+st.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const c=st.children[0];if(!c)return;const i=Math.round(st.scrollLeft/(c.offsetWidth+16));if(i!==at&&i<list().length){at=i;wkAt=null;wave()}})});
+st.addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(d){ev.preventDefault();step(d)}else if(ev.key==='Enter')openCard(cur())});
+let mx=null;st.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse'||ev.target.closest('.go'))return;mx={x:ev.clientX,s:st.scrollLeft};moved=false});
+addEventListener('pointermove',ev=>{if(!mx)return;const dx=ev.clientX-mx.x;if(Math.abs(dx)>5){moved=true;st.classList.add('grab')}if(moved)st.scrollLeft=mx.s-dx});
+addEventListener('pointerup',()=>{if(!mx)return;mx=null;if(moved){st.classList.remove('grab');const c=st.children[0];if(c)step(Math.round(st.scrollLeft/(c.offsetWidth+16))-at);setTimeout(()=>moved=false,0)}});
+
+// scrub the waveform with a thumb
+const bars=$('bars'),pick=ev=>{const r=bars.getBoundingClientRect();wkAt=Math.max(0,Math.min(W-1,Math.floor((ev.clientX-r.left)/r.width*W)));wave()};
+bars.addEventListener('pointerdown',ev=>{bars.setPointerCapture(ev.pointerId);pick(ev)});bars.addEventListener('pointermove',ev=>{if(bars.hasPointerCapture(ev.pointerId))pick(ev)});
+bars.addEventListener('keydown',ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(d){ev.preventDefault();wkAt=Math.max(0,Math.min(W-1,(wkAt??cur().w)+d));wave()}});
+
+// open a finding: the answer, the chart and who drove it
+function openCard(c){if(!c)return;const b=$('openB'),p=c.s[c.w],m=M[c.m],ppl=c.e===ORG?T:members(c.e).length>1?members(c.e):null;
+ const rows=(ppl||[c.e]).map(n=>({n,p:pt(c.m,n,c.w)}));
+ let ans;if(c.k==='err'){const bad=rows.filter(r=>r.p.f>0),one=bad.length===1;const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1),teams=c.e===ORG,nf=bad.reduce((x,r)=>x+r.p.f,0);
+  ans=bad.length?(teams?`${and(bad.map(r=>r.n))} ${one?'was':'were'} missing ${nf} reading${nf>1?'s':''} in W${c.w+1}.`:`${and(bad.map(r=>r.n))} had no reading in W${c.w+1}.`)+(rows.length>bad.length?' The rest reported normally.':''):'Readings failed for part of the week.'}
+ else{const ok=rows.filter(r=>r.p.pct!=null).sort((a,b)=>a.p.pct-b.p.pct),x=c.k==='pos'?ok.at(-1):ok[0];ans=ppl&&x?`${x.n} ${c.k==='pos'?'led':'was furthest below'} at ${m.f(x.p.v)} (${x.p.pct>=1?'▲':'▼'} ${pc(x.p.pct)}%).`:`${m.f(p.v)} against a target of ${m.f(m.t)}.`}
+ const sv=document.createElementNS(NS,'svg'),wl=mk('div',null,'well');sv.style.height='120px';wl.append(sv);
+ const rs=mk('div',null,'rows');const vals=rows.filter(r=>r.p.pct!=null).map(r=>r.p.pct),mx=Math.max(1.15,...vals);
+ rows.forEach(r=>{const row=mk('div',null,'row'),g=mk('div',null,'groove'+(r.p.v==null?' err':''));if(r.p.v!=null){const i=mk('i');i.style.width=`calc(${r.p.pct/mx*100}% - 6px)`;g.append(i)}const u=mk('u');u.style.left=1/mx*100+'%';g.append(u);row.append(mk('span',r.n),g,mk('strong',r.p.v==null?'—':m.f(r.p.v)));rs.append(row)});
+ const h=mk('h3',c.q);h.tabIndex=-1;b.replaceChildren(h,mk('p',ans),wl,rs);const d=$('openD');d.showModal();d.scrollTop=0;h.focus();spark(sv,c,true)}
+$('closeO').onclick=()=>$('openD').close();
+
+// ask: name a metric, team or person and a point type; the answer is dealt on top of the stack
+const understand=t=>{const s=t.toLowerCase(),c={};for(const k in M)if(M[k].re.test(s)||s.includes(M[k].n.toLowerCase()))c.m=k;
+ for(const e of[ORG,...T,...P])if(new RegExp('\\b'+e.toLowerCase()+'\\b').test(s))c.e=e;if(/\b(org|company|everyone|whole)\b/.test(s))c.e=ORG;
+ if(/error|fail|broken|missing/.test(s))c.k='err';else if(/negative|miss|below|bad|slip|drop/.test(s))c.k='neg';else if(/positive|good|above|win|beat/.test(s))c.k='pos';return c};
+function ask(t){const c=understand(t);if(!c.m&&!c.e){$('reply').textContent='Try a metric (revenue, tickets, response time, satisfaction) and a team or person.';return}
+ const m=c.m||'revenue',e=c.e||ORG,s=series(m,e),k=c.k||'all';let w=W-1;if(k!=='all'){const f=s.map((p,i)=>p.s===k?i:-1).filter(i=>i>=0).pop();if(f==null){$('reply').textContent=`No ${LABEL[k].toLowerCase()} weeks for ${e} ${M[m].n.toLowerCase()}.`;return}w=f}
+ const run=(()=>{let r=0;for(let i=w;i>=0&&s[i].s==='pos';i--)r++;return r})();
+ const nc=card(k==='all'?'all':k,m,e,w,run);ALL=[nc,...ALL.filter(x=>x.q!==nc.q)];lens='all';at=0;wkAt=null;$('askD').close();$('q').value='';$('reply').textContent='';render()}
+$('askBtn').onclick=()=>{$('askD').showModal();setTimeout(()=>$('q').focus(),60)};
+$('askF').onsubmit=ev=>{ev.preventDefault();ask($('q').value)};
+$('sugg').replaceChildren(...['Errors in Support response time','How is Priya doing on tickets?','Negative revenue for Sales','Satisfaction for Product'].map(t=>{const b=mk('button',t);b.type='button';b.onclick=()=>ask(t);return b}));
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
+$('theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
+$('tPeople').onclick=()=>$('askBtn').click();$('tPin').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+render();
+}
+</script>
+</body>
+</html>
