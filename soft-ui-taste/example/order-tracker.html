@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soft UI order tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500&family=Red+Hat+Text:wght@400;500&display=swap">
+<style>
+.dark  { --bg: #1B1D20; --surf: #1E2023; --hi: rgba(255,255,255,.045); --lo: rgba(0,0,0,.6); --ink: #F1F2F4; --muted: #7D818A; --accent: #FF6B3D; --acc2: #FFB25B; --glowc: rgba(255,107,61,.45); --onacc: #2A0E04; --track: #15171A; }
+.light { --bg: #E3E5E9; --surf: #E3E5E9; --hi: rgba(255,255,255,.95); --lo: rgba(36,40,50,.18); --ink: #16181B; --muted: #6B6F79; --accent: #E4572E; --acc2: #F59A3C; --glowc: rgba(228,87,46,.35); --onacc: #FFFFFF; --track: #D2D5DB; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Red Hat Text", sans-serif; }
+.c { position: absolute; background: var(--surf); border-radius: 64px; box-shadow: -14px -14px 30px var(--hi), 16px 16px 36px var(--lo); }
+.in { background: var(--surf); box-shadow: inset -8px -8px 18px var(--hi), inset 10px 10px 22px var(--lo); }
+.sm { font: 400 28px/1.3 "Red Hat Text", sans-serif; color: var(--muted); letter-spacing: .01em; }
+.md { font: 500 40px/1.15 "Red Hat Display", sans-serif; letter-spacing: -.005em; }
+.num { font-family: "Red Hat Display", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.round { position: absolute; width: 104px; height: 104px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.round svg, .ico { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cta { position: absolute; height: 150px; border-radius: 75px; background: var(--accent); color: var(--onacc); display: flex; align-items: center; gap: 22px; padding: 0 54px;
+  font: 500 40px/1 "Red Hat Text", sans-serif; letter-spacing: .005em; box-shadow: 0 0 60px var(--glowc), inset 0 3px 0 rgba(255,255,255,.3); }
+.cta i { width: 14px; height: 14px; border-radius: 50%; background: var(--onacc); }
+.tog { position: absolute; width: 190px; height: 104px; border-radius: 52px; }
+.tog i { position: absolute; top: 12px; left: 12px; width: 80px; height: 80px; border-radius: 50%; background: var(--surf); box-shadow: -4px -4px 10px var(--hi), 6px 6px 14px var(--lo); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- header -->
+  <div style="position:absolute; left:80px; top:150px" class="sm">Tue, 22 Dec, dinner</div>
+  <div style="position:absolute; left:74px; top:186px; font-weight:300; font-size:210px; line-height:1; letter-spacing:-.04em" class="num" id="eta">18<span style="font-size:54px; font-weight:400; letter-spacing:0; color:var(--muted); margin-left:10px">min</span></div>
+  <div class="round in" style="left:800px; top:220px"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+  <div class="round in" style="left:930px; top:220px; width:104px"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
+
+  <!-- status card -->
+  <div class="c" style="left:50px; top:430px; width:980px; height:190px">
+    <div class="sm" style="position:absolute; left:56px; top:38px">Your order</div>
+    <div class="md" style="position:absolute; left:56px; top:92px; font-size:52px; font-weight:400" id="status">Picked up</div>
+    <div class="in" style="position:absolute; left:400px; top:100px; padding:12px 24px; border-radius:24px; font:500 25px/1 'Red Hat Text'; color:var(--muted)">Annapurna Kitchen</div>
+    <div class="round in" style="right:150px; top:44px"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+    <div class="round in" style="right:30px; top:44px"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div>
+  </div>
+
+  <!-- dial + rider -->
+  <div class="c" style="left:50px; top:660px; width:600px; height:470px">
+    <svg viewBox="0 0 600 500" width="600" height="500" style="position:absolute; left:0; top:-15px">
+      <defs><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <circle cx="300" cy="250" r="185" fill="var(--surf)" style="filter: drop-shadow(-8px -8px 14px var(--hi)) drop-shadow(10px 10px 18px var(--lo))"/>
+      <circle cx="300" cy="250" r="160" fill="none" stroke="var(--track)" stroke-width="14"/>
+      <g stroke="var(--muted)" stroke-width="4" opacity=".6"><path d="M300 52v22M300 426v22M102 250h22M476 250h22"/></g>
+      <circle id="arc" cx="300" cy="250" r="160" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 300 250)" filter="url(#gl)"/>
+      <circle id="knob" r="16" fill="var(--accent)" filter="url(#gl)"/>
+    </svg>
+    <div style="position:absolute; left:0; right:0; top:185px; text-align:center"><div class="num" style="font:300 100px/1 'Red Hat Display'; letter-spacing:-.03em" id="km">3.2</div><div class="sm" style="margin-top:8px">km to go</div></div>
+  </div>
+  <div class="c" style="left:690px; top:660px; width:340px; height:470px">
+    <div class="in" style="position:absolute; left:40px; top:40px; width:260px; height:260px; border-radius:50%"></div>
+    <svg viewBox="0 0 260 260" width="260" height="260" style="position:absolute; left:40px; top:40px">
+      <defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="12"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter>
+        <linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc2)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+      <g filter="url(#goo)" fill="url(#bl)"><circle id="m0" r="46"/><circle id="m1" r="36"/><circle id="m2" r="28"/><circle id="m3" r="20"/></g>
+    </svg>
+    <div style="position:absolute; right:40px; top:48px; width:16px; height:16px; border-radius:50%; background:var(--accent); box-shadow:0 0 14px var(--accent)"></div>
+    <div style="position:absolute; left:40px; top:330px"><div class="md">Ramesh</div><div class="sm" style="margin-top:6px">On a bike</div></div>
+    <div class="round in" style="left:40px; top:410px; width:76px; height:76px; display:none"></div>
+  </div>
+
+  <!-- glowing CTA -->
+  <div class="cta" id="cta" style="left:50px; top:1170px; width:760px"><i></i><span id="ctaTxt">Leave at door, ring once</span></div>
+  <div class="round c" style="left:850px; top:1193px; width:104px; height:104px; border-radius:50%"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+
+  <!-- tiles (kept clear of the Instagram buttons on the right) -->
+  <div class="c" style="left:50px; top:1360px; width:270px; height:290px; border-radius:56px">
+    <div class="sm" style="position:absolute; left:0; right:0; top:40px; text-align:center">Spice</div>
+    <div class="num" style="position:absolute; left:0; right:0; top:92px; text-align:center; font:300 76px/1 'Red Hat Display'">Mild</div>
+    <div class="in" style="position:absolute; left:50px; right:50px; bottom:44px; height:22px; border-radius:11px"><div style="height:100%; width:35%; border-radius:11px; background:var(--accent); box-shadow:0 0 14px var(--glowc)"></div></div>
+  </div>
+  <div class="c" style="left:350px; top:1360px; width:290px; height:290px; border-radius:56px">
+    <div class="sm" style="position:absolute; left:0; right:0; top:40px; text-align:center">Total, all in</div>
+    <div class="num" style="position:absolute; left:0; right:0; top:92px; text-align:center; font:300 76px/1 'Red Hat Display'; letter-spacing:-.02em" id="tot">₹553</div>
+    <div class="sm" style="position:absolute; left:0; right:0; top:188px; text-align:center; font-size:26px; line-height:1.35" id="totsub">Delivery free<br>No fee at the end</div>
+  </div>
+  <div class="c" style="left:670px; top:1360px; width:270px; height:290px; border-radius:56px">
+    <div class="sm" style="position:absolute; left:0; right:0; top:40px; text-align:center">No cutlery</div>
+    <div class="sm" style="position:absolute; left:0; right:0; top:90px; text-align:center; font-size:24px">Saves plastic</div>
+    <div class="tog in" id="tg" style="left:40px; top:150px"><i id="knob2"></i></div>
+  </div>
+</div>
+<script>
+const qs = new URLSearchParams(location.search);
+document.getElementById('stage').className = (qs.get('t') || 'dark').startsWith('light') ? 'light' : 'dark';
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const lerp = (a, b, p) => a + (b - a) * p;
+const C = 2 * Math.PI * 160;
+window.DURATION = 12;
+window.render = function (t) {
+  const p = clamp((t - .2) / 11.4);
+  // countdown and distance
+  $('eta').firstChild.nodeValue = Math.max(4, Math.round(lerp(18, 5, p)));
+  $('km').textContent = lerp(3.2, .4, p).toFixed(1);
+  const sweep = lerp(.08, .92, p); $('arc').setAttribute('stroke-dasharray', `${C * sweep} ${C}`);
+  const ang = -Math.PI / 2 + sweep * 2 * Math.PI; $('knob').setAttribute('cx', 300 + 160 * Math.cos(ang)); $('knob').setAttribute('cy', 250 + 160 * Math.sin(ang));
+  // liquid rider blob: four drops orbiting and merging
+  [[0,14,44,1],[1,52,34,1.6],[2,46,28,-2.2],[3,60,20,2.8]].forEach(([k, r, sz, w]) => { const a = t * w + k * 1.9;
+    $('m'+k).setAttribute('cx', 130 + r * Math.cos(a)); $('m'+k).setAttribute('cy', 130 + r * Math.sin(a * 1.1)); $('m'+k).setAttribute('r', sz + 4 * Math.sin(t * 2 + k)); });
+  // status
+  $('status').textContent = t < 3 ? 'Picked up' : 'On the way';
+  $('status').style.opacity = t < 3 ? 1 - clamp((t - 2.7) / .3) : clamp((t - 3) / .3);
+  // CTA glow breathes, then confirms
+  const conf = t > 6.2; $('ctaTxt').textContent = conf ? 'Leaving at door' : 'Leave at door, ring once';
+  const pulse = conf ? 1.35 - .35 * clamp((t - 6.2) / .6) : 1 + .12 * Math.sin(t * 2.4);
+  $('cta').style.boxShadow = `0 0 ${60 * pulse}px var(--glowc), inset 0 3px 0 rgba(255,255,255,.3)`;
+  $('cta').style.transform = `scale(${conf ? 1 - .04 * Math.sin(Math.PI * clamp((t - 6.2) / .3)) : 1})`;
+  // no cutlery toggle
+  const tg = ease(clamp((t - 4.4) / .4)); $('knob2').style.transform = `translateX(${tg * 86}px)`;
+  $('tg').style.background = tg > .5 ? 'var(--accent)' : 'var(--surf)'; $('tg').style.boxShadow = tg > .5 ? '0 0 30px var(--glowc)' : '';
+};
+window.render(0);
+</script>
+</body>
+</html>

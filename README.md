@@ -44,3 +44,5 @@ How would you fix this? Best answer gets featured in my next post.
 ## Design
 
 See the [carousel style guide](carousel-taste/TASTE.md).
+
+For screen-only reels in a soft, tactile style, see the [soft UI skill](soft-ui-taste/SKILL.md).
