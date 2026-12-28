@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duck bath</title>
+<meta name="claude:search" content="A playful dashboard concept drawn as line art: the target is the water line of a bathtub and each team or person is a rubber duck. Ducks above target ride up on foam, ducks below target sink, and ducks with failed readings float upside down. Swap the tub between four metrics, scrub or play the 12 weeks, filter afloat, sinking or flipped ducks, tap a team to see its people, or ask in one sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--navy:#232f86;--ink:#1b2366;--mute:#5a6396;--pink:#f5a7bb;--mint:#7fd3b6;--sky:#6f9ef2;--duck:#ffd65a;--beak:#ff9d6e;--paper:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px clamp(16px,4vw,40px) 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 48px;align-items:center}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+header b{font:600 18px 'Fredoka';color:var(--navy)}header a{color:var(--mute)}
+h1{font:600 clamp(30px,3.6vw,46px)/1.08 'Fredoka',system-ui;margin:0 0 10px;color:var(--navy);text-wrap:balance}
+.quip{font-size:18px;margin:0 0 18px;color:var(--mute)}.quip b{color:var(--ink)}
+.tubs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.tubs button{display:grid;justify-items:center;gap:4px;width:94px;font-size:13px;font-weight:700;color:var(--mute)}
+.tubs svg{width:72px;height:72px;border-radius:50%;border:2px solid var(--navy);background:#fff;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.tubs button[aria-pressed=true]{color:var(--navy)}.tubs button[aria-pressed=true] svg{box-shadow:0 0 0 5px var(--mint);transform:scale(1.06)}
+.tubs button:hover svg{transform:scale(1.06)}
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.lens button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:99px;font-weight:700;font-size:15px;background:#fff;transition:background .2s}
+.lens button b{font-weight:800;opacity:.6}.lens button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lens i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor}.lens .up i{background:var(--mint)}.lens .down i{background:var(--pink)}.lens .flip i{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 5px)}
+.weeks{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.weeks button{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;flex:none;background:#fff}.weeks button svg{width:16px;height:16px}
+.weeks input{flex:1;accent-color:var(--navy);height:44px}
+.weeks output{font:600 16px 'Fredoka';color:var(--navy);min-width:4.5ch}
+form{display:flex;gap:8px;align-items:center;border:2px solid var(--navy);border-radius:99px;padding:5px 5px 5px 18px;background:#fff}
+form input{flex:1;border:0;outline:0;font-size:16px;min-height:42px;background:none}form input::placeholder{color:#8a91bb}
+form button{height:44px;padding:0 18px;border-radius:99px;background:var(--navy);color:#fff;font-weight:800}
+#reply{min-height:1.5em;margin:8px 0 0;font-size:14px;color:var(--mute)}
+.back{display:none;margin:0 0 10px;font-weight:800;color:var(--sky);min-height:44px}.back.on{display:inline-block}
+.stage{position:relative}
+#bath{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;overflow:visible;font-family:'Nunito',sans-serif}
+.note{grid-column:1/-1;font-size:13px;color:var(--mute);margin:4px 0 0}
+/* motion */
+.duck{transition:transform .9s cubic-bezier(.3,1.35,.45,1),opacity .35s}
+.bob{animation:bob 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-5px) rotate(3deg)}}
+.flip{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 60%}
+.foam circle{transition:transform .9s cubic-bezier(.3,1.35,.45,1),opacity .4s}
+.rise{animation:rise 2.2s ease-in infinite;opacity:0}@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.ripple{animation:ripple .9s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes ripple{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.wave{animation:wave 4s linear infinite}@keyframes wave{to{transform:translateX(-80px)}}
+.drip{animation:drip 2.4s ease-in infinite}@keyframes drip{0%,60%{transform:translateY(0);opacity:0}65%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.still *{animation-play-state:paused!important}
+@media(max-width:520px){.tubs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tubs button{width:auto;font-size:12px}.tubs svg{width:60px;height:60px}}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.stage{order:-1}header{order:-2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+ <header><b>Duck bath</b><span><a href="index.html">Classic dashboard</a> · <button id="still" type="button" aria-pressed="false" style="color:var(--mute);text-decoration:underline">Pause motion</button></span></header>
+ <section class="side">
+  <button class="back" id="back" type="button">← Whole org</button>
+  <h1 id="finding">Filling the tub…</h1>
+  <p class="quip" id="quip"></p>
+  <div class="tubs" id="tubs" role="group" aria-label="Metric"></div>
+  <div class="lens" id="lens" role="group" aria-label="Show ducks"></div>
+  <div class="weeks"><button id="play" type="button" aria-label="Play the 12 weeks"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></button><input id="wk" type="range" min="1" max="12" value="12" aria-label="Week"><output id="wkOut" for="wk">W12</output></div>
+  <form id="ask"><input id="q" placeholder="Ask: Support response time" aria-label="Ask for a metric, team, person or week" autocomplete="off"><button>Splash</button></form>
+  <p id="reply" aria-live="polite"></p>
+ </section>
+ <section class="stage">
+  <svg id="bath" viewBox="0 0 800 800" role="img" aria-labelledby="bathT"><title id="bathT">Bathtub</title>
+   <defs>
+    <clipPath id="disc"><circle cx="400" cy="400" r="376"/></clipPath>
+    <clipPath id="tubIn"><path d="M118 452 H682 C682 560 640 640 560 650 H240 C160 640 118 560 118 452Z"/></clipPath>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.6" fill="#6f9ef2" opacity=".55"/></pattern>
+    <pattern id="dotsP" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#f5a7bb"/></pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="#232f86" opacity=".45"/></pattern>
+   </defs>
+   <g clip-path="url(#disc)">
+    <rect width="800" height="800" fill="#fff"/>
+    <!-- tiles -->
+    <g stroke="#cfdcfb" stroke-width="2">
+     <path d="M0 120H800M0 200H800M0 280H800M0 360H800M0 440H800"/>
+     <path d="M80 0V452M160 0V452M240 0V452M320 0V452M400 0V452M480 0V452M560 0V452M640 0V452M720 0V452"/>
+    </g>
+    <!-- window with a cloud and birds -->
+    <g transform="translate(470 120)"><rect width="190" height="150" rx="16" fill="#eaf1ff" stroke="#232f86" stroke-width="3"/><path d="M95 0V150M0 75H190" stroke="#232f86" stroke-width="3"/>
+     <path d="M30 60c0-14 22-18 28-6 6-10 26-6 24 8 10 0 12 14 0 14H34c-10 0-12-14-4-16z" fill="#fff" stroke="#6f9ef2" stroke-width="2.5"/>
+     <path d="M120 40q6-6 12 0q6-6 12 0M140 100q5-5 10 0q5-5 10 0" fill="none" stroke="#232f86" stroke-width="2.5" stroke-linecap="round"/></g>
+    <!-- shelf with soap and a towel -->
+    <g transform="translate(110 210)"><rect x="0" y="50" width="200" height="12" rx="6" fill="#7fd3b6" stroke="#232f86" stroke-width="3"/>
+     <rect x="20" y="22" width="56" height="28" rx="12" fill="#f5a7bb" stroke="#232f86" stroke-width="3"/><rect x="20" y="22" width="56" height="28" rx="12" fill="url(#dotsP)" opacity=".6"/>
+     <path d="M110 50V8h46v42" fill="#fff" stroke="#232f86" stroke-width="3"/><path d="M110 20h46M110 32h46" stroke="#6f9ef2" stroke-width="2.5"/></g>
+    <!-- tap -->
+    <g transform="translate(96 352)" stroke="#232f86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0h40q16 0 16 16v18" fill="none"/><rect x="10" y="-22" width="20" height="10" rx="4" fill="#7fd3b6"/><path d="M20 -12v12"/></g>
+    <circle class="drip" cx="152" cy="392" r="5" fill="#6f9ef2"/>
+    <!-- floor -->
+    <rect y="640" width="800" height="160" fill="url(#dots)" opacity=".5"/><path d="M0 640H800" stroke="#232f86" stroke-width="3"/>
+    <!-- tub back rim -->
+    <path d="M104 444h592a8 8 0 0 1 0 16H104a8 8 0 0 1 0-16z" fill="#fff" stroke="#232f86" stroke-width="3"/>
+    <g id="ducks"></g>
+    <!-- water: drawn over the ducks, so whatever is below the line looks underwater -->
+    <g clip-path="url(#tubIn)">
+     <rect x="100" y="470" width="600" height="200" fill="#6f9ef2" opacity=".28"/>
+     <rect x="100" y="470" width="600" height="200" fill="url(#dots)" opacity=".35"/>
+     <path class="wave" d="M60 470 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#232f86" stroke-width="3"/>
+    </g>
+    <g id="labels"></g>
+    <!-- tub front: body outline, feet -->
+    <path d="M118 460C118 560 160 640 240 650H560C640 640 682 560 682 460" fill="none" stroke="#232f86" stroke-width="3.5"/>
+    <path d="M200 648l-18 34h30l10-30M600 648l18 34h-30l-10-30" fill="#f5a7bb" stroke="#232f86" stroke-width="3" stroke-linejoin="round"/>
+    <!-- target tag on the water line -->
+    <path d="M682 470H760" stroke="#232f86" stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+    <g transform="translate(270 596)"><rect width="260" height="34" rx="17" fill="#fff" stroke="#232f86" stroke-width="2.5"/><text id="tgt" x="130" y="23" text-anchor="middle" font-size="15" font-weight="800" fill="#232f86">Target</text></g>
+   </g>
+   <circle cx="400" cy="400" r="376" fill="none" stroke="#232f86" stroke-width="5"/>
+  </svg>
+ </section>
+ <p class="note">Sample data for a made-up company. The water line is the target: ducks on foam beat it, sinking ducks missed it, and upside-down ducks had readings that failed to record. The assistant follows written rules and is not a live AI model.</p>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e},NS='http://www.w3.org/2000/svg';
+const sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+// ---- sample data (same generator as the other dashboard pages, so the numbers match)
+const M={revenue:{n:'Revenue',t:120,f:v=>'₹'+Math.round(v)+'K',re:/revenue|sales figures|money|income/},
+ tickets:{n:'Tickets solved',t:40,f:v=>Math.round(v)+'',re:/ticket|solved|resolved/},
+ response:{n:'Response time',t:30,low:1,f:v=>Math.round(v)+' min',re:/respon|reply|speed|slow/},
+ csat:{n:'Satisfaction',t:4.2,f:v=>v.toFixed(1)+' / 5',re:/csat|satisf|happy|happiness/}};
+const TEAMS={Sales:['Aarav','Meera','Kabir','Zoya'],Support:['Priya','Rohan','Isha','Dev'],Product:['Anika','Farhan','Leela','Omar'],Marketing:['Tara','Nikhil','Sana','Vikram']};
+const T=Object.keys(TEAMS),P=T.flatMap(t=>TEAMS[t]),ORG='Whole org',W=12;
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,D={};
+for(const m in M)for(const p of P){const base=.93+rnd()*.17,sl=(rnd()-.45)*.014,team=T.find(t=>TEAMS[t].includes(p));
+ D[m+p]=Array.from({length:W},(_,w)=>{let r=base+sl*w+(rnd()-.5)*.13;if(team==='Support'&&m==='response'&&w>5&&w<9)r-=.2;if(p==='Priya')r+=.05+w*.008;
+  let bad=rnd()<.025;if(team==='Support'&&m==='response'&&(w===9||w===10)&&p!=='Priya')bad=true;
+  if(m==='csat')r=1+(r-1)*.5;return bad?null:M[m].low?M[m].t/r:M[m].t*r})}
+const members=e=>e===ORG?P:TEAMS[e]||[e];
+const pt=(m,e,w)=>{const a=members(e).map(p=>D[m+p][w]),ok=a.filter(v=>v!=null),v=ok.length?ok.reduce((x,y)=>x+y)/ok.length:null,f=a.length-ok.length;
+ const pct=v==null?null:(M[m].low?M[m].t/v:v/M[m].t);return{e,w,v,pct,f,n:a.length,s:f?'err':pct>=1?'pos':'neg'}};
+const pc=x=>{const v=Math.abs(Math.round((x-1)*100));return v?String(v):'<1'},and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const LENS={all:['All ducks','all'],pos:['Afloat','up'],neg:['Sinking','down'],err:['Flipped','flip']};
+
+// ---- state
+let S={metric:'revenue',who:ORG,week:W-1,lens:'all',hi:null},ducks=[],play=null;
+const crew=()=>S.who===ORG?T:TEAMS[S.who];
+const WATER=470,X=(i,n)=>n===1?400:205+390*i/(n-1);
+function scale(rows){const dev=Math.max(.04,...rows.filter(r=>r.pct!=null).map(r=>Math.abs(r.pct-1)));return Math.min(1500,150/dev)}
+
+// ---- one duck: body (under the water layer) + label (over it)
+function duckDraw(name,i,n){const g=sv('g',{class:'duck',role:'button',tabindex:0},$('ducks')),bob=sv('g',{class:'bob'},g),fl=sv('g',{class:'flip'},bob);
+ bob.style.animationDelay=-(i*.7)+'s';
+ const foam=sv('g',{class:'foam'},g);const fb=Array.from({length:22},(_,j)=>{const row=Math.floor(j/2.4),x=(j%3-1)*20+(row%2?10:0),r=13-(row%3);const c=sv('circle',{cx:x,cy:0,r,fill:'#fff',stroke:'#232f86','stroke-width':2.2},foam);c.dataset.f=Math.min(1,row/9);return c});
+ g.insertBefore(foam,bob);
+ // the duck itself: body, tail, head, beak, wing, a little halftone shade
+ sv('path',{d:'M-40 -30 L-60 -48 L-36 -18 Z',fill:'#ffd65a',stroke:'#232f86','stroke-width':3,'stroke-linejoin':'round'},fl);
+ sv('ellipse',{cx:0,cy:-22,rx:46,ry:25,fill:'#ffd65a',stroke:'#232f86','stroke-width':3},fl);
+ sv('ellipse',{cx:0,cy:-14,rx:38,ry:13,fill:'url(#dotsP)',opacity:.5},fl);
+ sv('circle',{cx:24,cy:-58,r:21,fill:'#ffd65a',stroke:'#232f86','stroke-width':3},fl);
+ sv('path',{d:'M42 -62 Q64 -60 62 -52 Q54 -46 42 -50 Z',fill:'#ff9d6e',stroke:'#232f86','stroke-width':3,'stroke-linejoin':'round'},fl);
+ sv('path',{d:'M-16 -26 Q2 -40 20 -24',fill:'none',stroke:'#232f86','stroke-width':3,'stroke-linecap':'round'},fl);
+ const bub=sv('g',{},g);[[30,-70,4,0],[38,-80,3,.7],[22,-86,3.5,1.4]].forEach(([x,y,r,d])=>{const c=sv('circle',{cx:x,cy:y,r,fill:'#fff',stroke:'#232f86','stroke-width':2,class:'rise'},bub);c.style.animationDelay=d+'s'});
+ const lab=sv('g',{class:'duck'},$('labels')),pill=sv('rect',{x:-58,y:-128,width:116,height:46,rx:23,fill:'#fff',stroke:'#232f86','stroke-width':2.5},lab);
+ const t1=sv('text',{x:0,y:-109,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#1b2366'},lab),t2=sv('text',{x:0,y:-91,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#5a6396'},lab);t1.textContent=name;
+ const d={name,g,fl,fb,bub,lab,pill,t1,t2,y:WATER};
+ const open=()=>{if(S.who===ORG&&TEAMS[name]){S.who=name;S.hi=null;go(true)}else{S.hi=S.hi===name?null:name;paint()}};
+ g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+ return d}
+function splash(x){const r=sv('ellipse',{cx:x,cy:WATER,rx:46,ry:10,fill:'none',stroke:'#232f86','stroke-width':2.5,class:'ripple'},$('labels'));setTimeout(()=>r.remove(),950)}
+
+function build(){$('ducks').replaceChildren();$('labels').replaceChildren();const c=crew();ducks=c.map((n,i)=>duckDraw(n,i,c.length))}
+function paint(){const m=M[S.metric],rows=crew().map(n=>pt(S.metric,n,S.week)),k=scale(rows),n=rows.length;
+ rows.forEach((r,i)=>{const d=ducks[i],x=X(i,n),err=r.s==='err'||r.pct==null;
+  let y=err?WATER+8:Math.max(250,Math.min(620,WATER-(r.pct-1)*k));if(!err&&r.pct>=1)y=Math.min(y,WATER-6);
+  if((d.y<WATER)!==(y<WATER)||Math.abs(d.y-y)>30)splash(x);d.y=y;
+  d.g.style.transform=`translate(${x}px,${y}px)`;d.lab.style.transform=`translate(${x}px,${Math.min(y,WATER+40)}px)`;
+  d.fl.style.transform=err?'rotate(180deg)':'';
+  // foam piles up from the water line to the duck when it beats the target
+  const h=Math.max(0,WATER-y);d.fb.forEach(c=>{const f=+c.dataset.f;c.style.transform=`translateY(${h*(1-f)+4}px)`;c.style.opacity=h>14&&h*(1-f)>-2?1:0});
+  d.bub.style.display=!err&&y>WATER+20?'':'none';
+  const dim=(S.lens!=='all'&&r.s!==S.lens)||(S.hi&&S.hi!==d.name);d.g.style.opacity=d.lab.style.opacity=dim?.22:1;
+  d.t2.textContent=err?`${r.f} reading${r.f>1?'s':''} failed`:`${m.f(r.v)} · ${r.pct>=1?'▲':'▼'}${pc(r.pct)}%`;
+  d.g.setAttribute('aria-label',`${d.name}: ${d.t2.textContent}${S.who===ORG?'. Open its people.':''}`)});
+ $('tgt').textContent='Water line = target '+m.f(m.t);
+ const up=rows.filter(r=>r.s==='pos'),dn=rows.filter(r=>r.s==='neg'),fl=rows.filter(r=>r.s==='err');
+ $('finding').textContent=`${S.who}, ${m.n.toLowerCase()}, week ${S.week+1}: ${[up.length&&`${up.length} afloat`,dn.length&&`${dn.length} sinking`,fl.length&&`${fl.length} flipped`].filter(Boolean).join(', ')}`;
+ const worst=dn.sort((a,b)=>a.pct-b.pct)[0],best=up.sort((a,b)=>b.pct-a.pct)[0],q=$('quip');q.replaceChildren();
+ if(fl.length)q.append(mk('b',and(fl.map(r=>r.e))),` ${fl.length>1?'have':'has'} flipped over: readings failed to record. `);
+ if(worst)q.append(mk('b',worst.e),` is taking on water (▼${pc(worst.pct)}%). `);
+ if(best)q.append(mk('b',best.e),` is riding the foam (▲${pc(best.pct)}%).`);
+ if(!dn.length&&!fl.length)q.append(' Everyone is afloat. Bath party.');
+ $('bath').querySelector('title').textContent=`${m.n} for ${S.who}, week ${S.week+1}. `+rows.map((r,i)=>`${r.e} ${ducks[i].t2.textContent}`).join('; ');
+ $('lens').replaceChildren(...Object.keys(LENS).map(k=>{const b=mk('button',null,LENS[k][1]);b.type='button';b.setAttribute('aria-pressed',S.lens===k);b.append(mk('i'),LENS[k][0],' ',mk('b',String(k==='all'?rows.length:rows.filter(r=>r.s===k).length)));b.onclick=()=>{S.lens=k;paint()};return b}));
+ $('wk').value=S.week+1;$('wkOut').textContent='W'+(S.week+1);$('back').classList.toggle('on',S.who!==ORG);$('back').textContent='← Whole org';
+ tubs()}
+// the four metric tubs: tiny ducks show where each crew sits on that metric
+function tubs(){const box=$('tubs');box.replaceChildren(...Object.keys(M).map(k=>{const b=mk('button');b.type='button';b.setAttribute('aria-pressed',S.metric===k);
+ const s=sv('svg',{viewBox:'0 0 72 72','aria-hidden':'true'});sv('path',{d:'M12 40H60C60 52 54 58 44 58H28C18 58 12 52 12 40Z',fill:'#eaf1ff',stroke:'#232f86','stroke-width':2},s);sv('path',{d:'M12 40H60',stroke:'#232f86','stroke-width':2},s);
+ const rows=crew().map(n=>pt(k,n,S.week)),kk=scale(rows)/10;rows.forEach((r,i)=>{const x=X(i,rows.length)/800*48+12,y=r.pct==null?42:Math.max(18,Math.min(54,40-(r.pct-1)*kk));sv('circle',{cx:x,cy:y,r:4.5,fill:r.s==='err'?'#fff':'#ffd65a',stroke:'#232f86','stroke-width':1.8},s)});
+ b.append(s,M[k].n);b.onclick=()=>{S.metric=k;$('reply').textContent='';paint()};return b}))}
+function go(rebuild){if(rebuild)build();requestAnimationFrame(paint)}
+
+// ---- controls
+$('wk').oninput=e=>{S.week=+e.target.value-1;paint()};
+$('play').onclick=()=>{if(play){clearInterval(play);play=null;return}S.week=0;paint();play=setInterval(()=>{if(S.week>=W-1){clearInterval(play);play=null;return}S.week++;paint()},800)};
+$('back').onclick=()=>{S.who=ORG;S.hi=null;go(true)};
+$('still').onclick=e=>{const p=$('app').classList.toggle('still');e.target.textContent=p?'Play motion':'Pause motion';e.target.setAttribute('aria-pressed',p)};
+function understand(t){const s=t.toLowerCase(),c={};for(const k in M)if(M[k].re.test(s)||s.includes(M[k].n.toLowerCase()))c.metric=k;
+ for(const e of T)if(new RegExp('\\b'+e.toLowerCase()+'\\b').test(s))c.who=e;
+ for(const p of P)if(new RegExp('\\b'+p.toLowerCase()+'\\b').test(s)){c.who=T.find(t=>TEAMS[t].includes(p));c.hi=p}
+ if(/\b(org|company|everyone|whole|all teams)\b/.test(s))c.who=ORG;
+ if(/afloat|positive|above|good|win|foam/.test(s))c.lens='pos';else if(/sink|negative|below|miss|bad|water/.test(s))c.lens='neg';else if(/flip|error|fail|broken|upside/.test(s))c.lens='err';else if(/\ball\b|every duck/.test(s))c.lens='all';
+ const w=s.match(/\b(?:week|w)\s?(\d{1,2})\b/);if(w&&+w[1]>=1&&+w[1]<=12)c.week=+w[1]-1;return c}
+$('ask').onsubmit=e=>{e.preventDefault();const t=$('q').value.trim();if(!t)return;const c=understand(t);
+ if(!Object.keys(c).length){$('reply').textContent='Try a metric (revenue, tickets, response time, satisfaction), a team or person, a week, or afloat, sinking or flipped.';return}
+ const re=c.who&&c.who!==S.who;Object.assign(S,{hi:null},c);go(re);$('q').value='';
+ const none=S.lens!=='all'&&!crew().some(n=>pt(S.metric,n,S.week).s===S.lens);
+ $('reply').textContent=`Splash: ${M[S.metric].n.toLowerCase()} for ${S.who}${S.hi?', '+S.hi+' highlighted':''}, week ${S.week+1}.`+(none?` No ${LENS[S.lens][0].toLowerCase()} ducks there, so all of them are faded.`:'')};
+build();paint();
+}
+</script>
+</body>
+</html>

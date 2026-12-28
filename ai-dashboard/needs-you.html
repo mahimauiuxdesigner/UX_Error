@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Needs you today</title>
+<meta name="claude:search" content="The AI admin dashboard as a triage desk: it opens on the few things that need the admin today, ranked by the cost of waiting. Each item opens in place with its evidence, comparing the last four weeks with the four before and showing the counts and the people behind the number, and an action that previews its effect before you confirm, with undo. Any metric, team or person can be asked for and shown as a line, bars or dots, with met, missed or failed weeks picked out.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#f6f5f2;--sheet:#fdfdfb;--ink:#121212;--ink2:#45464a;--ink3:#67696e;--line:rgba(18,18,18,.11);--hot:#c93c1a;--hot-soft:rgba(201,60,26,.09)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Onest',system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1360px;margin:0 auto;padding:16px clamp(14px,3vw,36px) 40px}
+header{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+header b{font-weight:600}header nav{display:flex;gap:18px;font-size:14px}header nav a{color:var(--ink3);text-decoration:none}header nav a[aria-current]{color:var(--ink);font-weight:500}
+form{margin-left:auto;display:flex;align-items:center;gap:8px;width:min(420px,100%);background:var(--sheet);border-radius:11px;box-shadow:0 0 0 1px var(--line);padding:4px 4px 4px 14px}
+form input{flex:1;border:0;outline:0;background:none;height:38px}form button{height:38px;padding:0 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:500}
+#reply{font-size:14px;color:var(--ink3);margin:6px 0 0;min-height:1.5em;text-align:right}
+.desk{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}
+/* the queue */
+.queue h1{font-size:34px;font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0 0 4px}
+.queue .count{color:var(--ink3);margin:0 0 16px}
+.items{display:flex;flex-direction:column;gap:6px}
+.item{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;padding:12px 14px;border-radius:12px;transition:background .2s}
+.item:hover{background:rgba(18,18,18,.04)}.item[aria-current=true]{background:var(--sheet);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(18,18,18,.06)}
+.item .rk{grid-row:1/3;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;padding-top:1px}.item[aria-current=true] .rk{color:var(--hot)}
+.item .t{font-weight:500;line-height:1.35}.item .c{font-size:13px;color:var(--ink3)}
+.item.done{opacity:.55}.item.done .t{text-decoration:line-through}
+.well{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.well h2{font-size:13px;font-weight:600;margin:0 0 6px}.well button{display:block;text-align:left;font-size:14px;color:var(--ink2);padding:5px 0}.well button:hover{color:var(--ink)}
+/* the open item */
+.open{background:var(--sheet);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:26px clamp(16px,3vw,32px) 24px}
+.kind{font-size:14px;color:var(--ink3);margin:0 0 6px}.kind b{color:var(--hot);font-weight:600}
+.open h2{font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0;max-width:34ch;text-wrap:balance}
+.cost{display:block;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--hot-soft);max-width:66ch}
+.cost b{color:var(--hot);font-weight:600;margin-right:6px}
+.periods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 14px}
+.per{padding:12px 14px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.per .h{font-size:13px;color:var(--ink3)}.per .v{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.per .n{font-size:13px;color:var(--ink2)}.per.now{box-shadow:0 0 0 1.5px var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:8px}
+.seg{display:flex;background:rgba(18,18,18,.05);border-radius:9px;padding:3px;flex-wrap:wrap}
+.seg button{padding:5px 11px;border-radius:7px;color:var(--ink2);font-size:14px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--sheet);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line)}
+.seg button b{font-weight:500;color:var(--ink3);margin-left:4px}.seg button[aria-pressed=true] b{color:var(--hot)}
+.types{display:flex;gap:4px;margin-left:auto}.types button{display:grid;justify-items:center;font-size:12px;color:var(--ink3);padding:4px 8px;border-radius:8px}
+.types svg{width:50px;height:20px}.types button[aria-pressed=true]{color:var(--ink);box-shadow:0 0 0 1px var(--line);background:var(--paper)}
+.chart{position:relative}#plot{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .12s;transform:translate(-50%,calc(-100% - 12px))}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px;align-items:start}
+.lower h3{font-size:14px;font-weight:600;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 0;text-align:left;font-weight:400}th{font-size:12px;color:var(--ink3);border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid rgba(18,18,18,.06);font-variant-numeric:tabular-nums}td:not(:first-child),th:not(:first-child){text-align:right}
+tr.hot td{color:var(--hot);font-weight:500}
+.act{border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;background:var(--paper)}
+.act .pick{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.act .pick button{padding:7px 12px;border-radius:9px;box-shadow:0 0 0 1px var(--line);font-size:14px;background:var(--sheet)}.act .pick button[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--ink);font-weight:500}
+.preview{font-size:14px;color:var(--ink2);background:var(--sheet);border-radius:10px;padding:10px 12px;margin:0 0 12px;white-space:pre-line}
+.go{height:42px;padding:0 18px;border-radius:10px;background:var(--hot);color:#fff;font-weight:600}
+.act small{display:block;color:var(--ink3);font-size:12px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;transition:.25s;z-index:5}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast button{color:#ffb39f;font-weight:600;padding:4px 8px}
+.foot{font-size:12px;color:var(--ink3);margin-top:24px}
+@media(max-width:980px){.desk{grid-template-columns:1fr}.lower{grid-template-columns:1fr}header nav{display:none}#reply{text-align:left}}
+@media(max-width:560px){.periods{grid-template-columns:1fr 1fr}.per .v{font-size:24px}.types{margin-left:0}.queue h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><b>Admin</b><nav aria-label="Main"><a href="#" aria-current="page">Needs you</a><a href="#">Metrics</a><a href="#">Teams</a><a href="#">People</a><a href="#">Reports</a><a href="#">Settings</a></nav>
+  <form id="ask"><input id="q" placeholder="Ask about any metric, team or person" aria-label="Ask about any metric, team, person or week" autocomplete="off"><button>Ask</button></form></header>
+ <p id="reply" aria-live="polite"></p>
+ <div class="desk">
+  <section class="queue" aria-labelledby="qh">
+   <h1 id="qh">Needs you today</h1>
+   <p class="count" id="count" aria-live="polite"></p>
+   <div class="items" id="items"></div>
+   <div class="well"><h2>Going well</h2><div id="good"></div></div>
+  </section>
+  <section class="open" id="open" aria-live="polite" tabindex="-1"></section>
+ </div>
+ <p class="foot">Sample data for a made-up company, week 12. Rankings, estimates and actions follow written rules; nothing is sent. The assistant is not a live AI model.</p>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="undo" type="button">Undo</button></div>
+<script src="taste-kit.js"></script>
+<script>
+{
+const {M,T,P,ORG,W,TEAMS,D,teamOf,members,pt,series,pc,and,understand,HELP,$,mk,sv,save,load}=TK;
+const LENS={all:'All weeks',pos:'Met',neg:'Missed',err:'Failed'};
+const TYPES={line:'Line',bars:'Bars',dots:'Dots'};
+const avg=a=>{const ok=a.filter(p=>p.v!=null);return ok.length?ok.reduce((x,p)=>x+p.v,0)/ok.length:null};
+// ---- build the queue from the data: failed readings first, then targets missed several weeks running
+function build(){const out=[],good=[];
+ for(const m in M)for(const t of T){const s=series(m,t),K=M[m];
+  // failed readings in the last three weeks
+  for(let w=W-1;w>=W-3;w--){const miss=members(t).filter(p=>D[m+p][w]==null);if(miss.length){out.push({id:`err-${m}-${t}`,k:'err',m,e:t,w,miss,score:60+miss.length*12+(w===W-1?10:0)-(W-1-w)*4,
+   t:`${t} is missing ${miss.length} ${K.n.toLowerCase()} reading${miss.length>1?'s':''} for W${w+1}`,c:`${and(miss)} · the W${w+1} average uses ${members(t).length-miss.length} of ${members(t).length}`});break}}
+  // a run of missed weeks ending now
+  let run=0;for(let w=W-1;w>=0&&s[w].s!=='pos';w--)if(s[w].s==='neg')run++;else if(s[w].s==='err')continue;
+  const last=[...s].reverse().find(p=>p.pct!=null);
+  if(run>=2&&last&&last.pct<1){const fit=trend(s);out.push({id:`neg-${m}-${t}`,k:'neg',m,e:t,run,score:run*9+(1-last.pct)*220,fit,
+   t:`${t} has missed the ${K.n.toLowerCase()} target ${run} weeks running`,c:`W12 ${K.f(last.v)}, ${pc(last.pct)} worse than ${K.f(K.t)}`})}
+  let ok=0;for(let w=W-1;w>=0&&s[w].s==='pos';w--)ok++;if(ok>=4)good.push({m,e:t,ok})}
+ out.sort((a,b)=>b.score-a.score);good.sort((a,b)=>b.ok-a.ok);return{items:out.slice(0,5),good:good.slice(0,3)}}
+// a straight line through the last four readings; used only as "if this continues"
+function trend(s){const pts=s.slice(-4).map((p,i)=>[i,p.v]).filter(p=>p[1]!=null);if(pts.length<3)return null;const n=pts.length,mx=pts.reduce((a,p)=>a+p[0],0)/n,my=pts.reduce((a,p)=>a+p[1],0)/n;
+ const b=pts.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/pts.reduce((a,p)=>a+(p[0]-mx)**2,0);return my+b*(4-mx)}
+const Q=build();
+let S=load('needs-you',{open:null,done:[],lens:'all',chart:'line',act:0});S.done=S.done.filter(id=>Q.items.some(i=>i.id===id));
+let asked=null,undoT=null;
+const live=()=>Q.items.filter(i=>!S.done.includes(i.id));
+function cur(){if(asked&&S.open===asked.id)return asked;return Q.items.find(i=>i.id===S.open)||live()[0]||null}
+
+function queue(){const L=live();
+ $('count').textContent=L.length?`${L.length} of ${Q.items.length} open, ranked by what waiting costs.`+(S.done.length?` ${S.done.length} handled today.`:''):`All ${Q.items.length} handled today.`;
+ $('items').replaceChildren(...Q.items.map((it,i)=>{const b=mk('button',null,'item'+(S.done.includes(it.id)?' done':''));b.type='button';b.setAttribute('aria-current',cur()?.id===it.id);
+  b.append(mk('span',String(i+1),'rk'),mk('span',it.t,'t'),mk('span',S.done.includes(it.id)?'Handled':it.c,'c'));b.onclick=()=>{asked=null;S.open=it.id;S.act=0;S.lens=it.k;render(true)};return b}));
+ if(asked){const b=mk('button',null,'item');b.type='button';b.setAttribute('aria-current',true);b.append(mk('span','?','rk'),mk('span',asked.t,'t'),mk('span','Your question','c'));$('items').prepend(b)}
+ $('good').replaceChildren(...Q.good.map(g=>{const b=mk('button',`${g.e}: ${M[g.m].n.toLowerCase()} on target ${g.ok} weeks running`);b.type='button';b.onclick=()=>{openAsk(g.m,g.e,'pos')};return b}))}
+
+function render(move){queue();const it=cur(),o=$('open');o.replaceChildren();if(!it){o.append(mk('h2','Nothing needs you right now.'),mk('p','New items appear here when a reading fails or a target is missed two weeks running.'));save('needs-you',S);return}
+ const K=M[it.m],s=series(it.m,it.e),last=s[W-1];
+ const kind=mk('p',null,'kind');kind.append(mk('b',it.k==='err'?'Failed readings':it.k==='neg'?'Missed target':it.k==='pos'?'Going well':'Your question'),` · ${K.n} · ${it.e}`);o.append(kind,mk('h2',it.t));
+ // the cost of waiting, stated with its basis
+ const cost=mk('p',null,'cost');
+ if(it.k==='err')cost.append(mk('b','If it waits'),`the W${it.w+1} ${K.n.toLowerCase()} for ${it.e} stays based on ${members(it.e).length-it.miss.length} of ${members(it.e).length} people, and the org figure inherits the gap.`);
+ else if(it.k==='neg'&&it.fit!=null)cost.append(mk('b','If it waits'),`and the last four weeks continue in a straight line, W13 lands near ${K.f(it.fit)} against a ${K.f(K.t)} target. That is an estimate, not a cause.`);
+ if(cost.childNodes.length)o.append(cost);
+ // two matching periods, with the counts behind each rate
+ const per=(a,b,lab,now)=>{const seg=s.slice(a,b),v=avg(seg),n=seg.length*members(it.e).length,f=seg.reduce((x,p)=>x+p.f,0),miss=seg.filter(p=>p.s==='neg').length,d=mk('div',null,'per'+(now?' now':''));
+  d.append(mk('div',lab,'h'),mk('div',v==null?'—':K.f(v),'v'),mk('div',`Missed target ${miss} of ${seg.length} weeks · ${n-f} of ${n} readings in`,'n'));return d};
+ const pr=mk('div',null,'periods');pr.append(per(4,8,'W5–W8',false),per(8,12,'W9–W12, latest',true));o.append(pr);
+ // controls: what to pick out, and the chart form (each previewing the real series)
+ const ctl=mk('div',null,'ctl'),lens=mk('div',null,'seg');lens.setAttribute('role','group');lens.setAttribute('aria-label','Pick out weeks');
+ for(const k in LENS){const b=mk('button',LENS[k]);b.type='button';b.setAttribute('aria-pressed',S.lens===k);b.append(mk('b',String(k==='all'?W:s.filter(p=>p.s===k).length)));b.onclick=()=>{S.lens=k;render()};lens.append(b)}
+ const ty=mk('div',null,'types');ty.setAttribute('role','group');ty.setAttribute('aria-label','Chart type');
+ for(const k in TYPES){const b=mk('button');b.type='button';b.setAttribute('aria-pressed',S.chart===k);b.setAttribute('aria-label',TYPES[k]+' chart');b.append(mini(s,k),TYPES[k]);b.onclick=()=>{S.chart=k;render()};ty.append(b)}
+ ctl.append(lens,ty);o.append(ctl);
+ const ch=mk('div',null,'chart'),g=sv('svg',{id:'plot',viewBox:'0 0 760 280',role:'img'});ch.append(g,Object.assign(mk('div'),{id:'tip'}));o.append(ch);plot(g,it,s);
+ // people behind the number, and the action with its effect
+ const lo=mk('div',null,'lower'),pp=mk('div'),wk=it.k==='err'?it.w:W-1;pp.append(mk('h3',`People in ${TEAMS[it.e]?it.e:teamOf(it.e)}, W${wk+1}`));
+ const tb=mk('table'),hd=mk('tr');hd.append(mk('th','Person'),mk('th',K.n),mk('th','vs target'));tb.append(hd);
+ const rows=(TEAMS[it.e]?TEAMS[it.e]:TEAMS[teamOf(it.e)]||[]).map(p=>({p,v:D[it.m+p][wk]})).sort((a,b)=>a.v==null?-1:b.v==null?1:(K.low?b.v-a.v:a.v-b.v));
+ rows.forEach(r=>{const pct=r.v==null?null:(K.low?K.t/r.v:r.v/K.t),tr=mk('tr',null,r.v==null||(it.k==='neg'&&pct<1)?'hot':'');tr.append(mk('td',r.p),mk('td',r.v==null?'no reading':K.f(r.v)),mk('td',pct==null?'—':`${pc(pct)} ${pct>=1?'better':'worse'}`));tb.append(tr)});
+ pp.append(tb);lo.append(pp,action(it));o.append(lo);
+ if(move&&innerWidth<980)o.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ save('needs-you',S)}
+
+function mini(s,k){const g=sv('svg',{viewBox:'0 0 50 20','aria-hidden':'true'}),ok=s.filter(p=>p.v!=null),lo=Math.min(...ok.map(p=>p.v)),hi=Math.max(...ok.map(p=>p.v)),y=v=>18-15*(v-lo)/((hi-lo)||1),x=w=>2+46*w/(W-1),c=S.chart===k?'#c93c1a':'currentColor';
+ if(k==='line')sv('path',{d:'M'+s.map((p,w)=>p.v==null?'':`${x(w)},${y(p.v)}`).filter(Boolean).join(' L'),fill:'none',stroke:c,'stroke-width':1.5},g);
+ if(k==='bars')s.forEach((p,w)=>p.v!=null&&sv('rect',{x:x(w)-1.5,y:y(p.v),width:3,height:20-y(p.v),rx:1,fill:c},g));
+ if(k==='dots')s.forEach((p,w)=>p.v!=null&&sv('circle',{cx:x(w),cy:y(p.v),r:1.8,fill:c},g));return g}
+
+function plot(g,it,s){const VW=Math.round(Math.min(760,Math.max(300,g.parentNode.clientWidth||760))),narrow=VW<520;g.setAttribute('viewBox',`0 0 ${VW} 280`);
+ const K=M[it.m],X0=narrow?36:48,X1=VW-(it.k==='neg'&&it.fit!=null?(narrow?56:110):(narrow?14:60)),Y0=30,Y1=236,x=w=>X0+(X1-X0)*w/(W-1);
+ const vals=s.map(p=>p.v).filter(v=>v!=null).concat(K.t,it.fit??K.t),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.12||1,y=v=>Y1-(Y1-Y0)*(v-lo+pad)/(hi-lo+2*pad);
+ // the two periods being compared
+ [[4,8,'W5–W8'],[8,12,'W9–W12']].forEach(([a,b,l],i)=>{sv('rect',{x:x(a)-14,y:Y0-22,width:x(b-1)-x(a)+28,height:Y1-Y0+22,rx:8,fill:i?'rgba(18,18,18,.045)':'rgba(18,18,18,.02)'},g);const t=sv('text',{x:x(a)-6,y:Y0-6,'font-size':12,fill:'#67696e'},g);t.textContent=l});
+ for(let i=0;i<=2;i++){const v=lo-pad+(hi-lo+2*pad)*i/2,t=sv('text',{x:X0-10,y:y(v)+4,'text-anchor':'end','font-size':12,fill:'#67696e'},g);t.textContent=it.m==='csat'?v.toFixed(1):Math.round(v)}
+ for(let w=0;w<W;w++){if(narrow&&w%2&&w!==W-1)continue;const t=sv('text',{x:x(w),y:Y1+22,'text-anchor':'middle','font-size':12,fill:'#67696e'},g);t.textContent=narrow&&w?String(w+1):'W'+(w+1)}
+ sv('line',{x1:X0,x2:X1,y1:y(K.t),y2:y(K.t),stroke:'#121212','stroke-dasharray':'3 4'},g);const tl=sv('text',{x:X0+4,y:y(K.t)-7,'font-size':12,fill:'#45464a'},g);tl.textContent='Target '+K.f(K.t);
+ const H='#c93c1a',hit=p=>S.lens==='all'||p.s===S.lens;
+ s.forEach((p,w)=>{if(p.s!=='err')return;const on=S.lens==='err';sv('rect',{x:x(w)-12,y:Y0,width:24,height:Y1-Y0,rx:5,fill:on?'rgba(201,60,26,.12)':'rgba(18,18,18,.05)'},g);const t=sv('text',{x:x(w),y:Y1-8,'text-anchor':'middle','font-size':12,'font-weight':600,fill:on?H:'#67696e'},g);t.textContent=`${p.f}×`});
+ if(S.chart==='bars')s.forEach((p,w)=>{if(p.v==null)return;sv('path',{d:narrow?`M${x(w)-6},${Y1}V${y(p.v)+3}q0-3 3-3h6q3 0 3 3V${Y1}Z`:`M${x(w)-10},${Y1}V${y(p.v)+4}q0-4 4-4h12q4 0 4 4V${Y1}Z`,fill:hit(p)&&S.lens!=='all'?H:'#121212',opacity:hit(p)?1:.18},g)});
+ else{let d='',pen=false;s.forEach((p,w)=>{if(p.v==null){pen=false;return}d+=(pen?'L':'M')+x(w)+','+y(p.v);pen=true});if(S.chart==='line')sv('path',{d,fill:'none',stroke:'#121212','stroke-width':2.5,'stroke-linejoin':'round'},g);
+  s.forEach((p,w)=>{if(p.v==null)return;const on=S.lens!=='all'&&hit(p);if(S.chart==='dots'||on)sv('circle',{cx:x(w),cy:y(p.v),r:on?6:4.5,fill:on?H:S.chart==='dots'?(hit(p)?'#121212':'#c9c9c6'):'#121212',stroke:'#fdfdfb','stroke-width':2},g)})}
+ // the estimate, drawn as a dashed step past the data
+ if(it.k==='neg'&&it.fit!=null){const l=[...s].reverse().find(p=>p.v!=null),ex=x(W),ey=y(it.fit);sv('path',{d:`M${x(l.w)},${y(l.v)}L${ex},${ey}`,stroke:H,'stroke-width':2,'stroke-dasharray':'4 4',fill:'none'},g);sv('circle',{cx:ex,cy:ey,r:5,fill:'#fdfdfb',stroke:H,'stroke-width':2},g);
+  const wl=sv('text',{x:ex,y:Y1+22,'text-anchor':'middle','font-size':12,'font-weight':600,fill:H},g);wl.textContent='W13';
+  const up=ey>Y0+40,t=sv('text',{x:ex+8,y:up?ey-12:ey+22,'text-anchor':'middle','font-size':12,'font-weight':600,fill:H},g);t.textContent='≈ '+K.f(it.fit)}
+ const tip=g.parentNode.querySelector('#tip'),hl=sv('line',{y1:Y0,y2:Y1,stroke:'#121212',opacity:0},g);
+ for(let w=0;w<W;w++){const r=sv('rect',{x:x(w)-26,y:Y0-20,width:52,height:Y1-Y0+44,fill:'transparent'},g),show=()=>{const p=s[w],k=g.getBoundingClientRect().width/VW;hl.setAttribute('x1',x(w));hl.setAttribute('x2',x(w));hl.setAttribute('opacity',.2);
+  tip.replaceChildren(mk('b',`W${w+1}`),mk('br'),p.v==null?'No reading':`${K.f(p.v)} · ${pc(p.pct)} ${p.pct>=1?'better':'worse'} than target`,...(p.f?[mk('br'),`${p.n-p.f} of ${p.n} readings in`]:[]));tip.style.left=x(w)*k+'px';tip.style.top=(p.v==null?Y0:y(p.v))*k+'px';tip.style.opacity=1};
+  r.addEventListener('pointerenter',show);r.addEventListener('pointerdown',show);r.addEventListener('pointerleave',()=>{tip.style.opacity=0;hl.setAttribute('opacity',0)})}
+ g.setAttribute('aria-label',`${K.n} for ${it.e}, W1 to W12: `+s.map((p,w)=>`W${w+1} ${p.v==null?'no reading':K.f(p.v)}`).join(', '))}
+
+// each action shows exactly what it will do before you confirm
+function action(it){const K=M[it.m],box=mk('div',null,'act');box.append(mk('h3',it.k==='ask'||it.k==='pos'?'Keep an eye on it':'Deal with it'));
+ const opts=it.k==='err'?[['Ask for the readings',`To ${and(it.miss)}:\n“Your ${K.n.toLowerCase()} reading for W${it.w+1} didn't come through. Please add it by Friday.”`,'Request queued for '+and(it.miss)],
+   ['Accept the gap',`W${it.w+1} stays based on ${members(it.e).length-it.miss.length} of ${members(it.e).length} readings and is marked incomplete in reports.`,'Gap accepted and marked']]
+  :it.k==='neg'?[['Add to Monday review',`${it.e} · ${K.n} goes on Monday's review list with this chart and the people table attached.`,'Added to Monday review'],
+   ['Snooze a week',`It leaves this list until W13.${it.fit!=null?` If the straight-line estimate holds, ${K.n.toLowerCase()} is near ${K.f(it.fit)} by then.`:''}`,'Snoozed until W13']]
+  :[['Pin to this list',`${it.e} · ${K.n} stays on your list and is checked every week.`,'Pinned']];
+ const pick=mk('div',null,'pick'),pv=mk('p',null,'preview'),go=mk('button',null,'go');go.type='button';
+ const set=i=>{S.act=i;[...pick.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));pv.textContent=opts[i][1];go.textContent=opts[i][0]};
+ opts.forEach((o,i)=>{const b=mk('button',o[0]);b.type='button';b.onclick=()=>set(i);pick.append(b)});set(Math.min(S.act||0,opts.length-1));
+ go.onclick=()=>handle(it,opts[S.act][2]);box.append(pick,pv,go,mk('small','Sample only: nothing is sent or changed.'));return box}
+
+function handle(it,msg){if(it.k==='ask'||it.k==='pos'){toast(msg+'.',null);return}
+ const L=live(),i=L.findIndex(x=>x.id===it.id);S.done.push(it.id);const next=live()[Math.min(i,live().length-1)];S.open=next?next.id:null;S.act=0;if(next)S.lens=next.k;render();
+ toast(`${msg}. ${live().length} left.`,()=>{S.done=S.done.filter(x=>x!==it.id);S.open=it.id;S.lens=it.k;render();$('open').focus()});$('open').focus()}
+function toast(t,undo){clearTimeout(undoT);$('toastT').textContent=t;$('undo').hidden=!undo;$('undo').onclick=()=>{undo();$('toast').classList.remove('on')};$('toast').classList.add('on');undoT=setTimeout(()=>$('toast').classList.remove('on'),7000)}
+
+function openAsk(m,e,lens){const K=M[m],s=series(m,e),last=s[W-1];
+ asked={id:'ask',k:lens==='pos'?'pos':'ask',m,e,t:last.v==null?`${e}'s ${K.n.toLowerCase()} for W12 is incomplete`:`${e}'s ${K.n.toLowerCase()} is ${K.f(last.v)} in W12, ${pc(last.pct)} ${last.pct>=1?'better':'worse'} than target`};
+ S.open='ask';S.lens=lens||'all';S.act=0;render(true)}
+$('ask').onsubmit=ev=>{ev.preventDefault();const t=$('q').value.trim();if(!t)return;const c=understand(t);if(!c.metric&&!c.who){$('reply').textContent=HELP;return}
+ const it=cur(),m=c.metric||it?.m||'response',e=c.who||it?.e||ORG;if(c.chart&&TYPES[c.chart])S.chart=c.chart;openAsk(m,e,c.lens);$('q').value='';
+ $('reply').textContent=`Showing ${M[m].n.toLowerCase()} for ${e}${c.lens?', '+LENS[c.lens].toLowerCase()+' weeks picked out':''}.`};
+let rz=0,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(innerWidth-lastW)>40){lastW=innerWidth;render()}},200)});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
+render();
+}
+</script>
+</body>
+</html>

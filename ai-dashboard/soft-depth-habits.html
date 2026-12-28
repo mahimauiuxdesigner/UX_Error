@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habits, soft UI depth</title>
+<meta name="claude:search" content="A habit tracker app's three phone screens rebuilt in soft UI depth: a start screen with raised percentage bubbles, a home screen with day chips, a pressed-in health tracker bar chart and visit cards, and a health experiments list. One lilac material, elements raised out of it or pressed into it, a near-black accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+:root{
+ --bg:#E8E2F4;--hi:rgba(255,255,255,.92);--lo:rgba(146,124,196,.42);--ink:#17151d;--ink2:#4a4558;--ink3:#6b6680;
+ --up:-7px -7px 16px var(--hi),8px 8px 18px var(--lo);
+ --up-s:-4px -4px 9px var(--hi),4px 4px 10px var(--lo);
+ --in:inset 5px 5px 10px var(--lo),inset -5px -5px 10px var(--hi);
+ --in-s:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi);
+ --dark:#141318;--dark-up:-5px -5px 12px var(--hi),7px 8px 16px rgba(60,40,110,.45);
+}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:radial-gradient(120% 90% at 50% 0%,#efe9fb,#dcd2f2);color:var(--ink);font:14px/1.4 'Outfit',system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:34px;padding:34px 20px 20px;flex-wrap:wrap;zoom:var(--z,1)}
+.note{text-align:center;font-size:12px;color:var(--ink3);padding:4px 20px 24px}
+/* phone */
+.phone{width:372px;padding:10px;border-radius:58px;background:#1b1a20;box-shadow:0 0 0 2px #2c2a33,0 40px 70px rgba(70,45,130,.35),0 8px 18px rgba(70,45,130,.25);flex:none}
+.phone:nth-child(odd){margin-top:46px}
+.scr{position:relative;height:780px;border-radius:48px;overflow:hidden;background:var(--bg)}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:15px 30px 0;font-size:14px;font-weight:600;height:46px}
+.sb .isl{position:absolute;left:50%;top:11px;width:110px;height:32px;margin-left:-55px;border-radius:20px;background:#0d0d10}
+.sb i{display:flex;gap:5px;align-items:center}.sb svg{height:11px}
+.home-ind{position:absolute;left:50%;bottom:8px;width:120px;height:5px;margin-left:-60px;border-radius:3px;background:var(--ink);opacity:.85}
+/* soft primitives */
+.up{box-shadow:var(--up)}.in{box-shadow:var(--in)}
+.rb{display:grid;place-items:center;border-radius:50%;box-shadow:var(--up-s);background:var(--bg);transition:box-shadow .18s}
+.rb:active,.rb[aria-pressed=true]{box-shadow:var(--in-s)}
+.rb svg{width:20px;height:20px}
+/* screen 1 */
+.s1{background:radial-gradient(130% 80% at 30% 20%,#d9c8f6,#c7aef0 70%);--hi:rgba(250,244,255,.75);--lo:rgba(104,64,170,.45)}
+.s1 .rings{position:absolute;inset:0;pointer-events:none}
+.bub{position:absolute;display:grid;place-items:center;border-radius:50%;font-size:19px;font-weight:500;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.bub::after{content:'';position:absolute;inset:7px;border-radius:50%;box-shadow:var(--in-s);opacity:.6}
+.bub span{position:relative;z-index:1}
+.bub:active{transform:scale(.96)}
+.b45{left:52px;top:110px;width:76px;height:76px;background:#f7e9a6;box-shadow:-6px -6px 14px rgba(255,250,220,.75),8px 9px 18px rgba(104,64,170,.45)}
+.b30{right:26px;top:200px;width:72px;height:72px;background:#f6d3c0;box-shadow:-6px -6px 14px rgba(255,240,230,.7),8px 9px 18px rgba(104,64,170,.45)}
+.b15{left:118px;top:318px;width:68px;height:68px;background:#c9ecde;box-shadow:-6px -6px 14px rgba(235,255,248,.7),8px 9px 18px rgba(104,64,170,.45)}
+.flower{position:absolute;left:44px;top:280px;width:62px;height:62px;filter:drop-shadow(-3px -3px 4px rgba(250,244,255,.8)) drop-shadow(4px 4px 6px rgba(104,64,170,.4))}
+.ticks{position:absolute;left:24px;right:24px;top:388px;height:70px;display:flex;align-items:flex-end;justify-content:space-between}
+.ticks i{width:3px;border-radius:2px;background:rgba(255,255,255,.75);box-shadow:1px 1px 2px rgba(104,64,170,.35)}
+.s1 h2{position:absolute;left:26px;bottom:62px;font-size:31px;font-weight:300;line-height:1.08;color:#fff;text-shadow:1px 2px 4px rgba(104,64,170,.35)}
+.go1{position:absolute;right:24px;bottom:66px;width:66px;height:66px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;box-shadow:-5px -5px 12px rgba(250,244,255,.6),8px 9px 18px rgba(60,30,110,.5);transition:box-shadow .18s,transform .18s}
+.go1:active{transform:scale(.97);box-shadow:inset 4px 4px 8px #000,inset -3px -3px 6px #2c2a33}
+.go1 svg{width:22px;height:22px}
+/* screen 2 */
+.pad{padding:0 22px}
+.hdr{display:flex;align-items:center;gap:10px;margin-top:12px}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:18px;background:#f2d9a8;box-shadow:var(--up-s);border:3px solid var(--bg)}
+.hi{flex:1}.hi b{display:block;font-size:19px;font-weight:500}.hi span{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2)}
+.hi svg{width:13px;height:13px}
+.hdr .rb{width:46px;height:46px;position:relative}
+.dot{position:absolute;top:12px;right:13px;width:7px;height:7px;border-radius:50%;background:#e2533d;box-shadow:0 0 0 2px var(--bg)}
+h1{font-size:33px;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:18px 0 16px}
+.days{display:flex;gap:9px}
+.day{width:42px;height:50px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;font-size:13px;font-weight:500;box-shadow:var(--up-s);background:var(--bg);overflow:hidden;position:relative;transition:box-shadow .18s}
+.day small{position:absolute;top:0;left:0;right:0;height:15px;font-size:8.5px;font-weight:600;display:grid;place-items:center;letter-spacing:.04em}
+.day[aria-pressed=true]{box-shadow:var(--in-s)}
+.day .em{font-size:11px;line-height:1}
+.card{border-radius:26px;background:var(--bg);box-shadow:var(--up);position:relative}
+.tracker{margin-top:20px;padding:16px 16px 12px;background:linear-gradient(160deg,#ddd0f5,#d6c7f2)}
+.row{display:flex;align-items:center;gap:8px}.row b{font-weight:400;font-size:15px;flex:1}
+.row svg.h{width:17px;height:17px}
+.tracker .rb{width:32px;height:32px;background:#d8caf3}.tracker .rb svg{width:15px;height:15px}
+.bars{display:flex;justify-content:space-between;align-items:flex-end;height:150px;margin-top:12px;padding:0 2px}
+.bar{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;color:var(--ink2)}
+.bar .p{width:46px;border-radius:24px;box-shadow:var(--in);background:repeating-linear-gradient(135deg,rgba(23,21,29,.62) 0 1.4px,transparent 1.4px 5px),#d8caf3;transition:height .5s cubic-bezier(.3,1.3,.5,1),box-shadow .2s}
+.bar[aria-pressed=true] .p{background:var(--dark);box-shadow:var(--dark-up)}
+.bar[aria-pressed=true]{color:var(--ink)}
+.bar .val{font-size:12px;color:var(--ink);height:0;overflow:visible;transform:translateY(-6px);opacity:0;transition:opacity .2s}.bar[aria-pressed=true] .val{opacity:1}
+.visit{margin:18px -22px 0;padding:16px 22px 120px;border-radius:30px 30px 0 0;background:var(--bg);box-shadow:0 -6px 16px var(--hi),0 -2px 10px rgba(146,124,196,.18)}
+.visit .row b{font-size:19px}.visit .row button{width:30px;height:30px;display:grid;place-items:center;border-radius:9px}.visit .row button:active{box-shadow:var(--in-s)}
+.visit .row svg{width:18px;height:18px}
+.vc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.vcard{height:128px;border-radius:24px;padding:14px;font-size:13.5px;display:flex;flex-direction:column;box-shadow:var(--up);text-align:left}
+.vcard.blue{background:#dfe6f7;--hi:rgba(255,255,255,.95)}.vcard.pink{background:#eedfec}
+.vcard small{font-size:11px;margin-top:auto}.vcard b{font-weight:500;font-size:16px}
+.vcard .arr{margin-top:auto;align-self:flex-end;width:22px;height:22px}
+.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:24px;background:var(--bg);box-shadow:var(--up)}
+.dock button{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;transition:background .2s,box-shadow .2s,color .2s}
+.dock button[aria-pressed=true]{background:var(--dark);color:#fff;box-shadow:var(--dark-up)}
+.dock svg{width:23px;height:23px}
+/* screen 3 */
+.top3{display:flex;align-items:center;gap:16px;margin-top:12px}
+.top3 .rb{width:44px;height:44px}.top3 b{font-size:18px;font-weight:500}
+.lbl{font-size:15px;margin:18px 0 10px}
+.feat{padding:22px 18px;background:linear-gradient(150deg,#ddd0f5,#d3c3f1);min-height:122px}
+.feat p{font-size:11.5px;color:var(--ink2);max-width:62%}
+.feat p em{font-style:normal;background:var(--dark);color:#fff;border-radius:6px;padding:0 5px;font-size:10px}
+.feat h3{font-size:17px;font-weight:400;margin-top:14px;line-height:1.2}.feat h3 b{font-weight:600}
+.feat .rb{position:absolute;right:16px;top:20px;width:42px;height:42px;background:#fbf9ff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ex{height:122px;padding:14px;border-radius:24px;box-shadow:var(--up);display:flex;flex-direction:column;font-size:12.5px;position:relative;text-align:left}
+.ex.mint{background:#d8ecea}.ex.sand{background:#ebe5d8}
+.ex small{font-size:10px;margin-top:auto}.ex b{font-size:15px;font-weight:500}
+.ex .rb{position:absolute;right:12px;bottom:14px;width:36px;height:36px;background:#fbfaff}.ex .rb svg{width:15px;height:15px}
+.list{display:flex;flex-direction:column;gap:10px}
+.li{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:18px;box-shadow:var(--up-s);background:var(--bg);text-align:left;transition:box-shadow .18s}
+.li:active{box-shadow:var(--in-s)}
+.th{width:44px;height:44px;border-radius:12px;box-shadow:var(--in-s);display:grid;place-items:center;flex:none}.th svg{width:24px;height:24px}
+.li div{flex:1}.li b{display:block;font-weight:500;font-size:13.5px}.li span{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink3)}.li span svg{width:11px;height:11px}
+.li>svg{width:16px;height:16px}
+.li .th svg{width:24px;height:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+
+ <!-- 1 · start -->
+ <section class="phone" aria-label="Start screen">
+  <div class="scr s1">
+   <div class="sb"><span>9:41</span><span class="isl"></span><i><svg viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.3.9 5.8 2.4l1.1-1.2A9.6 9.6 0 008 .6 9.6 9.6 0 001.1 3.4l1.1 1.2A8 8 0 018 2.2zm0 3.2c1.4 0 2.6.5 3.5 1.4l1.1-1.2A6.5 6.5 0 008 3.8a6.5 6.5 0 00-4.6 1.8l1.1 1.2c.9-.9 2.1-1.4 3.5-1.4zM8 8.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg><svg viewBox="0 0 27 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3"/><rect x="2" y="2" width="20" height="8" rx="1.8" fill="currentColor"/><path d="M25 4v4" stroke-width="1.5"/></svg></i></div>
+   <svg class="rings" viewBox="0 0 352 780" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"><ellipse cx="150" cy="210" rx="135" ry="240"/><ellipse cx="190" cy="380" rx="150" ry="170"/><ellipse cx="110" cy="250" rx="95" ry="55"/><ellipse cx="230" cy="250" rx="52" ry="82"/><circle cx="150" cy="370" r="150" stroke-opacity=".5"/></svg>
+   <button class="bub b45" type="button" aria-label="45 percent"><span>45%</span></button>
+   <button class="bub b30" type="button" aria-label="30 percent"><span>30%</span></button>
+   <button class="bub b15" type="button" aria-label="15 percent"><span>15%</span></button>
+   <svg class="flower" viewBox="0 0 60 60" aria-hidden="true"><g fill="#efe4ff" stroke="#fff" stroke-width="1.2"><path d="M30 30C24 20 24 10 30 4c6 6 6 16 0 26z"/><path d="M30 30C24 20 24 10 30 4c6 6 6 16 0 26z" transform="rotate(60 30 30)"/><path d="M30 30C24 20 24 10 30 4c6 6 6 16 0 26z" transform="rotate(120 30 30)"/><path d="M30 30C24 20 24 10 30 4c6 6 6 16 0 26z" transform="rotate(180 30 30)"/><path d="M30 30C24 20 24 10 30 4c6 6 6 16 0 26z" transform="rotate(240 30 30)"/><path d="M30 30C24 20 24 10 30 4c6 6 6 16 0 26z" transform="rotate(300 30 30)"/></g></svg>
+   <div class="ticks" id="ticks" aria-hidden="true"></div>
+   <h2>Start your<br>journey with<br>intention.</h2>
+   <button class="go1" type="button" aria-label="Get started"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l5 5-5 5M13 7l5 5-5 5"/></svg></button>
+   <span class="home-ind" style="background:#fff"></span>
+  </div>
+ </section>
+
+ <!-- 2 · home -->
+ <section class="phone" aria-label="Home screen">
+  <div class="scr">
+   <div class="sb"><span>9:41</span><span class="isl"></span><i><svg viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 27 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3"/><rect x="2" y="2" width="20" height="8" rx="1.8" fill="currentColor"/></svg></i></div>
+   <div class="pad">
+    <div class="hdr">
+     <span class="av" aria-hidden="true">S</span>
+     <div class="hi"><b>Hello, Sophia!</b><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>26 May, 2025<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></span></div>
+     <button class="rb" type="button" aria-label="Notifications, 1 new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg><span class="dot"></span></button>
+     <button class="rb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8h12M9 12h9M6 16h12"/></svg></button>
+    </div>
+    <h1>Tracking Your<br>Habits</h1>
+    <div class="days" id="days" role="group" aria-label="Day"></div>
+    <div class="card tracker">
+     <div class="row"><svg class="h" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg><b>Health Tracker</b><button class="rb" type="button" aria-label="Open health tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div>
+     <div class="bars" id="bars" role="group" aria-label="Habit score by day"></div>
+    </div>
+    <div class="visit">
+     <div class="row"><b>Visit type</b><button type="button" aria-label="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg></button><button type="button" aria-label="Sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h14"/></svg></button></div>
+     <div class="vc">
+      <button class="vcard blue" type="button"><span>Health<br>Measurements</span><small>Time</small><b>6:1PM</b></button>
+      <button class="vcard pink" type="button"><span>Meds<br>Supplement's</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18L18 6M9 6h9v9"/></svg></button>
+     </div>
+    </div>
+   </div>
+   <nav class="dock" aria-label="Tabs"><button type="button" aria-pressed="true" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 01-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 014 19.5z"/></svg></button><button type="button" aria-pressed="false" aria-label="All habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button></nav>
+   <span class="home-ind"></span>
+  </div>
+ </section>
+
+ <!-- 3 · experiments -->
+ <section class="phone" aria-label="Health experiments screen">
+  <div class="scr">
+   <div class="sb"><span>9:41</span><span class="isl"></span><i><svg viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 27 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="23" height="11" rx="3"/><rect x="2" y="2" width="20" height="8" rx="1.8" fill="currentColor"/></svg></i></div>
+   <div class="pad">
+    <div class="top3"><button class="rb" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b>Health experiments</b></div>
+    <p class="lbl">Featured experiments</p>
+    <div class="card feat"><p>Your <em>health</em> your rules.Create and follow your own experiments.</p><h3>Personal <b>Health</b><br><b>Experiments!</b></h3><button class="rb" type="button" aria-label="Open personal health experiments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div>
+    <div class="pair">
+     <div class="ex mint"><span>Make space<br>for quiet alone</span><small>14 days</small><b>6:1PM</b><button class="rb" type="button" aria-label="Open make space for quiet alone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div>
+     <div class="ex sand"><span>Note down<br>something you like</span><small>14 days</small><b>6:1PM</b><button class="rb" type="button" aria-label="Open note down something you like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div>
+    </div>
+    <p class="lbl">Popular experiments</p>
+    <div class="list" id="list"></div>
+   </div>
+   <span class="home-ind"></span>
+  </div>
+ </section>
+</main>
+<p class="note">Soft UI depth study of a habit tracker app, based on a shared reference screen. Photos replaced with drawn icons. Tap the days, bars, tabs and buttons.</p>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+// fit the three phones to the window height
+const fit=()=>{const h=innerHeight,w=innerWidth;let z=Math.min(1,(h-40)/860);if(w<1240)z=Math.min(1,(w-20)/400);document.getElementById('stage').style.setProperty('--z',Math.max(.6,z).toFixed(3))};fit();addEventListener('resize',fit);
+// screen 1 waveform: taller in the middle
+const tk=$('ticks');for(let i=0;i<34;i++){const d=Math.abs(i-17)/17,h=8+Math.round((1-d*d)*52*(.75+.25*Math.sin(i*1.7)));const t=mk('i');t.style.height=h+'px';tk.append(t)}
+// day chips
+const DAYS=[['MON',25,'#e8c6f2','🙂'],['TUE',26,'#f4c4cf',''],['',27,'#f2efcf',''],['',28,'#d9efe0',''],['',29,'#dfe1f6',''],['',30,'#f0dff2','']];
+let day=0;function days(){$('days').replaceChildren(...DAYS.map(([n,d,c,em],i)=>{const b=mk('button',null,'day');b.type='button';b.setAttribute('aria-pressed',i===day);b.setAttribute('aria-label',`${n||'Day'} ${d} May`);
+ if(n){const s=mk('small',n);s.style.background=c;b.append(s);if(em)b.append(mk('span',em,'em'));b.append(String(d))}else{b.style.background=`linear-gradient(${c},var(--bg) 80%)`}
+ b.onclick=()=>{day=i;days()};return b}))}days();
+// health tracker bars: pressed-in pills; the picked day lifts out in ink
+const V=[['Mon',62],['Tue',86],['Wed',72],['Thu',52],['Fri',92]];let pick=1;
+function bars(){$('bars').replaceChildren(...V.map(([d,v],i)=>{const b=mk('button',null,'bar');b.type='button';b.setAttribute('aria-pressed',i===pick);b.setAttribute('aria-label',`${d}: ${v}%`);
+ const val=mk('span',v+'%','val'),p=mk('span',null,'p');p.style.height=Math.round(v*1.22)+'px';b.append(val,p,d);b.onclick=()=>{pick=i;bars()};return b}))}bars();
+// dock
+document.querySelectorAll('.dock button').forEach(b=>b.onclick=()=>document.querySelectorAll('.dock button').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+// popular list, drawn icons instead of photos
+const ICON={detox:'<svg viewBox="0 0 24 24" fill="none" stroke="#17151d" stroke-width="1.5" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M4 4l16 16"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="#17151d" stroke-width="1.5" stroke-linejoin="round"><path d="M3 5.5C5.5 4.5 9 4.5 12 6.5c3-2 6.5-2 9-1V19c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6.5V20"/></svg>',
+ calm:'<svg viewBox="0 0 24 24" fill="none" stroke="#17151d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2"/><path d="M12 8.5v5M7 11l5 2.5 5-2.5M5 18c2-1.5 4.5-2 7-2s5 .5 7 2M8 20.5h8"/></svg>'};
+const L=[['Social Media Detox','detox','#efd9c9'],['Read a book before bed','book','#f1d6dc'],['Meditation','calm','#d9e6f1']];
+$('list').replaceChildren(...L.map(([t,ic,c])=>{const b=mk('button',null,'li');b.type='button';const th=mk('span',null,'th');th.style.background=c;th.innerHTML=ICON[ic];const d=mk('div');d.append(mk('b',t));const s=mk('span');s.innerHTML='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6" cy="6" r="4.8"/><path d="M6 3.5V6l1.8 1"/></svg>';s.append('10:00, Fri  ·  30 mints');d.append(s);
+ b.append(th,d);b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>');return b}));
+}
+</script>
+</body>
+</html>

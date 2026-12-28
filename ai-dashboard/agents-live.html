@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agents, live</title>
+<meta name="claude:search" content="Live monitoring dashboard for AI agents in soft UI. The product is a set of pressed-in areas; each agent is a raised orb in the area it is working in, linked to the employee who commanded it. A token meter shows how much of today's budget is left, when it runs out at the current rate and when it resets. The owner can pause any agent for a set time, make one agent the priority, and pause all the others so the important task finishes before tokens run out. Only the three busiest people get a face; everyone else is behind a +N orb.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500&family=Red+Hat+Text:wght@400;500&display=swap">
+<style>
+/* soft UI: one surface colour, depth only from light and shadow. Tomato means one thing: the token deadline,
+   and the agent you gave priority to beat it. */
+:root{color-scheme:light dark;--bg:light-dark(#E3E5E9,#1B1D20);--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.05));--lo:light-dark(rgba(36,40,50,.2),rgba(0,0,0,.62));
+ --ink:light-dark(#16181B,#F1F2F4);--mute:light-dark(#5A5E67,#9195A0);--dim:light-dark(#9a9ea8,#4c5058);--line:light-dark(rgba(22,24,27,.22),rgba(241,242,244,.2));
+ --accent:light-dark(#E4572E,#FF6B3D);--glow:light-dark(rgba(228,87,46,.35),rgba(255,107,61,.45));
+ --up:-10px -10px 22px var(--hi),12px 12px 26px var(--lo);--up2:-5px -5px 12px var(--hi),6px 6px 14px var(--lo);
+ --in:inset -6px -6px 14px var(--hi),inset 7px 7px 16px var(--lo);--in2:inset -3px -3px 8px var(--hi),inset 4px 4px 10px var(--lo)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1380px;margin:0 auto;padding:18px clamp(14px,2.6vw,32px) 32px}
+header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+h1{font:400 26px 'Red Hat Display';letter-spacing:-.02em;margin:0}
+.pill{display:flex;align-items:center;gap:9px;height:42px;padding:0 16px;border-radius:99px;box-shadow:var(--up2);font-size:14px;color:var(--mute);transition:box-shadow .2s}
+.pill[aria-pressed=true]{box-shadow:var(--in2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.75;animation:beat 1.8s ease-in-out infinite}.pill[aria-pressed=true] i{animation:none;opacity:.3}
+@keyframes beat{50%{opacity:.15}}
+.orb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--up2);color:var(--mute)}.orb svg{width:20px;height:20px}
+.nums{display:flex;gap:26px;margin-left:auto;align-items:baseline}
+.num b{font:300 30px 'Red Hat Display';letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:6px}.num span{color:var(--mute);font-size:14px}
+/* token meter */
+.tokens{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;margin-top:18px;padding:14px 20px;border-radius:28px;box-shadow:var(--up)}
+.tokens .big{font:300 34px 'Red Hat Display';letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}.tokens .big small{font-size:15px;color:var(--mute);margin-left:6px}
+.tokens .bar{height:14px;border-radius:99px;box-shadow:var(--in2);padding:3px}.tokens .bar i{display:block;height:100%;border-radius:99px;background:var(--ink);opacity:.75;transition:width .6s}
+.tokens.low .bar i{background:var(--accent);opacity:1;box-shadow:0 0 10px var(--glow)}
+.tokens p{grid-column:2;margin:0;font-size:14px;color:var(--mute)}.tokens.low p b{color:var(--accent);font-weight:500}
+.tokens .act{grid-row:1/3;grid-column:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{height:44px;padding:0 18px;border-radius:99px;box-shadow:var(--up2);color:var(--ink);font-size:14px;white-space:nowrap;transition:box-shadow .2s}
+.btn:active,.btn[aria-pressed=true]{box-shadow:var(--in2)}
+.btn.hot{background:var(--accent);color:#fff;box-shadow:0 0 18px var(--glow),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn.quiet{color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;margin-top:24px;align-items:start}
+/* the floor */
+.floor{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px}
+.people{display:flex;flex-direction:column;gap:16px;padding-top:6px}
+.person{display:grid;justify-items:center;gap:4px;text-align:center}
+.person .face{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--up2);font:400 19px 'Red Hat Display';transition:box-shadow .2s}
+.person[aria-pressed=true] .face{box-shadow:var(--in2)}
+.person b{font-weight:500;font-size:14px;line-height:1.2}.person span{font-size:12px;color:var(--mute);line-height:1.2}
+.person.off{opacity:.35}.person.me .face{box-shadow:var(--up2),inset 0 0 0 2px var(--ink)}
+.more{position:relative}.more .face{font:400 16px 'Red Hat Text';color:var(--mute)}
+.pop{position:absolute;left:calc(100% + 12px);top:-6px;z-index:10;width:270px;max-height:380px;overflow:auto;border-radius:26px;background:var(--bg);box-shadow:var(--up);padding:14px 10px 12px;text-align:left}
+.pop h3{font:500 14px 'Red Hat Text';margin:0 8px 8px}.pop .foot{font-size:12.5px;color:var(--mute);margin:10px 8px 0}
+.pop .who{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;width:100%;padding:7px 8px;border-radius:16px;text-align:left}
+.pop .who:hover,.pop .who[aria-pressed=true]{box-shadow:var(--in2)}
+.pop .who i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--up2);font-style:normal;font-size:13px}
+.pop .who b{font-weight:500;font-size:14px;display:block;line-height:1.2}.pop .who small{font-size:12px;color:var(--mute)}.pop .who em{font-style:normal;font-size:13px;color:var(--mute)}
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.area{position:relative;height:250px;border-radius:30px;box-shadow:var(--in);padding:16px 18px}
+.area b{display:block;font-weight:500;font-size:15px}.area span{font-size:13px;color:var(--mute)}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#agents{position:absolute;inset:0;pointer-events:none}#agents .agent{pointer-events:auto}
+.wire{fill:none;stroke:var(--line);stroke-width:1.3}.wire.pri{stroke:var(--accent);stroke-opacity:.6}.wire.hl{stroke:var(--ink);stroke-opacity:.6;stroke-width:1.8}.wire.off{opacity:.15}
+.dot{fill:var(--ink)}
+.agent{position:absolute;left:0;top:0;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:var(--up2);font:500 13px 'Red Hat Text';will-change:transform;transition:opacity .25s}
+.agent::before{content:'';position:absolute;inset:5px;border-radius:50%;border:1.6px dashed var(--dim);animation:spin 7s linear infinite;opacity:.9}
+.agent:not(.working):not(.priority)::before{display:none}
+.agent.priority{background:var(--accent);color:#fff;box-shadow:0 0 22px var(--glow),inset 0 2px 0 rgba(255,255,255,.3)}.agent.priority::before{border-color:rgba(255,255,255,.6)}
+.agent.paused{box-shadow:var(--in2);color:var(--mute);padding-top:9px}
+.agent.paused:not(.working)::before{display:block;content:'';inset:auto;top:11px;left:50%;width:9px;height:8px;margin-left:-4.5px;border:0;border-left:2.5px solid;border-right:2.5px solid;border-radius:0;animation:none;opacity:.8}
+.agent.blocked,.agent.stopped{box-shadow:var(--in2);color:var(--dim)}
+.agent.idle{box-shadow:none;color:var(--dim);border:1.5px dashed var(--dim)}
+.agent.done{color:var(--mute)}
+.agent.sel{outline:2px solid var(--ink);outline-offset:4px}
+.agent::after{content:attr(data-by);position:absolute;right:-6px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--bg);box-shadow:var(--up2);font:500 10.5px/20px 'Red Hat Text';color:var(--mute);text-align:center;letter-spacing:0}
+.agent.idle::after{display:none}
+.agent.off{opacity:.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.key{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:20px 0 0 132px}
+.key span{display:flex;align-items:center;gap:8px}.key i{width:18px;height:18px;border-radius:50%;box-shadow:var(--up2);font-style:normal;font-size:8px;letter-spacing:-1px;display:grid;place-items:center}
+.key .w{border:1.4px dashed var(--dim)}.key .p{background:var(--accent);box-shadow:0 0 10px var(--glow)}.key .z{box-shadow:var(--in2)}.key .i{box-shadow:none;border:1.4px dashed var(--dim)}
+/* right column */
+.card{border-radius:30px;box-shadow:var(--up);padding:20px 22px}
+.card .k{font-size:13px;color:var(--mute);margin:0}
+.card h2{font:400 22px/1.2 'Red Hat Display';letter-spacing:-.01em;margin:2px 0 10px}
+.card .task{font-size:16px;margin:0 0 12px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14px}.card dt{color:var(--mute)}.card dd{margin:0}
+.groove{height:12px;border-radius:99px;box-shadow:var(--in2);padding:3px;margin-bottom:14px}.groove i{display:block;height:100%;border-radius:99px;background:var(--ink);opacity:.75;transition:width .5s}
+.ctl{border-radius:22px;box-shadow:var(--in2);padding:14px 16px;margin-bottom:14px}
+.ctl h3{font:500 14px 'Red Hat Text';margin:0 0 10px}.ctl p{margin:0 0 12px;font-size:14px;color:var(--mute)}.ctl p b{color:var(--ink);font-weight:500}
+.ctl .row{display:flex;flex-wrap:wrap;gap:8px}.ctl .row+.row{margin-top:12px}
+.ctl .btn{height:38px;padding:0 14px;font-size:13.5px}
+.ctl .hint{font-size:13px;color:var(--mute);align-self:center;flex:1 1 140px;line-height:1.35}
+.hist{list-style:none;padding:0;margin:4px 0 0;font-size:13.5px;color:var(--mute);display:grid;gap:4px}.hist b{color:var(--ink);font-weight:500}
+.feedh{display:flex;align-items:center;gap:10px;margin:26px 4px 10px}.feedh h2{font:400 18px 'Red Hat Display';margin:0}.feedh span{font-size:13px;color:var(--mute)}
+#more{margin-left:auto;height:32px;padding:0 14px;border-radius:99px;box-shadow:var(--up2);font-size:13px;display:none}#more.on{display:block}
+.feed{list-style:none;margin:0;padding:10px;border-radius:28px;box-shadow:var(--in);max-height:420px;overflow:auto;scrollbar-width:thin}
+.feed li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:9px 10px;border-radius:16px;font-size:14px}
+.feed time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;padding-top:1px}
+.feed b{font-weight:500}.feed .where{color:var(--mute)}.feed li.warn b{color:var(--accent)}
+.feed li.new{animation:in .7s ease-out}@keyframes in{from{box-shadow:var(--up2)}}
+.note{font-size:12.5px;color:var(--mute);margin:16px 4px 0}
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.tokens{grid-template-columns:auto minmax(0,1fr)}.tokens p{grid-column:1/-1}.tokens .act{order:3;grid-row:auto;grid-column:1/-1;justify-content:flex-start}}
+@media(max-width:760px){.floor{grid-template-columns:minmax(0,1fr)}.people{flex-direction:row;gap:10px;padding:6px 0 12px}
+ .person{flex:none;width:62px}.pop{left:auto;right:-4px;top:calc(100% + 8px)}.areas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.area{height:210px;border-radius:26px}
+ .key{margin-left:0}.nums{margin-left:0;gap:18px}.num b{font-size:24px}.tokens{padding:14px 16px}.tokens .big{font-size:28px}.tokens .btn{white-space:normal;height:auto;min-height:44px;padding:10px 18px;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <h1>Agents</h1>
+  <button class="pill" id="live" type="button" aria-pressed="false"><i></i><span id="liveT">Live</span></button>
+  <button class="orb" id="theme" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" fill="currentColor"/></svg></button>
+  <div class="nums" id="nums" aria-live="polite"></div>
+ </header>
+ <section class="tokens" id="tokens" aria-label="Token budget for today"></section>
+ <div class="grid">
+  <section aria-labelledby="fh">
+   <h2 id="fh" class="vh">Where agents are working, and who commanded them</h2>
+   <div class="floor" id="floor">
+    <div class="people" id="people" role="group" aria-label="People giving commands"></div>
+    <div class="areas" id="areas"></div>
+    <svg id="wires" aria-hidden="true"><g id="wg"></g><g id="fx"></g></svg>
+    <div id="agents"></div>
+   </div>
+   <div class="key"><span><i class="w"></i>Working</span><span><i class="p"></i>Priority</span><span><i class="z">❚❚</i>Paused</span><span><i class="i"></i>Idle</span></div>
+  </section>
+  <aside>
+   <section class="card" id="detail" aria-live="polite"></section>
+   <div class="feedh"><h2>Live feed</h2><span id="fscope"></span><button id="more" type="button"></button></div>
+   <ol class="feed" id="feed" aria-label="Commands and events, newest first"></ol>
+   <p class="note">Sample data for a made-up company, simulated live (one minute every few seconds). Pausing or giving priority changes only this page.</p>
+  </aside>
+ </div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e},mk=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,pick=a=>a[Math.floor(Math.random()*a.length)];
+// ---- people: you (the owner) plus the people who have commanded agents today; 64 have access
+const ACCESS=64;
+const EMP=[['You','Owner'],['Priya','Support lead'],['Rohan','Engineer'],['Anika','Product'],['Meera','Sales ops'],['Dev','Engineer'],['Tara','Marketing'],['Kabir','Engineer'],['Isha','Support'],['Omar','Data analyst'],['Leela','Designer'],['Nikhil','Finance'],['Sana','Content'],['Farhan','QA lead'],['Zoya','Sales']].map(([n,r])=>({id:n.toLowerCase(),n,r}));
+const OTHERS=EMP.slice(1),wpick=()=>{const w=OTHERS.map((_,i)=>1/(i+1.4)),t=w.reduce((a,b)=>a+b);let x=Math.random()*t;for(let i=0;i<w.length;i++){x-=w[i];if(x<=0)return OTHERS[i]}return OTHERS[0]};
+const AREAS=['Checkout','Search','Onboarding','Billing','Support inbox','Mobile app','Docs','Analytics'];
+const ROLES={C:'Code',T:'Test',R:'Reply',D:'Data',W:'Writing',Q:'Review'};
+const RATE={C:1.6,T:1.1,R:.9,D:1.3,W:.8,Q:.6};// thousand tokens per minute while working
+const TASKS={Checkout:{C:['Fix coupon rounding in the cart total','Add a saved-card check to the pay step'],T:['Run the checkout tests on Safari'],Q:['Review the new delivery-date copy']},
+ Search:{C:['Tune typo tolerance for product names','Speed up the filters query'],T:['Test search on 200 sample queries'],D:['Find searches with no results this week']},
+ Onboarding:{W:['Rewrite the three welcome emails','Shorten the sign-up help text'],Q:['Check sign-up copy for tone'],T:['Test sign-up with Google accounts']},
+ Billing:{D:['Reconcile 23 failed invoices','List customers billed twice in March'],C:['Fix tax rounding on yearly plans']},
+ 'Support inbox':{R:['Draft replies to 14 refund tickets','Sort 60 new tickets by topic','Draft replies to 9 login complaints'],D:['Tag tickets that mention billing']},
+ 'Mobile app':{T:['Run the login tests on Android','Check the app on small screens'],C:['Fix the crash when opening orders offline']},
+ Docs:{W:['Update the API rate-limit page','Write release notes for 4.2'],Q:['Check the setup guide matches the app']},
+ Analytics:{D:['Rebuild the weekly revenue table','Compare trial sign-ups with last month'],C:['Fix the broken funnel chart']}};
+const BLOCK={C:'the test environment is down',T:'no test devices are free',R:'two tickets need a refund decision',D:'it has no access to the billing export',W:'another editor has the page locked',Q:'the change is still being edited'};
+const tasksFor=r=>AREAS.flatMap(a=>(TASKS[a][r]||[]).map(t=>({a,t})));
+const AG=[['C',1],['C',2],['C',3],['T',1],['T',2],['R',1],['R',2],['D',1],['D',2],['W',1],['Q',1],['T',3]].map(([r,i])=>({id:r+i,r,name:`${ROLES[r]} agent ${i}`,x:0,y:0,tx:0,ty:0,hist:[],used:0}));
+let clock=10*60+38,seq=0;const hm=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(Math.round(m)%60).padStart(2,'0')}`,E=id=>EMP.find(e=>e.id===id);
+AG.forEach(g=>{const o=pick(tasksFor(g.r));Object.assign(g,{area:o.a,task:o.t,by:wpick().id,at:clock-5-Math.floor(Math.random()*40),steps:3+Math.floor(Math.random()*4),done:Math.floor(Math.random()*3),status:'working'});g.used=Math.round((clock-g.at)*RATE[g.r]);g.hist.push({t:g.at,by:g.by,task:g.task,area:g.area})});
+// your own agent, on today's important task
+Object.assign(AG[2],{area:'Checkout',task:'Fix the payment failure before tonight’s sale',by:'you',steps:6,done:2});AG[2].hist=[{t:AG[2].at,by:'you',task:AG[2].task,area:'Checkout'}];
+Object.assign(AG[7],{status:'blocked',why:BLOCK.D});AG[11].status='idle';
+// ---- token budget for today (thousands)
+const BUDGET=2000,RESET=11*60+30;let left=430,warned={};
+const runs=g=>g.status==='working'||g.status==='priority',burn=()=>AG.filter(runs).reduce((a,g)=>a+RATE[g.r],0);
+let S={sel:'C3',emp:null,paused:false,hov:null},feed=[],held=[],hover=false;
+// ---- build the floor
+const nodes={},wires={},faces={},wells={};
+AREAS.forEach(a=>{const d=mk('div',null,'area');d.append(mk('b',a),mk('span',''));wells[a]=d;$('areas').append(d)});
+AG.forEach(g=>{const b=mk('button',g.id,'agent');b.type='button';b.onclick=()=>{S.sel=g.id;all()};b.onpointerenter=b.onfocus=()=>{S.hov=g.id;paint()};b.onpointerleave=b.onblur=()=>{S.hov=null;paint()};nodes[g.id]=b;$('agents').append(b);wires[g.id]=sv('path',{class:'wire'},$('wg'))});
+// people: you, then the three busiest, then +N for everyone else
+const choose=id=>{S.emp=S.emp===id?null:id;if(S.emp&&AG.find(a=>a.id===S.sel)?.by!==S.emp)S.sel=AG.find(a=>a.by===S.emp&&a.status!=='idle')?.id||S.sel;all()};
+const active=()=>OTHERS.map(e=>({e,n:AG.filter(g=>g.by===e.id&&g.status!=='idle').length,t:Math.max(0,...AG.filter(g=>g.by===e.id).map(g=>g.at))})).filter(x=>x.n).sort((a,b)=>b.n-a.n||b.t-a.t);
+let shown='',popOpen=false,pinned=false,closeT=0;
+function drawPeople(){const act=active(),top=['you',...act.slice(0,3).map(x=>x.e.id)];if(S.emp&&!top.includes(S.emp))top.push(S.emp);const rest=act.filter(x=>!top.includes(x.e.id)),key=top.join()+'|'+rest.length;
+ if(key!==shown){shown=key;const P=$('people');P.replaceChildren();for(const k in faces)delete faces[k];
+  top.forEach(id=>{const e=E(id),b=mk('button',null,'person'+(id==='you'?' me':''));b.type='button';b.append(mk('span',e.n[0],'face'),mk('b',e.n),mk('span',e.r));b.onclick=()=>choose(id);faces[id]=b;P.append(b)});
+  const m=mk('div',null,'more'),mb=mk('button',null,'person'),pop=mk('div',null,'pop');mb.type='button';mb.setAttribute('aria-controls','pop');pop.id='pop';
+  mb.append(mk('span','+'+rest.length,'face'),mk('b','Others'),mk('span',`${ACCESS} have access`));faces.more=mb;m.append(mb,pop);P.append(m);
+  const show=v=>{clearTimeout(closeT);popOpen=v;pop.hidden=!v;mb.setAttribute('aria-expanded',v);if(v)fillPop()};
+  m.onpointerenter=()=>show(true);m.onpointerleave=()=>{if(!pinned)closeT=setTimeout(()=>show(false),300)};
+  mb.onclick=()=>{pinned=!pinned||!popOpen;show(pinned)};m.addEventListener('focusin',()=>show(true));m.addEventListener('focusout',e=>{if(!m.contains(e.relatedTarget)){pinned=false;show(false)}});
+  m.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;show(false);mb.focus()}});show(popOpen);requestAnimationFrame(measure)}
+ for(const id in faces){if(id==='more')continue;const e=E(id),n=AG.filter(g=>g.by===id&&g.status!=='idle').length,b=faces[id];b.setAttribute('aria-pressed',S.emp===id);b.classList.toggle('off',!!S.emp&&S.emp!==id);b.querySelector('b').textContent=`${e.n} · ${n}`;b.setAttribute('aria-label',`${e.n}, ${e.r}, commanding ${n} agent${n===1?'':'s'}`)}
+ const mb=faces.more;mb.firstChild.textContent='+'+rest.length;mb.setAttribute('aria-label',`${rest.length} other people commanding agents. ${ACCESS} people have access. Show them.`);if(popOpen)fillPop()}
+function fillPop(){const act=active(),ids=Object.keys(faces),rest=act.filter(x=>!ids.includes(x.e.id)),pop=$('pop');pop.replaceChildren(mk('h3','Also commanding agents'));
+ if(!rest.length)pop.append(mk('p','No one else right now.','foot'));
+ rest.forEach(({e,n})=>{const b=mk('button',null,'who');b.type='button';b.setAttribute('aria-pressed',S.emp===e.id);const d=mk('span');d.append(mk('b',e.n),mk('small',e.r));b.append(mk('i',e.n[0]),d,mk('em',`${n} agent${n>1?'s':''}`));b.onclick=()=>{pinned=false;choose(e.id)};pop.append(b)});
+ pop.append(mk('p',`${ACCESS-act.length-1} more people have access with no agents running.`,'foot'))}
+// ---- geometry and motion
+let G={};function measure(){const f=$('floor').getBoundingClientRect();G.side=getComputedStyle($('floor')).gridTemplateColumns.split(' ').length>1;
+ G.face={};for(const id in faces){const r=faces[id].firstChild.getBoundingClientRect();G.face[id]={x:r.left-f.left+r.width/2,y:r.top-f.top+r.height/2,r:r.width/2}}
+ G.well={};AREAS.forEach(a=>{const r=wells[a].getBoundingClientRect();G.well[a]={x:r.left-f.left,y:r.top-f.top,w:r.width,h:r.height}});slots()}
+function slots(){if(!G.well)return;const by={};AG.forEach(g=>(by[g.area]??=[]).push(g));for(const a in by){const w=G.well[a],n=by[a].length;by[a].forEach((g,k)=>{const c=k%2,row=Math.floor(k/2),rows=Math.ceil(n/2);
+ g.tx=w.x+w.w*(c+1)/3+(n===1?w.w/6:0);g.ty=w.y+64+(w.h-84)*(row+.5)/Math.max(rows,2)})}}
+const path=g=>{const p=G.face?.[g.by]||G.face?.more;if(!p)return'';if(G.side)return`M${p.x+p.r+4},${p.y} C${p.x+140},${p.y} ${g.x-120},${g.y} ${g.x-27},${g.y}`;return`M${p.x},${p.y+p.r+4} C${p.x},${p.y+120} ${g.x},${g.y-110} ${g.x},${g.y-27}`};
+function frame(){AG.forEach(g=>{const dx=g.tx-g.x,dy=g.ty-g.y;if(Math.abs(dx)+Math.abs(dy)>.4){const k=calm?1:.1;g.x+=dx*k;g.y+=dy*k}else{g.x=g.tx;g.y=g.ty}
+ nodes[g.id].style.transform=`translate(${g.x}px,${g.y}px)`;wires[g.id].setAttribute('d',path(g))});requestAnimationFrame(frame)}
+function pulse(g){if(calm)return;const p=wires[g.id],d=sv('circle',{r:4,class:'dot'},$('fx')),t0=performance.now();
+ const step=now=>{const k=Math.min(1,(now-t0)/1000),pt=p.getPointAtLength(p.getTotalLength()*k);d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(step);else d.remove()};requestAnimationFrame(step)}
+// ---- paint
+const label=s=>({working:'working',priority:'priority, keeps running',paused:'paused',blocked:'blocked',stopped:'stopped, out of tokens',idle:'idle',done:'finished'}[s]);
+function paint(){drawPeople();AG.forEach(g=>{const off=S.emp&&g.by!==S.emp,b=nodes[g.id];b.className=`agent ${g.status}${S.sel===g.id?' sel':''}${off?' off':''}`;b.textContent=g.id;
+  b.setAttribute('aria-label',`${g.name}, ${label(g.status)}, in ${g.area}${g.status==='idle'?'':', commanded by '+E(g.by).n}`);b.dataset.by=E(g.by).n[0];
+  const show=g.status!=='idle'&&(g.status==='priority'||S.sel===g.id||S.hov===g.id||(S.emp&&g.by===S.emp)||g.flash>performance.now());
+  const w=wires[g.id];w.setAttribute('class',`wire${g.status==='priority'?' pri':''}${S.sel===g.id||S.hov===g.id||(S.emp&&g.by===S.emp)?' hl':''}${off?' off':''}`);w.style.display=show?'':'none'});
+ AREAS.forEach(a=>{const here=AG.filter(g=>g.area===a&&g.status!=='idle'),pz=here.filter(g=>g.status==='paused').length;wells[a].lastChild.textContent=here.length?`${here.length} agent${here.length>1?'s':''}${pz?` · ${pz} paused`:''}`:'Quiet'});
+ const c=s=>AG.filter(g=>g.status===s).length,num=(v,l)=>{const d=mk('div',null,'num');d.append(mk('b',String(v)),mk('span',l));return d};
+ $('nums').replaceChildren(num(c('working')+c('priority'),'working'),num(c('paused'),'paused'),num(c('idle')+c('done'),'idle'),num(hm(clock),'now'));tokens()}
+// token meter: what is left, when it runs out at this rate, and the one action that matters when it is close
+function tokens(){const T=$('tokens'),rate=burn(),mins=rate?left/rate:Infinity,out=clock+mins,low=out<RESET&&left>0,pct=Math.max(0,left/BUDGET*100),pri=AG.find(g=>g.status==='priority'),paused=AG.filter(g=>g.status==='paused').length,others=AG.filter(g=>g.status==='working').length;
+ T.classList.toggle('low',low||left<=0);T.replaceChildren();const big=mk('div',null,'big');big.append(`${Math.round(pct)}%`,mk('small','tokens left'));const bar=mk('div',null,'bar'),i=mk('i');i.style.width=pct+'%';bar.append(i);
+ const p=mk('p');if(left<=0)p.append(mk('b','Out of tokens.'),` Agents have stopped until the reset at ${hm(RESET)}.`);
+ else if(low)p.append(mk('b',`Runs out at ${hm(out)}, ${Math.round(RESET-out)} min before the reset at ${hm(RESET)}.`),` ${Math.round(left)}k left, ${rate.toFixed(1)}k a minute across ${AG.filter(runs).length} agents.`);
+ else p.append(`${Math.round(left)}k left at ${rate.toFixed(1)}k a minute. Lasts until the reset at ${hm(RESET)}.`);
+ const act=mk('div',null,'act');
+ if(pri&&others){const b=mk('button',`Pause the other ${others} until ${hm(RESET)}`,'btn hot');b.type='button';b.onclick=()=>pauseAll(pri);act.append(b)}
+ else if(!pri&&low){const b=mk('button','Pick a priority agent','btn hot');b.type='button';b.onclick=()=>{S.sel=AG.find(g=>g.by==='you'&&g.status!=='idle')?.id||S.sel;all();$('detail').querySelector('.pri-btn')?.focus()};act.append(b)}
+ if(paused){const b=mk('button',`Resume ${paused} paused`,'btn quiet');b.type='button';b.onclick=resumeAll;act.append(b)}
+ T.append(big,bar,act,p)}
+// ---- owner controls
+function pause(g,until,quiet){g.prev=g.status==='priority'?'priority':'working';g.status='paused';g.until=until;if(!quiet)log({k:'you',by:g.by,txt:[mk('b','You'),` paused ${g.id} until ${hm(until)}`],a:g.area})}
+function resume(g,why){g.status=g.prev==='priority'?'priority':'working';g.until=null;log({k:'you',by:g.by,txt:[mk('b',g.id),` resumed ${why}`],a:g.area})}
+function pauseAll(pri){const list=AG.filter(g=>g.status==='working');list.forEach(g=>pause(g,RESET,true));log({k:'you',by:'you',txt:[mk('b','You'),` paused ${list.length} agents until ${hm(RESET)} so ${pri.id} can finish`],a:pri.area});all()}
+function resumeAll(){const list=AG.filter(g=>g.status==='paused');list.forEach(g=>{g.status=g.prev==='priority'?'priority':'working';g.until=null});log({k:'you',by:'you',txt:[mk('b','You'),` resumed ${list.length} agents`],a:'all areas'});all()}
+function setPriority(g,on){AG.forEach(x=>{if(x!==g){if(x.status==='priority')x.status='working';if(x.prev==='priority')x.prev='working'}});
+ if(on){g.until=null;g.status='priority';log({k:'warn',by:g.by,txt:[mk('b','You'),` gave ${g.id} priority: ${g.task}`],a:g.area})}else{g.status='working';log({k:'you',by:g.by,txt:[mk('b','You'),` removed priority from ${g.id}`],a:g.area})}all()}
+function detail(){const g=AG.find(a=>a.id===S.sel),D=$('detail');D.replaceChildren();const e=E(g.by);
+ D.append(mk('p',`${ROLES[g.r]} agent · ${g.area}`,'k'),mk('h2',g.name));
+ if(g.status==='idle'){D.append(mk('p','Idle. It finished its last task and is waiting for a command.','task'))}
+ else{D.append(mk('p',g.task,'task'));const dl=mk('dl');
+  [['Commanded by',g.by==='you'?`You, at ${hm(g.at)}`:`${e.n}, ${e.r.toLowerCase()}, at ${hm(g.at)}`],['Status',g.status==='paused'?`Paused until ${hm(g.until)}`:g.status==='blocked'?'Blocked: '+g.why:g.status==='stopped'?'Stopped: out of tokens':g.status==='priority'?'Priority: keeps running':g.status==='done'?'Finished':'Working'],['Progress',`${g.done} of ${g.steps} steps`],['Tokens',`${Math.round(g.used)}k used · ${RATE[g.r]}k a minute`]].forEach(([a,b])=>dl.append(mk('dt',a),mk('dd',b)));
+  const gr=mk('div',null,'groove'),i=mk('i');i.style.width=Math.max(4,100*g.done/g.steps)+'%';gr.append(i);D.append(dl,gr)}
+ // owner controls: pause for a while, or make it the one that keeps running
+ if(['working','priority','paused','blocked'].includes(g.status)){const c=mk('div',null,'ctl');
+  if(g.status==='paused'){c.append(mk('h3','Paused'));const p=mk('p');p.append('It uses no tokens and picks up where it stopped at ',mk('b',hm(g.until)),'.');c.append(p);const r=mk('div',null,'row');
+   const a=mk('button','Resume now','btn');a.type='button';a.onclick=()=>{resume(g,'by you');all()};r.append(a);
+   if(g.until<RESET){const x=mk('button','15 min more','btn quiet');x.type='button';x.onclick=()=>{g.until=Math.min(RESET,g.until+15);log({k:'you',by:g.by,txt:[mk('b','You'),` kept ${g.id} paused until ${hm(g.until)}`],a:g.area});all()};r.append(x)}c.append(r)}
+  else{c.append(mk('h3','Pause this agent'));const r=mk('div',null,'row');[[15,'15 min'],[30,'30 min'],[60,'1 hour'],[0,`Until ${hm(RESET)}`]].forEach(([m,l])=>{const b=mk('button',l,'btn');b.type='button';b.onclick=()=>{pause(g,m?Math.min(RESET,clock+m):RESET);all()};r.append(b)});c.append(r)}
+  const r2=mk('div',null,'row'),on=g.status==='priority',pb=mk('button',on?'Remove priority':'Make priority','btn pri-btn'+(on?' quiet':' hot'));pb.type='button';pb.onclick=()=>setPriority(g,!on);
+  r2.append(pb,mk('span',on?'It keeps running when tokens are low.':'Keeps it running, then you can pause the rest in one step.','hint'));c.append(r2);D.append(c)}
+ D.append(mk('p','Recent commands','k'));const h=mk('ul',null,'hist');g.hist.slice(-3).reverse().forEach(x=>{const li=mk('li');li.append(`${hm(x.t)} `,mk('b',E(x.by).n),` → ${x.task}`);h.append(li)});D.append(h)}
+// ---- feed: stays still while you read it
+function log(it){it.t=clock;it.id=++seq;if(S.paused||hover){held.unshift(it);more()}else{feed.unshift(it);feed=feed.slice(0,60);drawFeed([it.id])}}
+function flush(){if(!held.length)return;const ids=held.map(h=>h.id);feed=[...held,...feed].slice(0,60);held=[];more();drawFeed(ids)}
+function more(){$('more').textContent=`${held.length} new`;$('more').classList.toggle('on',held.length>0)}
+$('more').onclick=flush;$('feed').addEventListener('pointerenter',()=>hover=true);$('feed').addEventListener('pointerleave',()=>{hover=false;if(!S.paused)flush()});
+function drawFeed(fresh=[]){$('feed').replaceChildren(...feed.filter(f=>!S.emp||f.by===S.emp).map(f=>{const li=mk('li',null,(f.k==='warn'?'warn':'')+(fresh.includes(f.id)?' new':''));const d=mk('div');d.append(...f.txt,mk('span',` · ${f.a}`,'where'));li.append(mk('time',hm(f.t)),d);return li}));$('fscope').textContent=S.emp?`${E(S.emp).n}'s agents`:''}
+// ---- one simulated minute
+function tick(){clock++;
+ // tokens: spend, warn at 20% and 10%, stop everything at zero, refill at the reset
+ const spend=burn();AG.forEach(g=>{if(runs(g))g.used+=RATE[g.r]});left=Math.max(0,left-spend);
+ for(const t of[20,10])if(left/BUDGET*100<=t&&!warned[t]){warned[t]=1;log({k:'warn',by:null,txt:[mk('b',`Tokens at ${t}%`),`: about ${Math.round(left/Math.max(spend,.1))} min left at this rate`],a:'all areas'})}
+ if(left<=0&&!warned[0]){warned[0]=1;AG.forEach(g=>{if(runs(g)){g.prev=g.status;g.status='stopped'}});log({k:'warn',by:null,txt:[mk('b','Out of tokens'),`: agents stopped until ${hm(RESET)}`],a:'all areas'})}
+ if(clock>=RESET&&!warned.r){warned.r=1;left=BUDGET;AG.forEach(g=>{if(g.status==='stopped'||g.status==='paused'){g.status=g.prev==='priority'?'priority':'working';g.until=null}});log({k:'you',by:null,txt:[mk('b','Tokens reset'),': agents are running again'],a:'all areas'})}
+ AG.forEach(g=>{if(g.status==='paused'&&clock>=g.until)resume(g,'after its pause')});
+ const r=Math.random(),free=AG.filter(g=>g.status==='idle'||g.status==='done'),working=AG.filter(g=>g.status==='working'),busy=AG.filter(runs);
+ if(left>0&&free.length&&r<.36){const g=pick(free),e=wpick(),o=pick(tasksFor(g.r).filter(x=>x.t!==g.task));Object.assign(g,{area:o.a,task:o.t,by:e.id,at:clock,steps:3+Math.floor(Math.random()*4),done:0,status:'working',used:0});g.hist.push({t:clock,by:e.id,task:o.t,area:o.a});slots();
+  g.flash=performance.now()+2600;setTimeout(()=>paint(),2700);log({k:'cmd',by:e.id,txt:[mk('b',e.n),` → ${g.id}: ${o.t}`],a:o.a});setTimeout(()=>pulse(g),60)}
+ else if(r<.42&&working.length){const g=pick(working);g.status='blocked';g.why=BLOCK[g.r];log({k:'bl',by:g.by,txt:[mk('b',g.id),` is blocked: ${g.why}`],a:g.area})}
+ else if(r<.5&&left>0&&AG.some(g=>g.status==='blocked')){const g=pick(AG.filter(x=>x.status==='blocked'));g.status='working';log({k:'ub',by:g.by,txt:[mk('b',g.id),' is working again'],a:g.area})}
+ else if(busy.length){const g=pick(busy);g.done++;if(g.done>=g.steps){const was=g.status;g.status='done';log({k:was==='priority'?'warn':'done',by:g.by,txt:[mk('b',g.id),` finished: ${g.task}`],a:g.area});setTimeout(()=>{if(g.status==='done'){g.status='idle';all()}},9000)}}
+ all()}
+function all(){paint();detail();drawFeed()}
+let timer=null;const run=()=>{clearInterval(timer);timer=setInterval(tick,2600)};
+$('live').onclick=()=>{S.paused=!S.paused;$('live').setAttribute('aria-pressed',S.paused);$('liveT').textContent=S.paused?'Paused':'Live';if(S.paused)clearInterval(timer);else{flush();run()}};
+$('theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+// starting feed
+AG.filter(g=>g.status!=='idle').sort((a,b)=>a.at-b.at).forEach(g=>feed.unshift({id:++seq,t:g.at,by:g.by,k:'cmd',txt:[mk('b',E(g.by).n),` → ${g.id}: ${g.task}`],a:g.area}));
+feed.unshift({id:++seq,t:clock,by:null,k:'warn',txt:[mk('b',`Tokens at ${Math.round(left/BUDGET*100)}%`),`: about ${Math.round(left/burn())} min left at this rate`],a:'all areas'});
+drawPeople();measure();AG.forEach(g=>{g.x=g.tx;g.y=g.ty});all();requestAnimationFrame(frame);run();
+addEventListener('resize',measure);document.fonts?.ready.then(measure);
+}
+</script>
+</body>
+</html>

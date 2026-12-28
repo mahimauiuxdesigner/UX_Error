@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin, Grid</title>
+<meta name="claude:search" content="Variation C of the AI admin dashboard, Grid: every person and every week in one table of cells on a cool light ground. Choose met target, missed target or failed readings and the one green focus colour moves onto those cells, shaded by how far off they are. Pick a cell to see it explained against its team, or ask in one sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ef;--sheet:#fafbfa;--ink:#141716;--ink2:#47504c;--ink3:#626b67;--line:rgba(20,23,22,.11);--g:#0b7a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:5px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px clamp(14px,3vw,32px) 36px}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header b{font-weight:600;font-size:15px}
+header nav{display:flex;gap:16px;font-size:13px}header nav a{color:var(--ink3);text-decoration:none}header nav a[aria-current]{color:var(--ink);font-weight:500}
+header .var{margin-left:auto;font-size:13px;color:var(--ink3)}header .var a{color:var(--ink3)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin:28px 0 18px}
+h1{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0;max-width:30ch;text-wrap:balance}
+#reply{color:var(--ink3);margin:8px 0 0;min-height:1.45em}
+form{display:flex;align-items:center;gap:8px;background:var(--sheet);border-radius:10px;box-shadow:0 0 0 1px var(--line);padding:4px 4px 4px 14px;width:min(400px,100%)}
+form input{flex:1;border:0;outline:0;background:none;height:38px}form button{height:38px;padding:0 16px;border-radius:7px;background:var(--ink);color:#fff;font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-bottom:14px}
+.seg{display:flex;flex-wrap:wrap;background:rgba(20,23,22,.06);border-radius:9px;padding:3px}.seg button{flex:none}
+.seg button{padding:6px 12px;border-radius:7px;color:var(--ink2);white-space:nowrap}.seg button[aria-pressed=true]{background:var(--sheet);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line)}
+.lens{display:flex;gap:8px;flex-wrap:wrap}
+.lens button{display:grid;gap:5px;padding:8px 12px;border-radius:10px;text-align:left;box-shadow:0 0 0 1px var(--line);background:var(--sheet)}
+.lens button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.lens .lb{display:flex;gap:8px;justify-content:space-between;font-weight:500}.lens .lb b{font-weight:500;color:var(--ink3);font-variant-numeric:tabular-nums}
+.lens .strip{display:grid;grid-template-columns:repeat(12,9px);gap:2px}.lens .strip i{height:9px;border-radius:2px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.tablebox{background:var(--sheet);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:10px 12px 12px;overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:640px}
+th{font-weight:500;font-size:12px;color:var(--ink3);text-align:center;padding:4px 0}
+th.nm,tr.team th{position:sticky;left:0;background:var(--sheet);z-index:1;box-shadow:-6px 0 0 var(--sheet),4px 0 0 var(--sheet)}
+th.nm{text-align:left;font-size:13px;color:var(--ink);padding-right:10px;white-space:nowrap}
+tr.team th{padding-top:12px;text-align:left;font-size:12px;color:var(--ink2);font-weight:600}
+tr.team td{font-size:12px;color:var(--ink3);text-align:center;padding-top:12px}
+td.c{height:34px;border-radius:5px;position:relative;padding:0}
+td.c button{position:absolute;inset:0;border-radius:5px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink2);transition:background .3s,color .3s}
+td.c button.on{color:#fff;font-weight:500}td.c button.light{color:var(--ink)}
+td.c button.fail{background:repeating-linear-gradient(135deg,rgba(20,23,22,.14) 0 2px,transparent 2px 6px)}
+td.c button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+td.sum{font-size:12px;color:var(--ink3);text-align:right;padding-left:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink3);margin-top:10px;align-items:center}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-3px;margin-right:6px}
+aside{background:var(--sheet);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:18px;position:sticky;top:16px}
+aside h2{margin:0;font-size:18px;font-weight:600}aside .when{color:var(--ink3);margin:2px 0 14px}
+aside .val{font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1}aside .dv{font-weight:500;color:var(--g);margin:6px 0 14px}
+aside p{margin:0 0 10px;color:var(--ink2)}
+aside table{min-width:0;border-spacing:0;margin-top:6px}aside td{padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}aside td+td{text-align:right}
+aside tr.me td{font-weight:600}
+.total{margin-top:14px;font-size:12px;color:var(--ink3)}
+.foot{font-size:12px;color:var(--ink3);margin-top:22px}
+@media(max-width:1000px){.body{grid-template-columns:1fr}aside{position:static}.top{grid-template-columns:1fr}header nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><b>Admin</b><nav aria-label="Main"><a href="#">Overview</a><a href="#" aria-current="page">Metrics</a><a href="#">Teams</a><a href="#">People</a><a href="#">Alerts</a><a href="#">Reports</a></nav>
+  <span class="var"><a href="taste-a-ledger.html">A</a> · <a href="taste-b-night.html">B</a> · Variation C</span></header>
+ <div class="top">
+  <div><h1 id="finding"></h1><p id="reply" aria-live="polite"></p></div>
+  <form id="ask"><input id="q" placeholder="Ask, e.g. below target in Sales" aria-label="Ask about a metric, team, person or week" autocomplete="off"><button>Ask</button></form>
+ </div>
+ <div class="tools">
+  <div class="seg" id="metric" role="group" aria-label="Metric"></div>
+  <div class="lens" id="lens" role="group" aria-label="Colour the cells that are"></div>
+ </div>
+ <div class="body">
+  <div class="tablebox">
+   <table id="grid" aria-label="Readings by person and week"></table>
+   <div class="key" id="key"></div>
+  </div>
+  <aside id="side" aria-live="polite"></aside>
+ </div>
+ <p class="foot">Sample data for a made-up company. Each cell is one person's reading for one week. Arrow keys move between cells. The assistant follows written rules and is not a live AI model.</p>
+</div>
+<script src="taste-kit.js"></script>
+<script>
+{
+const {M,T,P,ORG,W,TEAMS,D,teamOf,pt,pc,and,understand,said,HELP,$,mk,save,load}=TK;
+const LENS={all:'Every reading',pos:'Met target',neg:'Missed target',err:'Failed'};
+let S=load('taste-c',{metric:'response',lens:'neg',team:null,sel:{p:'Rohan',w:8}});
+const cellOf=(p,w)=>{const v=D[S.metric+p][w],K=M[S.metric];if(v==null)return{v,s:'err'};const pct=K.low?K.t/v:v/K.t;return{v,pct,s:pct>=1?'pos':'neg'}};
+// one focus colour: the cells in the chosen state are green, shaded by how far from target; the rest stay paper
+const G=[11,122,90];
+function paint(c,lens){if(c.s==='err')return{bg:'',cls:'fail'+(lens==='err'?' on':'')};
+ if(lens==='all'){const t=Math.min(1,Math.abs(c.pct-1)/.25);return{bg:`rgba(20,23,22,${.04+t*.16})`,cls:''}}
+ if(c.s!==lens)return{bg:'rgba(20,23,22,.035)',cls:''};
+ const t=Math.min(1,Math.abs(c.pct-1)/.22),a=.22+t*.78;return{bg:`rgba(${G},${a})`,cls:a>.55?'on':'light'}}
+function render(){
+ const K=M[S.metric],people=S.team?TEAMS[S.team]:P,cells=people.flatMap(p=>Array.from({length:W},(_,w)=>({p,w,...cellOf(p,w)}))),hit=cells.filter(c=>S.lens==='all'||c.s===S.lens);
+ // headline finding for the chosen state
+ const by=people.map(p=>({p,n:cells.filter(c=>c.p===p&&c.s===S.lens).length})).sort((a,b)=>b.n-a.n),who=S.team||ORG;
+ $('finding').textContent=S.lens==='all'?`${who}: ${cells.filter(c=>c.s==='neg').length} readings that missed the ${K.n.toLowerCase()} target, ${cells.filter(c=>c.s==='err').length} failed.`
+  :hit.length?`${hit.length} ${S.lens==='err'?'failed readings':'readings '+LENS[S.lens].toLowerCase()} in ${K.n.toLowerCase()}. Most for ${by[0].p} (${by[0].n}).`:`No ${LENS[S.lens].toLowerCase()} readings in ${K.n.toLowerCase()} for ${who}.`;
+ $('metric').replaceChildren(...Object.keys(M).map(k=>{const b=mk('button',M[k].n);b.type='button';b.setAttribute('aria-pressed',S.metric===k);b.onclick=()=>{S.metric=k;$('reply').textContent='';render()};return b}));
+ // each lens button previews its real colouring on the selected person's row
+ $('lens').replaceChildren(...Object.keys(LENS).map(k=>{const b=mk('button');b.type='button';b.setAttribute('aria-pressed',S.lens===k);
+  const n=k==='all'?cells.length:cells.filter(c=>c.s===k).length,lb=mk('span',null,'lb');lb.append(LENS[k],mk('b',String(n)));
+  const st=mk('span',null,'strip');st.setAttribute('aria-hidden','true');for(let w=0;w<W;w++){const c=cellOf(S.sel.p,w),pp=paint(c,k),i=mk('i');i.style.background=c.s==='err'?(k==='err'?`rgba(${G},.85)`:'repeating-linear-gradient(135deg,rgba(20,23,22,.25) 0 1px,transparent 1px 3px)'):pp.bg;st.append(i)}
+  b.append(lb,st);b.onclick=()=>{S.lens=k;render()};return b}));
+ // the table
+ const g=$('grid');g.replaceChildren();const hd=mk('tr');hd.append(mk('th','',''));for(let w=0;w<W;w++)hd.append(mk('th','W'+(w+1)));hd.append(mk('th',S.lens==='all'?'Missed':LENS[S.lens]));const th=mk('thead');th.append(hd);g.append(th);
+ const tb=mk('tbody');(S.team?[S.team]:T).forEach(t=>{const tr=mk('tr',null,'team'),h=mk('th');h.scope='rowgroup';const tbtn=mk('button',S.team?`${t} · back to all teams`:t);tbtn.type='button';tbtn.style.fontWeight='600';tbtn.onclick=()=>{S.team=S.team?null:t;render()};h.append(tbtn);tr.append(h);
+  for(let w=0;w<W;w++){const r=pt(S.metric,t,w);tr.append(mk('td',r.v==null?'—':K.f(r.v).replace(' min','')))}tr.append(mk('td','avg'));tb.append(tr);
+  TEAMS[t].forEach(p=>{const row=mk('tr'),nm=mk('th',p,'nm');nm.scope='row';row.append(nm);
+   for(let w=0;w<W;w++){const c=cellOf(p,w),pp=paint(c,S.lens),td=mk('td',null,'c'),b=mk('button',c.v==null?'':K.f(c.v).replace(' min','').replace('₹','').replace('K',''),pp.cls);b.type='button';b.style.background=pp.bg;
+    b.setAttribute('aria-label',`${p}, W${w+1}: ${c.v==null?'reading failed':K.f(c.v)+', '+pc(c.pct)+(c.pct>=1?' better':' worse')+' than target'}`);b.dataset.p=p;b.dataset.w=w;
+    const me=S.sel.p===p&&S.sel.w===w;b.setAttribute('aria-pressed',me);b.tabIndex=me?0:-1;b.onclick=()=>{S.sel={p,w};render();focusSel()};td.append(b);row.append(td)}
+   const n=cells.filter(c=>c.p===p&&c.s===(S.lens==='all'?'neg':S.lens)).length;row.append(mk('td',String(n),'sum'));tb.append(row)})});
+ g.append(tb);
+ $('key').replaceChildren(...(S.lens==='err'?[['Failed reading',`rgba(${G},.85)`]]:S.lens==='all'?[['Near target','rgba(20,23,22,.05)'],['Far from target','rgba(20,23,22,.2)']]:[[`Just ${S.lens==='pos'?'better':'worse'} than target`,`rgba(${G},.25)`],[`22%+ ${S.lens==='pos'?'better':'worse'}`,`rgba(${G},1)`]]).map(([t,c])=>{const s=mk('span'),i=mk('i');i.style.background=c;s.append(i,t);return s}),
+  Object.assign(mk('span',`Hatched: failed reading. Totals: ${people.length} people × 12 weeks = ${cells.length} cells, ${cells.filter(c=>c.s==='pos').length} met, ${cells.filter(c=>c.s==='neg').length} missed, ${cells.filter(c=>c.s==='err').length} failed.`),{}));
+ side();save('taste-c',S);
+}
+// explain the selected cell against its team that week
+function side(){const K=M[S.metric],{p,w}=S.sel,c=cellOf(p,w),t=teamOf(p),team=pt(S.metric,t,w),a=$('side');a.replaceChildren();
+ a.append(mk('h2',p),mk('p',`${t} · W${w+1} · ${K.n}`,'when'),mk('div',c.v==null?'No reading':K.f(c.v),'val'),mk('div',c.v==null?'The reading failed to record.':`${c.pct>=1?'▲':'▼'} ${pc(c.pct)} ${c.pct>=1?'better':'worse'} than the ${K.f(K.t)} target`,'dv'));
+ const run=[];for(let i=w;i>=0&&cellOf(p,i).s===c.s;i--)run.push(i);
+ a.append(mk('p',c.s==='err'?`${team.f} of ${team.n} readings in ${t} failed that week.`:`${run.length>1?`${run.length} weeks in a row ${c.s==='pos'?'meeting':'missing'} the target.`:`First week ${c.s==='pos'?'meeting':'missing'} the target after W${w}.`.replace('after W0','in the period')} ${t} averaged ${team.v==null?'—':K.f(team.v)} that week.`));
+ const tbl=mk('table');TEAMS[t].forEach(q=>{const r=mk('tr',null,q===p?'me':''),cc=cellOf(q,w);r.append(mk('td',q),mk('td',cc.v==null?'failed':K.f(cc.v)));tbl.append(r)});a.append(tbl);
+ const prev=w>0?cellOf(p,w-1):null;if(prev&&prev.v!=null&&c.v!=null)a.append(mk('p',`Week before: ${K.f(prev.v)}.`,'total'))}
+function focusSel(){document.querySelector('td.c button[aria-pressed=true]')?.focus()}
+// arrow keys move across the cells
+$('grid').addEventListener('keydown',e=>{const b=e.target.closest('td.c button');if(!b)return;const people=S.team?TEAMS[S.team]:P;let i=people.indexOf(b.dataset.p),w=+b.dataset.w;
+ const d={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];if(!d)return;e.preventDefault();i=Math.max(0,Math.min(people.length-1,i+d[0]));w=Math.max(0,Math.min(W-1,w+d[1]));S.sel={p:people[i],w};render();focusSel()});
+$('ask').onsubmit=e=>{e.preventDefault();const t=$('q').value.trim();if(!t)return;const c=understand(t);if(!Object.keys(c).length){$('reply').textContent=HELP;return}
+ if(c.metric)S.metric=c.metric;if(c.lens)S.lens=c.lens;
+ if(c.who){if(c.who===ORG)S.team=null;else if(TEAMS[c.who])S.team=c.who;else{S.team=teamOf(c.who);S.sel={p:c.who,w:c.week??S.sel.w}}}
+ if(c.week!=null)S.sel={p:TEAMS[c.who]?TEAMS[c.who][0]:S.sel.p,w:c.week};
+ if(S.team&&!TEAMS[S.team].includes(S.sel.p))S.sel={p:TEAMS[S.team][0],w:S.sel.w};
+ render();$('q').value='';$('reply').textContent=said(c,{...S,who:S.team||c.who||ORG,week:S.sel.w,chart:'grid'}).replace(', grid chart','')};
+render();
+}
+</script>
+</body>
+</html>
